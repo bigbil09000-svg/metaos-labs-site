@@ -14,21 +14,19 @@ export default function JoinPage() {
     setStatus('loading');
 
     try {
-      const response = await fetch('/api/waitlist', {
+      const response = await fetch('https://formspree.io/f/xanrgakk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
 
-      const data = await response.json();
-
       if (response.ok) {
         setStatus('success');
-        setMessage(data.message || 'Successfully joined the waitlist!');
+        setMessage('Successfully joined the waitlist!');
         setEmail('');
       } else {
         setStatus('error');
-        setMessage(data.error || 'Something went wrong. Please try again.');
+        setMessage('Something went wrong. Please try again.');
       }
     } catch (error) {
       setStatus('error');

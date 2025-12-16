@@ -4,10 +4,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 mt-16">
       <div className="mx-auto max-w-6xl px-5 py-10">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
-            <div className="font-semibold mb-3">Product</div>
-            <div className="space-y-2 text-sm text-white/70">
+            <div className="font-semibold mb-3 text-sm md:text-base">Product</div>
+            <div className="space-y-2 text-xs md:text-sm text-white/70">
               <Link href="/vision" className="block hover:text-white">Vision</Link>
               <Link href="/technology" className="block hover:text-white">Technology</Link>
               <Link href="/os" className="block hover:text-white">Meta-OS</Link>
@@ -16,8 +16,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="font-semibold mb-3">Company</div>
-            <div className="space-y-2 text-sm text-white/70">
+            <div className="font-semibold mb-3 text-sm md:text-base">Company</div>
+            <div className="space-y-2 text-xs md:text-sm text-white/70">
               <Link href="/blog" className="block hover:text-white">Blog</Link>
               <Link href="/investors" className="block hover:text-white">Investors</Link>
               <Link href="/join" className="block hover:text-white">Careers</Link>
@@ -26,8 +26,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="font-semibold mb-3">Resources</div>
-            <div className="space-y-2 text-sm text-white/70">
+            <div className="font-semibold mb-3 text-sm md:text-base">Resources</div>
+            <div className="space-y-2 text-xs md:text-sm text-white/70">
               <Link href="/resources/docs" className="block hover:text-white">Documentation</Link>
               <a href="#" className="block hover:text-white">Developer SDK</a>
               <a href="#" className="block hover:text-white">API Reference</a>
@@ -36,8 +36,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="font-semibold mb-3">Legal</div>
-            <div className="space-y-2 text-sm text-white/70">
+            <div className="font-semibold mb-3 text-sm md:text-base">Legal</div>
+            <div className="space-y-2 text-xs md:text-sm text-white/70">
               <Link href="/legal/privacy" className="block hover:text-white">Privacy Policy</Link>
               <Link href="/legal/terms" className="block hover:text-white">Terms of Service</Link>
               <Link href="/legal/security" className="block hover:text-white">Security</Link>
@@ -45,8 +45,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
-          <div className="text-sm text-white/70">
+        <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-center md:text-left">
+          <div className="text-xs md:text-sm text-white/70">
             © {new Date().getFullYear()} METAOS LABS. All rights reserved.
           </div>
            {/* <div className="text-sm text-white/70 flex gap-5">

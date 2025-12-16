@@ -1,0 +1,274 @@
+'use client';
+
+import Link from 'next/link';
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <main>
+      <Navbar />
+
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-5 pt-14 md:pt-20">
+        <div className="glass rounded-[32px] p-8 md:p-12">
+          <div className="inline-flex items-center gap-2 text-xs text-white/70 glass rounded-2xl px-3 py-2">
+            <span className="h-2 w-2 rounded-full bg-white/70" />
+            Building the AI-first operating system
+          </div>
+
+          <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight">
+            The next era of mobile computing starts here.
+          </h1>
+
+          <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
+            METAOS LABS is creating an AI-first operating system where conversation replaces apps,
+            and intelligence lives at the core of the system — private, fast, and human-centered.
+          </p>
+
+          <div className="mt-7 flex flex-col sm:flex-row gap-3">
+            <Link
+              href="/vision"
+              className="px-5 py-3 rounded-2xl bg-white text-black font-medium text-sm hover:opacity-90 transition text-center"
+            >
+              Explore the Vision
+            </Link>
+            <Link
+              href="/join"
+              className="px-5 py-3 rounded-2xl glass text-sm hover:bg-white/10 transition text-center"
+            >
+              Join the Journey
+            </Link>
+          </div>
+
+          {/* Mini demo panel */}
+          <div className="mt-10 grid md:grid-cols-2 gap-4">
+            <div className="glass rounded-3xl p-6">
+              <div className="text-sm text-white/70">Meta-OS in one sentence</div>
+              <div className="mt-3 text-white/90 leading-relaxed">
+                You express intent. The OS orchestrates everything — messages, calls, calendar, camera,
+                and agents — without app switching.
+              </div>
+            </div>
+            <div className="glass rounded-3xl p-6">
+              <div className="text-sm text-white/70">Example</div>
+              <div className="mt-3 space-y-2 text-sm">
+                <div className="text-white/90">&gt; "Text Sarah I'll be 10 minutes late for our 3pm."</div>
+                <div className="text-white/70">Meta-OS: "Sent. Updated your calendar. ETA noted."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Mockups */}
+      <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Experience Meta-OS</h2>
+          <p className="mt-3 text-white/75">A glimpse into the future of mobile computing</p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6">
+          {/* AI Home Screen Mockup */}
+          <div className="glass rounded-3xl p-6">
+            <div className="text-sm text-white/70 mb-4">AI Home Screen</div>
+            
+            {/* Phone mockup */}
+            <div className="mx-auto max-w-[300px] aspect-[9/19] bg-black/40 rounded-[2.5rem] p-3 border border-white/20">
+              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2rem] p-4 flex flex-col">
+                {/* Status bar */}
+                <div className="flex justify-between items-center text-xs text-white/60 mb-4">
+                  <span>9:41</span>
+                  <div className="flex gap-1">
+                    <span>📶</span>
+                    <span>🔋</span>
+                  </div>
+                </div>
+
+                {/* Conversation */}
+                <div className="flex-1 space-y-3 overflow-hidden">
+                  <div className="text-right">
+                    <div className="inline-block bg-blue-600/80 rounded-2xl px-4 py-2 text-sm">
+                      Schedule a dinner with the team next week
+                    </div>
+                  </div>
+                  
+                  <div className="text-left">
+                    <div className="inline-block bg-white/10 rounded-2xl px-4 py-2 text-sm">
+                      I found 3 available times next week when everyone is free. Would Tuesday 7pm work?
+                    </div>
+                  </div>
+
+                  {/* Action cards */}
+                  <div className="glass rounded-2xl p-3 text-xs">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-semibold">📅 Calendar</span>
+                      <span className="text-white/60">Tue, Dec 24</span>
+                    </div>
+                    <div className="text-white/75">Team Dinner • 7:00 PM</div>
+                    <div className="text-white/60 mt-1">5 attendees confirmed</div>
+                  </div>
+
+                  <div className="glass rounded-2xl p-3 text-xs">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-semibold">🍽️ Restaurant Agent</span>
+                      <span className="text-green-400">Ready</span>
+                    </div>
+                    <div className="text-white/75">Suggested: 3 restaurants nearby</div>
+                  </div>
+                </div>
+
+                {/* Input */}
+                <div className="mt-4 glass rounded-2xl px-4 py-3 flex items-center gap-2">
+                  <span className="text-white/40 text-sm flex-1">Ask me anything...</span>
+                  <div className="w-6 h-6 rounded-full bg-blue-600/80 flex items-center justify-center text-xs">
+                    🎤
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Agent Store Mockup */}
+          <div className="glass rounded-3xl p-6">
+            <div className="text-sm text-white/70 mb-4">Agent Store</div>
+            
+            {/* Phone mockup */}
+            <div className="mx-auto max-w-[300px] aspect-[9/19] bg-black/40 rounded-[2.5rem] p-3 border border-white/20">
+              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2rem] p-4 flex flex-col">
+                {/* Header */}
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold">Agent Store</h3>
+                  <p className="text-xs text-white/60">Install new capabilities</p>
+                </div>
+
+                {/* Search */}
+                <div className="glass rounded-2xl px-3 py-2 mb-4">
+                  <input 
+                    type="text" 
+                    placeholder="Search agents..." 
+                    className="bg-transparent text-sm w-full outline-none text-white/60"
+                    disabled
+                  />
+                </div>
+
+                {/* Agent cards */}
+                <div className="flex-1 space-y-3 overflow-hidden">
+                  <div className="glass rounded-2xl p-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-lg">
+                        ✈️
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-sm">Travel Agent</div>
+                        <div className="text-xs text-white/60 mt-1">Book flights, hotels & manage trips</div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <span className="text-xs glass rounded-full px-2 py-0.5">⭐ 4.8</span>
+                          <span className="text-xs text-white/50">12.3k installs</span>
+                        </div>
+                      </div>
+                      <button className="px-3 py-1 bg-blue-600/80 rounded-xl text-xs font-medium">
+                        Install
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="glass rounded-2xl p-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-lg">
+                        💰
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-sm">Finance Agent</div>
+                        <div className="text-xs text-white/60 mt-1">Track spending & manage budgets</div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <span className="text-xs glass rounded-full px-2 py-0.5">⭐ 4.9</span>
+                          <span className="text-xs text-white/50">8.7k installs</span>
+                        </div>
+                      </div>
+                      <button className="px-3 py-1 bg-blue-600/80 rounded-xl text-xs font-medium">
+                        Install
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="glass rounded-2xl p-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-lg">
+                        🍽️
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-sm">Restaurant Agent</div>
+                        <div className="text-xs text-white/60 mt-1">Discover & book restaurants</div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <span className="text-xs glass rounded-full px-2 py-0.5">⭐ 4.7</span>
+                          <span className="text-xs text-white/50">15.2k installs</span>
+                        </div>
+                      </div>
+                      <button className="px-3 py-1 glass rounded-xl text-xs font-medium">
+                        Installed
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="glass rounded-2xl p-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-lg">
+                        🏋️
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-sm">Fitness Agent</div>
+                        <div className="text-xs text-white/60 mt-1">Workouts, nutrition & health tracking</div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <span className="text-xs glass rounded-full px-2 py-0.5">⭐ 4.6</span>
+                          <span className="text-xs text-white/50">6.1k installs</span>
+                        </div>
+                      </div>
+                      <button className="px-3 py-1 bg-blue-600/80 rounded-xl text-xs font-medium">
+                        Install
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom nav */}
+                <div className="mt-4 flex justify-around text-xs text-white/60 border-t border-white/10 pt-3">
+                  <div className="text-blue-400">🏪 Store</div>
+                  <div>📦 Installed</div>
+                  <div>⚙️ Settings</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Links */}
+      <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link href="/vision" className="glass rounded-3xl p-6 hover:bg-white/10 transition">
+            <h3 className="text-lg font-semibold tracking-tight">Vision</h3>
+            <p className="mt-2 text-sm text-white/75">Discover why we're building Meta-OS</p>
+          </Link>
+          
+          <Link href="/technology" className="glass rounded-3xl p-6 hover:bg-white/10 transition">
+            <h3 className="text-lg font-semibold tracking-tight">Technology</h3>
+            <p className="mt-2 text-sm text-white/75">Our approach to AI-first computing</p>
+          </Link>
+          
+          <Link href="/os" className="glass rounded-3xl p-6 hover:bg-white/10 transition">
+            <h3 className="text-lg font-semibold tracking-tight">Meta-OS</h3>
+            <p className="mt-2 text-sm text-white/75">Core system features and capabilities</p>
+          </Link>
+          
+          <Link href="/agents" className="glass rounded-3xl p-6 hover:bg-white/10 transition">
+            <h3 className="text-lg font-semibold tracking-tight">Agent Store</h3>
+            <p className="mt-2 text-sm text-white/75">Install abilities, not apps</p>
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}

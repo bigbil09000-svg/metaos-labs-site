@@ -11,6 +11,11 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
+    "/demo/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/demo/page.js"
+    ],
     "/vision/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -31,16 +36,6 @@
       "static/chunks/main-app.js",
       "static/chunks/app/agents/page.js"
     ],
-    "/join/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/join/page.js"
-    ],
-    "/investors/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/investors/page.js"
-    ],
     "/apps/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -51,25 +46,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/blog/page.js"
     ],
-    "/resources/docs/page": [
+    "/investors/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/resources/docs/page.js"
-    ],
-    "/legal/privacy/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/legal/privacy/page.js"
-    ],
-    "/legal/terms/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/legal/terms/page.js"
-    ],
-    "/legal/security/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/legal/security/page.js"
+      "static/chunks/app/investors/page.js"
     ]
   }
 }

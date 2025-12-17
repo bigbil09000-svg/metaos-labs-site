@@ -127,8 +127,8 @@ export default function SecurityPage() {
                 </p>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="text-2xl">📧</span>
-                  <a href="mailto:security@metaoslabs.com" className="text-xl font-semibold text-blue-400 hover:text-blue-300">
-                    security@metaoslabs.com
+                  <a href="mailto:investors@metaoslabs.com" className="text-xl font-semibold text-blue-400 hover:text-blue-300">
+                    investors@metaoslabs.com
                   </a>
                 </div>
                 <p className="text-sm text-white/70">
@@ -227,11 +227,11 @@ export default function SecurityPage() {
               <div className="flex flex-col gap-3 text-sm">
                 <div>
                   <span className="text-white/60">Security issues: </span>
-                  <a href="mailto:security@metaoslabs.com" className="text-blue-400 hover:text-blue-300">security@metaoslabs.com</a>
+                  <a href="mailto:investors@metaoslabs.com" className="text-blue-400 hover:text-blue-300">investors@metaoslabs.com</a>
                 </div>
                 <div>
                   <span className="text-white/60">General inquiries: </span>
-                  <a href="mailto:hello@metaoslabs.com" className="text-blue-400 hover:text-blue-300">hello@metaoslabs.com</a>
+                  <a href="mailto:investors@metaoslabs.com" className="text-blue-400 hover:text-blue-300">investors@metaoslabs.com</a>
                 </div>
                 <div className="pt-3 border-t border-white/10">
                   <span className="text-white/60">Legal pages: </span>

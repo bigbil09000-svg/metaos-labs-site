@@ -28,6 +28,12 @@ export default function Home() {
 
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <Link
+              href="/demo"
+              className="px-5 py-3 rounded-2xl bg-green-600 text-white font-medium text-sm hover:bg-green-500 transition text-center"
+            >
+              Try Live Demo
+            </Link>
+            <Link
               href="/vision"
               className="px-5 py-3 rounded-2xl bg-white text-black font-medium text-sm hover:opacity-90 transition text-center"
             >

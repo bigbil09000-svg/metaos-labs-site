@@ -184,8 +184,8 @@
 
 ## Contact
 - **Legal Counsel**: [To be assigned]
-- **Company Contact**: hello@metaoslabs.com
-- **Security Contact**: security@metaoslabs.com
+- **Company Contact**: investors@metaoslabs.com
+- **Security Contact**: investors@metaoslabs.com
 
 ---
 

@@ -214,7 +214,7 @@ export default function PrivacyPolicyPage() {
               </div>
               <div className="glass rounded-xl p-5 bg-purple-600/10 border border-purple-500/20">
                 <p className="text-sm text-white/90">
-                  Contact us at <a href="mailto:hello@metaoslabs.com" className="text-blue-400 hover:text-blue-300">hello@metaoslabs.com</a> to exercise these rights.
+                  Contact us at <a href="mailto:investors@metaoslabs.com" className="text-blue-400 hover:text-blue-300">investors@metaoslabs.com</a> to exercise these rights.
                 </p>
               </div>
             </section>
@@ -260,7 +260,7 @@ export default function PrivacyPolicyPage() {
               <div className="flex flex-col gap-2 text-sm">
                 <div>
                   <span className="text-white/60">Email: </span>
-                  <a href="mailto:hello@metaoslabs.com" className="text-blue-400 hover:text-blue-300">hello@metaoslabs.com</a>
+                  <a href="mailto:investors@metaoslabs.com" className="text-blue-400 hover:text-blue-300">investors@metaoslabs.com</a>
                 </div>
                 <div>
                   <span className="text-white/60">Legal pages: </span>

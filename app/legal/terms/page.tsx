@@ -223,7 +223,7 @@ export default function TermsPage() {
               <div className="flex flex-col gap-2 text-sm">
                 <div>
                   <span className="text-white/60">Email: </span>
-                  <a href="mailto:hello@metaoslabs.com" className="text-blue-400 hover:text-blue-300">hello@metaoslabs.com</a>
+                  <a href="mailto:investors@metaoslabs.com" className="text-blue-400 hover:text-blue-300">investors@metaoslabs.com</a>
                 </div>
                 <div>
                   <span className="text-white/60">Legal pages: </span>

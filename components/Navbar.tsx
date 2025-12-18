@@ -73,6 +73,12 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <Link
+              href="/dashboard"
+              className="hidden md:block px-4 py-2 rounded-2xl glass text-sm hover:bg-white/10 transition"
+            >
+              Dashboard
+            </Link>
+            <Link
               href="/join"
               className="hidden sm:block px-4 py-2 rounded-2xl glass text-sm hover:bg-white/10 transition"
             >

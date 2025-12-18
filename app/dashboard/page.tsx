@@ -1,21 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
-import { useAgents } from '@/lib/use-agents';
-import { useTools } from '@/lib/use-tools';
-import { useApprovals } from '@/lib/use-approvals';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function DashboardPage() {
-  const { user, logout, isAuthenticated } = useAuth();
-  const { listAgents, installAgent, grantCapability } = useAgents();
-  const { callTool } = useTools();
-  const { approvals, approveAction, denyAction } = useApprovals();
   const router = useRouter();
-
-  const [agents, setAgents] = useState<any[]>([]);
-  const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
+  const { user, logout, isAuthenticated } = useAuth();
+  const [apiKey, setApiKey] = useState('');
+  const [showApiKey, setShowApiKey] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -23,204 +17,157 @@ export default function DashboardPage() {
       return;
     }
 
-    // Load agents
-    listAgents().then(setAgents).catch(console.error);
-  }, [isAuthenticated]);
+    // Generate demo API key (in production, fetch from backend)
+    setApiKey(`mk_${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`);
+  }, [isAuthenticated, router]);
 
-  const handleInstallAgent = async (agentId: string) => {
-    try {
-      await installAgent(agentId);
-      alert('Agent installed! Now grant capabilities.');
-    } catch (err: any) {
-      alert(err.message);
-    }
+  const copyApiKey = () => {
+    navigator.clipboard.writeText(apiKey);
+    alert('API key copied to clipboard!');
   };
 
-  const handleGrantCapability = async (agentId: string, capability: string) => {
-    try {
-      await grantCapability(agentId, capability);
-      alert(`Granted capability: ${capability}`);
-    } catch (err: any) {
-      alert(err.message);
-    }
-  };
-
-  const handleCallTool = async () => {
-    if (!selectedAgent) {
-      alert('Select an agent first');
-      return;
-    }
-
-    try {
-      const response = await callTool({
-        agent_id: selectedAgent,
-        capability: 'calendar.read',
-        tool: 'calendar.listEvents',
-        args: {},
-      });
-
-      if (response.status === 'ok') {
-        alert('Success: ' + JSON.stringify(response.result));
-      } else if (response.status === 'approval_required') {
-        alert('Approval required! Check approvals tab.');
-      } else {
-        alert('Denied: ' + response.reason);
-      }
-    } catch (err: any) {
-      alert(err.message);
-    }
-  };
-
-  if (!isAuthenticated) {
-    return null;
+  if (!isAuthenticated || !user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"></div>
+          <p className="text-white/70">Loading...</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black to-gray-900 text-white p-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold">METAOS Dashboard</h1>
-            <p className="text-gray-400 mt-1">
-              Welcome, {user?.email}
-            </p>
+    <main className="min-h-screen">
+      {/* Header */}
+      <header className="glass border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-5 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Link href="/" className="font-semibold text-lg">METAOS LABS</Link>
+            <span className="text-white/40">|</span>
+            <span className="text-white/70">Developer Dashboard</span>
           </div>
           <button
             onClick={logout}
-            className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg"
+            className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
           >
-            Logout
+            Sign Out
           </button>
         </div>
+      </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Agents */}
-          <div className="bg-gray-900/50 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-6">
-            <h2 className="text-xl font-bold mb-4">Available Agents</h2>
-            <div className="space-y-3">
-              {agents.length === 0 ? (
-                <p className="text-gray-400">No agents published yet</p>
-              ) : (
-                agents.map((agent) => (
-                  <div
-                    key={agent.id}
-                    className="bg-black/50 border border-gray-700 rounded-lg p-4"
-                  >
-                    <div className="flex justify-between items-start mb-2">
-                      <div>
-                        <h3 className="font-bold">{agent.manifest.name}</h3>
-                        <p className="text-sm text-gray-400">
-                          {agent.manifest.id}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => setSelectedAgent(agent.id)}
-                        className={`px-3 py-1 rounded text-sm ${
-                          selectedAgent === agent.id
-                            ? 'bg-blue-600'
-                            : 'bg-gray-700'
-                        }`}
-                      >
-                        Select
-                      </button>
-                    </div>
-                    <div className="flex gap-2 mt-3">
-                      <button
-                        onClick={() => handleInstallAgent(agent.id)}
-                        className="px-3 py-1 bg-green-600 hover:bg-green-700 rounded text-sm"
-                      >
-                        Install
-                      </button>
-                      {agent.manifest.capabilities.map((cap: string) => (
-                        <button
-                          key={cap}
-                          onClick={() => handleGrantCapability(agent.id, cap)}
-                          className="px-3 py-1 bg-blue-600 hover:bg-blue-700 rounded text-sm"
-                        >
-                          Grant {cap}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
+      <div className="mx-auto max-w-7xl px-5 py-12">
+        {/* Welcome Section */}
+        <div className="mb-12">
+          <h1 className="text-4xl font-bold mb-2">Welcome back, {user?.email?.split('@')[0] || 'Developer'}! 👋</h1>
+          <p className="text-white/70">Manage your agents, API keys, and integrations</p>
+        </div>
 
-            {selectedAgent && (
-              <button
-                onClick={handleCallTool}
-                className="w-full mt-4 px-4 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-medium"
-              >
-                Test Tool Call
-              </button>
-            )}
+        {/* Quick Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="glass rounded-2xl p-6">
+            <div className="text-3xl mb-2">🤖</div>
+            <div className="text-2xl font-bold">0</div>
+            <div className="text-sm text-white/60">Published Agents</div>
           </div>
-
-          {/* Approvals */}
-          <div className="bg-gray-900/50 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-6">
-            <h2 className="text-xl font-bold mb-4">
-              Pending Approvals ({approvals.length})
-            </h2>
-            <div className="space-y-3">
-              {approvals.length === 0 ? (
-                <p className="text-gray-400">No pending approvals</p>
-              ) : (
-                approvals.map((approval) => (
-                  <div
-                    key={approval.id}
-                    className="bg-black/50 border border-yellow-500/50 rounded-lg p-4"
-                  >
-                    <h3 className="font-bold mb-1">{approval.action}</h3>
-                    <p className="text-sm text-gray-400 mb-1">
-                      Agent: {approval.agentId}
-                    </p>
-                    <p className="text-sm text-gray-400 mb-3">
-                      {JSON.stringify(approval.details)}
-                    </p>
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => approveAction(approval.id)}
-                        className="flex-1 px-3 py-2 bg-green-600 hover:bg-green-700 rounded"
-                      >
-                        Approve
-                      </button>
-                      <button
-                        onClick={() => denyAction(approval.id)}
-                        className="flex-1 px-3 py-2 bg-red-600 hover:bg-red-700 rounded"
-                      >
-                        Deny
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
+          <div className="glass rounded-2xl p-6">
+            <div className="text-3xl mb-2">📊</div>
+            <div className="text-2xl font-bold">0</div>
+            <div className="text-sm text-white/60">API Calls (30 days)</div>
+          </div>
+          <div className="glass rounded-2xl p-6">
+            <div className="text-3xl mb-2">⭐</div>
+            <div className="text-2xl font-bold">0</div>
+            <div className="text-sm text-white/60">Agent Installs</div>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="mt-8 grid grid-cols-3 gap-4">
-          <div className="bg-gray-900/50 backdrop-blur-xl border border-blue-500/20 rounded-xl p-4 text-center">
-            <div className="text-3xl font-bold text-blue-400">
-              {agents.length}
+        {/* API Key Section */}
+        <div className="glass rounded-3xl p-8 mb-8">
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <h2 className="text-2xl font-bold mb-2">API Key</h2>
+              <p className="text-white/70">Use this key to authenticate API requests</p>
             </div>
-            <div className="text-sm text-gray-400 mt-1">Agents</div>
+            <button
+              onClick={() => setShowApiKey(!showApiKey)}
+              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-sm transition"
+            >
+              {showApiKey ? 'Hide' : 'Show'}
+            </button>
           </div>
-          <div className="bg-gray-900/50 backdrop-blur-xl border border-blue-500/20 rounded-xl p-4 text-center">
-            <div className="text-3xl font-bold text-yellow-400">
-              {approvals.length}
-            </div>
-            <div className="text-sm text-gray-400 mt-1">Pending</div>
+
+          <div className="flex gap-3">
+            <input
+              type={showApiKey ? 'text' : 'password'}
+              value={apiKey}
+              readOnly
+              className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 font-mono text-sm"
+            />
+            <button
+              onClick={copyApiKey}
+              className="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 transition"
+            >
+              Copy
+            </button>
           </div>
-          <div className="bg-gray-900/50 backdrop-blur-xl border border-blue-500/20 rounded-xl p-4 text-center">
-            <div className="text-3xl font-bold text-green-400">
-              {selectedAgent ? '1' : '0'}
+
+          <div className="mt-4 p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl">
+            <p className="text-yellow-200 text-sm">
+              ⚠️ Keep your API key secure. Never commit it to version control or share it publicly.
+            </p>
+          </div>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Link href="/resources/developers/quickstart" className="glass rounded-2xl p-6 hover:bg-white/5 transition group">
+            <div className="flex items-start justify-between mb-4">
+              <div className="text-3xl">🚀</div>
+              <span className="text-white/40 group-hover:text-white/60 transition">→</span>
             </div>
-            <div className="text-sm text-gray-400 mt-1">Selected</div>
+            <h3 className="text-xl font-bold mb-2">Build Your First Agent</h3>
+            <p className="text-white/70 text-sm">Follow our quickstart guide to create and deploy an agent in 10 minutes</p>
+          </Link>
+
+          <Link href="/resources/developers/api" className="glass rounded-2xl p-6 hover:bg-white/5 transition group">
+            <div className="flex items-start justify-between mb-4">
+              <div className="text-3xl">📚</div>
+              <span className="text-white/40 group-hover:text-white/60 transition">→</span>
+            </div>
+            <h3 className="text-xl font-bold mb-2">API Reference</h3>
+            <p className="text-white/70 text-sm">Explore all available tools: messages, calendar, contacts, storage, and more</p>
+          </Link>
+
+          <Link href="/resources/developers/examples" className="glass rounded-2xl p-6 hover:bg-white/5 transition group">
+            <div className="flex items-start justify-between mb-4">
+              <div className="text-3xl">💡</div>
+              <span className="text-white/40 group-hover:text-white/60 transition">→</span>
+            </div>
+            <h3 className="text-xl font-bold mb-2">Example Agents</h3>
+            <p className="text-white/70 text-sm">See complete implementations of meeting schedulers, travel planners, and more</p>
+          </Link>
+
+          <div className="glass rounded-2xl p-6 opacity-50 cursor-not-allowed">
+            <div className="flex items-start justify-between mb-4">
+              <div className="text-3xl">🏪</div>
+              <span className="text-white/40">→</span>
+            </div>
+            <h3 className="text-xl font-bold mb-2">Publish to Agent Store</h3>
+            <p className="text-white/70 text-sm">Coming soon: Submit your agent for review and distribution</p>
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="mt-12 glass rounded-3xl p-8">
+          <h2 className="text-2xl font-bold mb-6">Recent Activity</h2>
+          <div className="text-center py-12 text-white/50">
+            <div className="text-4xl mb-3">📭</div>
+            <p>No activity yet</p>
+            <p className="text-sm mt-1">Start building to see your agent usage and metrics here</p>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

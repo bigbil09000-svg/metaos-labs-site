@@ -10,39 +10,44 @@ export class AuthService {
   constructor(private jwtService: JwtService) {}
 
   async signup(email: string, password: string, name?: string): Promise<{ user: User; token: string }> {
-    // Check if user exists
-    const existing = await prisma.users.findUnique({
-      where: { email },
-    });
+    try {
+      // Check if user exists
+      const existing = await prisma.users.findUnique({
+        where: { email },
+      });
 
-    if (existing) {
-      throw new ConflictError('User already exists');
+      if (existing) {
+        throw new ConflictError('User already exists');
+      }
+
+      // Hash password
+      const passwordHash = await bcrypt.hash(password, 10);
+
+      // Create user
+      const user = await prisma.users.create({
+        data: {
+          email,
+          password_hash: passwordHash,
+          name,
+        },
+      });
+
+      // Generate token
+      const token = this.generateToken(user.id, user.email);
+
+      return {
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.name || undefined,
+          createdAt: user.created_at,
+        },
+        token,
+      };
+    } catch (error) {
+      console.error('Signup service error:', error);
+      throw error;
     }
-
-    // Hash password
-    const passwordHash = await bcrypt.hash(password, 10);
-
-    // Create user
-    const user = await prisma.users.create({
-      data: {
-        email,
-        password_hash: passwordHash,
-        name,
-      },
-    });
-
-    // Generate token
-    const token = this.generateToken(user.id, user.email);
-
-    return {
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name || undefined,
-        createdAt: user.created_at,
-      },
-      token,
-    };
   }
 
   async login(email: string, password: string): Promise<{ user: User; token: string }> {

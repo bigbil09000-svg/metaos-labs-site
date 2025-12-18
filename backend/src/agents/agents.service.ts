@@ -48,7 +48,7 @@ export class AgentsService {
       },
     });
 
-    return agents.map((agent) => ({
+    return agents.map((agent: any) => ({
       id: agent.id,
       manifest: agent.manifest,
       version: agent.version,

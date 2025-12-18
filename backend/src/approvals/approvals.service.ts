@@ -81,7 +81,7 @@ export class ApprovalsService {
       },
     });
 
-    return approvals.map((approval) => ({
+    return approvals.map((approval: any) => ({
       id: approval.id,
       userId: approval.user_id,
       agentId: approval.agent_id,

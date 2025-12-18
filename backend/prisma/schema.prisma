@@ -1,0 +1,94 @@
+// Prisma schema for METAOS LABS Backend
+// OS-grade database design
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Users
+model users {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  password_hash String
+  name          String?
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@map("users")
+}
+
+// Agent Registry
+model agents {
+  id         String   @id
+  manifest   Json     // Store full agent manifest
+  version    String
+  created_at DateTime @default(now())
+
+  @@unique([id, version])
+  @@map("agents")
+}
+
+// Agent Installations (user has installed this agent)
+model agent_installs {
+  id           String   @id @default(uuid())
+  user_id      String
+  agent_id     String
+  installed_at DateTime @default(now())
+
+  @@unique([user_id, agent_id])
+  @@index([user_id])
+  @@index([agent_id])
+  @@map("agent_installs")
+}
+
+// Capability Grants (user has granted this capability to agent)
+model capability_grants {
+  id         String   @id @default(uuid())
+  user_id    String
+  agent_id   String
+  capability String
+  granted    Boolean  @default(false)
+  granted_at DateTime @default(now())
+
+  @@unique([user_id, agent_id, capability])
+  @@index([user_id, agent_id])
+  @@map("capability_grants")
+}
+
+// Approvals (pending user approval for actions)
+model approvals {
+  id          String    @id @default(uuid())
+  user_id     String
+  agent_id    String
+  action      String
+  details     Json
+  status      String    @default("pending") // pending, approved, denied
+  created_at  DateTime  @default(now())
+  resolved_at DateTime?
+
+  @@index([user_id, status])
+  @@index([status])
+  @@map("approvals")
+}
+
+// Audit Logs (complete action history)
+model audit_logs {
+  id        String   @id @default(uuid())
+  user_id   String
+  agent_id  String?
+  tool      String?
+  action    String
+  outcome   String
+  metadata  Json     @default("{}")
+  timestamp DateTime @default(now())
+
+  @@index([user_id])
+  @@index([agent_id])
+  @@index([timestamp])
+  @@map("audit_logs")
+}

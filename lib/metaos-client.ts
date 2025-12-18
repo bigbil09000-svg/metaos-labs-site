@@ -1,0 +1,198 @@
+/**
+ * METAOS Backend API Client
+ * Central client for all backend communication
+ */
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/v1';
+
+class MetaOSClient {
+  private baseUrl: string;
+  private token: string | null = null;
+
+  constructor(baseUrl: string = API_BASE_URL) {
+    this.baseUrl = baseUrl;
+    
+    // Load token from localStorage on client side
+    if (typeof window !== 'undefined') {
+      this.token = localStorage.getItem('metaos_token');
+    }
+  }
+
+  setToken(token: string | null) {
+    this.token = token;
+    if (typeof window !== 'undefined') {
+      if (token) {
+        localStorage.setItem('metaos_token', token);
+      } else {
+        localStorage.removeItem('metaos_token');
+      }
+    }
+  }
+
+  getToken(): string | null {
+    return this.token;
+  }
+
+  private async request<T>(
+    endpoint: string,
+    options: RequestInit = {}
+  ): Promise<T> {
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    if (this.token) {
+      headers['Authorization'] = `Bearer ${this.token}`;
+    }
+
+    const response = await fetch(`${this.baseUrl}${endpoint}`, {
+      ...options,
+      headers,
+    });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({
+        message: 'An error occurred',
+      }));
+      throw new Error(error.message || `HTTP ${response.status}`);
+    }
+
+    return response.json();
+  }
+
+  // ==================== AUTH ====================
+
+  async signup(email: string, password: string, name?: string) {
+    const response = await this.request<{
+      user: any;
+      token: string;
+    }>('/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, name }),
+    });
+
+    this.setToken(response.token);
+    return response;
+  }
+
+  async login(email: string, password: string) {
+    const response = await this.request<{
+      user: any;
+      token: string;
+    }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+
+    this.setToken(response.token);
+    return response;
+  }
+
+  async logout() {
+    try {
+      await this.request('/auth/logout', { method: 'POST' });
+    } finally {
+      this.setToken(null);
+    }
+  }
+
+  async getCurrentUser() {
+    return this.request<any>('/auth/me');
+  }
+
+  // ==================== AGENTS ====================
+
+  async publishAgent(manifest: any) {
+    return this.request('/agents', {
+      method: 'POST',
+      body: JSON.stringify(manifest),
+    });
+  }
+
+  async listAgents() {
+    return this.request<any[]>('/agents');
+  }
+
+  async getAgent(agentId: string) {
+    return this.request<any>(`/agents/${agentId}`);
+  }
+
+  async installAgent(agentId: string) {
+    return this.request(`/agents/${agentId}/install`, {
+      method: 'POST',
+    });
+  }
+
+  async grantCapability(agentId: string, capability: string) {
+    return this.request(
+      `/agents/${agentId}/capabilities/${capability}/grant`,
+      { method: 'POST' }
+    );
+  }
+
+  async revokeCapability(agentId: string, capability: string) {
+    return this.request(
+      `/agents/${agentId}/capabilities/${capability}/revoke`,
+      { method: 'POST' }
+    );
+  }
+
+  // ==================== TOOLS ====================
+
+  async callTool(request: {
+    agent_id: string;
+    capability: string;
+    tool: string;
+    args: Record<string, any>;
+  }) {
+    return this.request<{
+      status: 'ok' | 'approval_required' | 'denied';
+      result?: any;
+      approval_id?: string;
+      preview?: {
+        action: string;
+        details: string;
+      };
+      reason?: string;
+    }>('/tools/call', {
+      method: 'POST',
+      body: JSON.stringify(request),
+    });
+  }
+
+  async executeApprovedTool(approvalId: string) {
+    return this.request(`/tools/execute-approved/${approvalId}`, {
+      method: 'POST',
+      body: JSON.stringify({ approvalId }),
+    });
+  }
+
+  // ==================== APPROVALS ====================
+
+  async getPendingApprovals() {
+    return this.request<any[]>('/approvals/pending');
+  }
+
+  async getApproval(approvalId: string) {
+    return this.request<any>(`/approvals/${approvalId}`);
+  }
+
+  async approveAction(approvalId: string) {
+    return this.request(`/approvals/${approvalId}/approve`, {
+      method: 'POST',
+    });
+  }
+
+  async denyAction(approvalId: string) {
+    return this.request(`/approvals/${approvalId}/deny`, {
+      method: 'POST',
+    });
+  }
+}
+
+// Export singleton instance
+export const metaosClient = new MetaOSClient();
+
+// Export class for custom instances
+export default MetaOSClient;

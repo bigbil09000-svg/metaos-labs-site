@@ -1,0 +1,27 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { AgentsModule } from './agents/agents.module';
+import { ToolsModule } from './tools/tools.module';
+import { ApprovalsModule } from './approvals/approvals.module';
+import { PolicyModule } from './policy/policy.module';
+import { AuditModule } from './audit/audit.module';
+
+@Module({
+  imports: [
+    // Global configuration
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+
+    // Core modules
+    AuthModule,
+    AgentsModule,
+    ToolsModule,
+    ApprovalsModule,
+    PolicyModule,
+    AuditModule,
+  ],
+})
+export class AppModule {}

@@ -13,7 +13,11 @@ export class AuthController {
       const data = SignupSchema.parse(body);
       return this.authService.signup(data.email, data.password, data.name);
     } catch (error) {
-      console.error('Signup error:', error);
+      console.error('Signup error details:', error);
+      // Return detailed error for debugging
+      if (error instanceof Error) {
+        throw new Error(`Signup failed: ${error.message}`);
+      }
       throw error;
     }
   }

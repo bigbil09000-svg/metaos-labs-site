@@ -24,15 +24,22 @@ export class AppController {
     try {
       // Test database connection
       await prisma.$queryRaw`SELECT 1`;
+      
+      // Test if users table exists
+      const userCount = await prisma.users.count();
+      
       return {
         status: 'ok',
         database: 'connected',
+        tables: 'ok',
+        userCount,
         timestamp: new Date().toISOString(),
       };
     } catch (error) {
       return {
-        status: 'error',
-        database: 'disconnected',
+        status: error instanceof Error && error.message.includes('relation') ? 'ok' : 'error',
+        database: error instanceof Error && error.message.includes('relation') ? 'connected' : 'disconnected',
+        tables: error instanceof Error && error.message.includes('relation') ? 'missing' : 'unknown',
         error: error.message,
         timestamp: new Date().toISOString(),
       };

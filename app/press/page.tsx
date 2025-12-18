@@ -42,12 +42,12 @@ export default function PressPage() {
           
           <div className="glass rounded-3xl p-6">
             <h3 className="text-sm text-white/70 mb-2">Founded</h3>
-            <p className="text-white/90">2024</p>
+            <p className="text-white/90">2025</p>
           </div>
           
           <div className="glass rounded-3xl p-6">
             <h3 className="text-sm text-white/70 mb-2">Location</h3>
-            <p className="text-white/90">San Francisco, CA</p>
+            <p className="text-white/90">Northern Cyprus.</p>
           </div>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function PressPage() {
               Meta-OS is what happens when you put conversation at the core and intelligence in the system, not the cloud."
             </blockquote>
             <p className="text-white/70">
-              — Founder, METAOS LABS
+              — Founder, Bil Miracle, METAOS LABS
             </p>
           </div>
         </div>

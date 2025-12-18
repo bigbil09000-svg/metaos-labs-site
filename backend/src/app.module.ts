@@ -6,6 +6,7 @@ import { ToolsModule } from './tools/tools.module';
 import { ApprovalsModule } from './approvals/approvals.module';
 import { PolicyModule } from './policy/policy.module';
 import { AuditModule } from './audit/audit.module';
+import { AppController } from './app.controller';
 
 @Module({
   imports: [
@@ -23,5 +24,6 @@ import { AuditModule } from './audit/audit.module';
     PolicyModule,
     AuditModule,
   ],
+  controllers: [AppController],
 })
 export class AppModule {}

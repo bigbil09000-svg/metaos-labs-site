@@ -66,6 +66,7 @@ export default function Navbar() {
             <Link href="/os" className="hover:text-white transition">Meta-OS</Link>
             <Link href="/agents" className="hover:text-white transition">Agents</Link>
             <Link href="/apps" className="hover:text-white transition">Apps</Link>
+            <Link href="/resources/developers" className="hover:text-white transition">Developers</Link>
             <Link href="/blog" className="hover:text-white transition">Blog</Link>
             <Link href="/investors" className="hover:text-white transition">Investors</Link>
           </nav>
@@ -141,6 +142,13 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
               >
                 Apps
+              </Link>
+              <Link 
+                href="/resources/developers" 
+                className="px-4 py-2 rounded-xl hover:bg-white/5 transition text-white/80 hover:text-white"
+                onClick={() => setIsOpen(false)}
+              >
+                Developers
               </Link>
               <Link 
                 href="/blog" 

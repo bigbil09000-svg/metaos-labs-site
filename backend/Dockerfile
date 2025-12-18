@@ -26,6 +26,9 @@ FROM node:20-alpine AS production
 
 WORKDIR /app
 
+# Install OpenSSL compatibility for Prisma
+RUN apk add --no-cache openssl1.1-compat
+
 # Install pnpm (no longer need build tools for bcryptjs)
 RUN npm install -g pnpm
 

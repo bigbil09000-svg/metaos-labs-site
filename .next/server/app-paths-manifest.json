@@ -1,7 +1,7 @@
 {
-  "/investors/page": "app/investors/page.js",
   "/page": "app/page.js",
-  "/blog/page": "app/blog/page.js",
+  "/icon/[[...__metadata_id__]]/route": "app/icon/[[...__metadata_id__]]/route.js",
+  "/api/system/status/route": "app/api/system/status/route.js",
   "/demo/page": "app/demo/page.js",
-  "/apps/page": "app/apps/page.js"
+  "/api/chat/history/route": "app/api/chat/history/route.js"
 }

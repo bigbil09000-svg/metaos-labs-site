@@ -29,16 +29,18 @@ WORKDIR /app
 # Install pnpm
 RUN npm install -g pnpm
 
-# Copy package files
+# Copy package files and prisma schema
 COPY package.json pnpm-lock.yaml* ./
+COPY prisma ./prisma
 
 # Install production dependencies only
 RUN pnpm install --prod --frozen-lockfile
 
+# Generate Prisma client in production
+RUN pnpm prisma:generate
+
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/prisma ./prisma
 
 # Expose port
 EXPOSE 3001

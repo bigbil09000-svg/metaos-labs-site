@@ -9,14 +9,24 @@ export class AuthController {
 
   @Post('signup')
   async signup(@Body() body: unknown) {
-    const data = SignupSchema.parse(body);
-    return this.authService.signup(data.email, data.password, data.name);
+    try {
+      const data = SignupSchema.parse(body);
+      return this.authService.signup(data.email, data.password, data.name);
+    } catch (error) {
+      console.error('Signup error:', error);
+      throw error;
+    }
   }
 
   @Post('login')
   async login(@Body() body: unknown) {
-    const data = LoginSchema.parse(body);
-    return this.authService.login(data.email, data.password);
+    try {
+      const data = LoginSchema.parse(body);
+      return this.authService.login(data.email, data.password);
+    } catch (error) {
+      console.error('Login error:', error);
+      throw error;
+    }
   }
 
   @Get('me')

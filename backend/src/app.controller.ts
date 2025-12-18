@@ -1,4 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
+import { prisma } from './common/db';
 
 @Controller()
 export class AppController {
@@ -19,10 +20,22 @@ export class AppController {
   }
 
   @Get('health')
-  getHealth() {
-    return {
-      status: 'ok',
-      timestamp: new Date().toISOString(),
-    };
+  async getHealth() {
+    try {
+      // Test database connection
+      await prisma.$queryRaw`SELECT 1`;
+      return {
+        status: 'ok',
+        database: 'connected',
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      return {
+        status: 'error',
+        database: 'disconnected',
+        error: error.message,
+        timestamp: new Date().toISOString(),
+      };
+    }
   }
 }

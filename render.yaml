@@ -1,10 +1,11 @@
-# This file tells Render to only deploy the backend
 services:
   - type: web
     name: metaos-backend
-    env: docker
+    runtime: docker
     rootDir: backend
+    dockerfilePath: ./Dockerfile
     plan: starter
+    region: oregon
     envVars:
       - key: NODE_ENV
         value: production

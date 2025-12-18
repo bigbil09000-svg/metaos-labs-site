@@ -31,8 +31,9 @@ export default function Footer() {
             <div className="font-semibold mb-3 text-sm md:text-base">Resources</div>
             <div className="space-y-2 text-xs md:text-sm text-white/70">
               <Link href="/resources/docs" className="block hover:text-white">Documentation</Link>
-              <a href="#" className="block hover:text-white">Developer SDK</a>
-              <a href="#" className="block hover:text-white">API Reference</a>
+              <Link href="/resources/developers" className="block hover:text-white">Developer SDK</Link>
+              <Link href="/resources/developers/api" className="block hover:text-white">API Reference</Link>
+              <Link href="/resources/developers/examples" className="block hover:text-white">Examples</Link>
               <a href="https://discord.gg/metaos" target="_blank" rel="noopener noreferrer" className="block hover:text-white">Community</a>
             </div>
           </div>

@@ -36,8 +36,8 @@ COPY prisma ./prisma
 # Install production dependencies only
 RUN pnpm install --prod --frozen-lockfile
 
-# Generate Prisma client in production (using npx to access prisma CLI)
-RUN npx prisma generate
+# Generate Prisma client in production (pin to v5.22.0 to match lockfile)
+RUN npx prisma@5.22.0 generate
 
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist

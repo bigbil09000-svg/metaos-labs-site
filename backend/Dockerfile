@@ -33,8 +33,8 @@ RUN npm install -g pnpm
 COPY package.json pnpm-lock.yaml* ./
 COPY prisma ./prisma
 
-# Install production dependencies only
-RUN pnpm install --prod --frozen-lockfile
+# Install production dependencies with build scripts enabled
+RUN pnpm install --prod --frozen-lockfile --config.ignore-scripts=false
 
 # Generate Prisma client in production (pin to v5.22.0 to match lockfile)
 RUN npx prisma@5.22.0 generate

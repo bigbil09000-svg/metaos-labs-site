@@ -12,12 +12,75 @@ export default function AppsPage() {
       <section className="mx-auto max-w-6xl px-5 pt-14 md:pt-20">
         <div className="glass rounded-[32px] p-8 md:p-12">
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">
-            Meta-OS Apps & Interface
+            Build for Meta-OS
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            Experience the complete Meta-OS ecosystem — from the launcher to every core app, 
-            designed with AI-first principles and seamless navigation.
+            Create intelligent agents for the next generation of mobile computing. 
+            Join the developers shaping the AI-first OS.
           </p>
+        </div>
+      </section>
+
+      {/* Why Build for Meta-OS */}
+      <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
+        <div className="glass rounded-3xl p-8 md:p-10">
+          <h2 className="text-3xl font-semibold mb-6">Why Build Agents for Meta-OS?</h2>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="glass rounded-2xl p-6">
+              <div className="text-2xl mb-3">🎯</div>
+              <h3 className="font-semibold text-white mb-2">Priority Access</h3>
+              <p className="text-sm text-white/70">
+                Early developers get first access to new APIs, beta features, and direct feedback loops with our team.
+              </p>
+            </div>
+
+            <div className="glass rounded-2xl p-6">
+              <div className="text-2xl mb-3">🔧</div>
+              <h3 className="font-semibold text-white mb-2">Influence the Platform</h3>
+              <p className="text-sm text-white/70">
+                Shape the Agent SDK and system APIs. Your feedback directly influences how Meta-OS evolves.
+              </p>
+            </div>
+
+            <div className="glass rounded-2xl p-6">
+              <div className="text-2xl mb-3">🏆</div>
+              <h3 className="font-semibold text-white mb-2">Public Recognition</h3>
+              <p className="text-sm text-white/70">
+                Featured placement in the Agent Store, developer spotlights, and co-marketing opportunities.
+              </p>
+            </div>
+
+            <div className="glass rounded-2xl p-6">
+              <div className="text-2xl mb-3">💰</div>
+              <h3 className="font-semibold text-white mb-2">Monetization Built-In</h3>
+              <p className="text-sm text-white/70">
+                Simple subscription models, one-time purchases, or freemium tiers — with transparent revenue sharing.
+              </p>
+            </div>
+
+            <div className="glass rounded-2xl p-6">
+              <div className="text-2xl mb-3">🚀</div>
+              <h3 className="font-semibold text-white mb-2">Distribution at Scale</h3>
+              <p className="text-sm text-white/70">
+                Your agent reaches every Meta-OS user. No marketing required — the platform brings users to you.
+              </p>
+            </div>
+
+            <div className="glass rounded-2xl p-6">
+              <div className="text-2xl mb-3">🤝</div>
+              <h3 className="font-semibold text-white mb-2">Developer Community</h3>
+              <p className="text-sm text-white/70">
+                Join a curated community of builders shaping the future of mobile. Direct access to our Discord and forums.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 p-6 bg-gradient-to-r from-green-600/10 to-emerald-600/10 rounded-2xl border border-green-500/20">
+            <p className="text-center text-white/90">
+              <span className="font-semibold">Early builder advantage:</span> Developers who join now will be grandfathered into favorable revenue splits and gain founder-level status in the ecosystem.
+            </p>
+          </div>
         </div>
       </section>
 

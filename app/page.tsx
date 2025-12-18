@@ -67,6 +67,91 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Why Now Section */}
+      <section className="mx-auto max-w-6xl px-5 mt-16 md:mt-24">
+        <div className="glass rounded-[32px] p-8 md:p-12">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Why Now?</h2>
+            <p className="mt-5 text-lg text-white/75 leading-relaxed">
+              Three fundamental shifts make Meta-OS possible today:
+            </p>
+            
+            <div className="mt-10 grid md:grid-cols-3 gap-6 text-left">
+              <div className="glass rounded-2xl p-6">
+                <div className="text-2xl mb-3">⚡</div>
+                <h3 className="font-semibold text-white mb-2">On-device AI accelerators</h3>
+                <p className="text-sm text-white/70">
+                  Modern phones now have dedicated neural processing units capable of running sophisticated models locally.
+                </p>
+              </div>
+              
+              <div className="glass rounded-2xl p-6">
+                <div className="text-2xl mb-3">🧠</div>
+                <h3 className="font-semibold text-white mb-2">Mature language models</h3>
+                <p className="text-sm text-white/70">
+                  AI has reached the inflection point where it truly understands intent, context, and can orchestrate complex tasks.
+                </p>
+              </div>
+              
+              <div className="glass rounded-2xl p-6">
+                <div className="text-2xl mb-3">😮‍💨</div>
+                <h3 className="font-semibold text-white mb-2">Users exhausted by apps</h3>
+                <p className="text-sm text-white/70">
+                  People are drowning in apps, notifications, and context switching. The market is ready for a new paradigm.
+                </p>
+              </div>
+            </div>
+            
+            <p className="mt-8 text-white/60 italic">
+              Meta-OS exists because the platform stack finally caught up to the idea.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Use Cases Section */}
+      <section className="mx-auto max-w-6xl px-5 mt-16 md:mt-24">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">What Meta-OS Is Good At</h2>
+          <p className="mt-3 text-white/75">Real scenarios where conversation beats apps</p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="glass rounded-3xl p-6 hover:bg-white/5 transition">
+            <div className="text-3xl mb-4">📅</div>
+            <h3 className="text-xl font-semibold mb-3">Daily coordination</h3>
+            <div className="mb-4 p-4 bg-black/20 rounded-2xl border border-white/10">
+              <p className="text-sm text-green-400">"Reschedule my 3pm to tomorrow and notify everyone."</p>
+            </div>
+            <p className="text-sm text-white/70">
+              Meta-OS handles calendar changes, sends updates, and adjusts related events — all from one sentence.
+            </p>
+          </div>
+
+          <div className="glass rounded-3xl p-6 hover:bg-white/5 transition">
+            <div className="text-3xl mb-4">💬</div>
+            <h3 className="text-xl font-semibold mb-3">Communication cleanup</h3>
+            <div className="mb-4 p-4 bg-black/20 rounded-2xl border border-white/10">
+              <p className="text-sm text-green-400">"Summarize unread messages and draft replies."</p>
+            </div>
+            <p className="text-sm text-white/70">
+              Get intelligent summaries across all channels and AI-drafted responses you can review before sending.
+            </p>
+          </div>
+
+          <div className="glass rounded-3xl p-6 hover:bg-white/5 transition">
+            <div className="text-3xl mb-4">✈️</div>
+            <h3 className="text-xl font-semibold mb-3">Travel & planning</h3>
+            <div className="mb-4 p-4 bg-black/20 rounded-2xl border border-white/10">
+              <p className="text-sm text-green-400">"Plan my SF trip, track confirmations, and adjust my calendar."</p>
+            </div>
+            <p className="text-sm text-white/70">
+              Meta-OS coordinates flights, hotels, activities, and automatically blocks time on your calendar.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Product Mockups */}
       <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
         <div className="text-center mb-8">
@@ -271,6 +356,58 @@ export default function Home() {
             <h3 className="text-lg font-semibold tracking-tight">Agent Store</h3>
             <p className="mt-2 text-sm text-white/75">Install abilities, not apps</p>
           </Link>
+        </div>
+      </section>
+
+      {/* Trust Principles */}
+      <section className="mx-auto max-w-6xl px-5 mt-16 md:mt-24">
+        <div className="glass rounded-[32px] p-8 md:p-12">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-center">
+              What We Will Never Do
+            </h2>
+            <p className="mt-4 text-center text-white/75">
+              Trust is the foundation of an operating system. Here's our commitment to you.
+            </p>
+            
+            <div className="mt-10 space-y-6">
+              <div className="glass rounded-2xl p-6 flex items-start gap-4">
+                <div className="text-2xl">🔒</div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-white mb-2">We will never sell your data</h3>
+                  <p className="text-sm text-white/70">
+                    Your conversations, preferences, and personal information stay private. We don't build advertising profiles or sell to third parties. Ever.
+                  </p>
+                </div>
+              </div>
+
+              <div className="glass rounded-2xl p-6 flex items-start gap-4">
+                <div className="text-2xl">👁️</div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-white mb-2">We will never run silent background actions</h3>
+                  <p className="text-sm text-white/70">
+                    Every action Meta-OS takes on your behalf requires your explicit permission or confirmation. No hidden operations, no surprises.
+                  </p>
+                </div>
+              </div>
+
+              <div className="glass rounded-2xl p-6 flex items-start gap-4">
+                <div className="text-2xl">🎛️</div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-white mb-2">We will never remove user control</h3>
+                  <p className="text-sm text-white/70">
+                    You own your device and your choices. Meta-OS augments your capabilities — it never locks you in or takes away control.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 p-6 bg-gradient-to-r from-blue-600/10 to-purple-600/10 rounded-2xl border border-blue-500/20">
+                <p className="text-sm text-white/90 text-center">
+                  <span className="font-semibold">Privacy by design.</span> All AI processing happens on your device by default. Your data never leaves your phone unless you explicitly choose to share it.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

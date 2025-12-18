@@ -12,6 +12,7 @@ export default function Footer() {
               <Link href="/technology" className="block hover:text-white">Technology</Link>
               <Link href="/os" className="block hover:text-white">Meta-OS</Link>
               <Link href="/agents" className="block hover:text-white">Agent Store</Link>
+              <Link href="/roadmap" className="block hover:text-white">Roadmap</Link>
             </div>
           </div>
 
@@ -20,6 +21,7 @@ export default function Footer() {
             <div className="space-y-2 text-xs md:text-sm text-white/70">
               <Link href="/blog" className="block hover:text-white">Blog</Link>
               <Link href="/investors" className="block hover:text-white">Investors</Link>
+              <Link href="/press" className="block hover:text-white">Press</Link>
               <Link href="/join" className="block hover:text-white">Careers</Link>
               <a href="mailto:investors@metaoslabs.com" className="block hover:text-white">Contact</a>
             </div>

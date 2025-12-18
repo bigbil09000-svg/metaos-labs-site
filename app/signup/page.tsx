@@ -31,16 +31,18 @@ export default function SignupPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Signup failed');
+        // Handle specific error messages from backend
+        throw new Error(data.message || data.error || 'Signup failed');
       }
 
       // Store token
-      localStorage.setItem('token', data.access_token);
+      localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
       // Redirect to dashboard
       router.push('/dashboard');
     } catch (err: any) {
+      console.error('Signup error:', err);
       setError(err.message || 'An error occurred during signup');
     } finally {
       setLoading(false);
@@ -106,11 +108,11 @@ export default function SignupPage() {
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   required
-                  minLength={6}
+                  minLength={8}
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition"
                   placeholder="••••••••"
                 />
-                <p className="text-xs text-white/50 mt-1">Minimum 6 characters</p>
+                <p className="text-xs text-white/50 mt-1">Minimum 8 characters</p>
               </div>
 
               <button

@@ -26,10 +26,7 @@ FROM node:20-alpine AS production
 
 WORKDIR /app
 
-# Install build dependencies for native modules (bcrypt)
-RUN apk add --no-cache python3 make g++
-
-# Install pnpm
+# Install pnpm (no longer need build tools for bcryptjs)
 RUN npm install -g pnpm
 
 # Copy package files and prisma schema
@@ -37,11 +34,8 @@ COPY package.json pnpm-lock.yaml* ./
 COPY prisma ./prisma
 COPY .npmrc ./
 
-# Install production dependencies with build scripts enabled
-RUN pnpm install --prod --frozen-lockfile --config.ignore-scripts=false
-
-# Force rebuild bcrypt to compile native bindings
-RUN pnpm rebuild bcrypt
+# Install production dependencies
+RUN pnpm install --prod --frozen-lockfile
 
 # Generate Prisma client in production (pin to v5.22.0 to match lockfile)
 RUN npx prisma@5.22.0 generate

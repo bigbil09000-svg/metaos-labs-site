@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { prisma } from '../common/db';
 import { UnauthorizedError, ConflictError } from '../common/errors';
 import type { User } from '../common/types';

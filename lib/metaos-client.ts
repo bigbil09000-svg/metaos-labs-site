@@ -91,7 +91,10 @@ class MetaOSClient {
 
   async logout() {
     try {
-      await this.request('/auth/logout', { method: 'POST' });
+      await this.request('/auth/logout', { 
+        method: 'POST',
+        body: JSON.stringify({})
+      });
     } finally {
       this.setToken(null);
     }

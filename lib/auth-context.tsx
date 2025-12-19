@@ -57,6 +57,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     await metaosClient.logout();
     setUser(null);
+    // Redirect to home page after logout
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+    }
   };
 
   return (

@@ -10,139 +10,125 @@ export default function QuickstartPage() {
       <h2 className="text-2xl font-semibold mt-8 mb-4">1. Install the CLI</h2>
       
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
-        <pre className="text-sm text-gray-300"><code>npm install -g @metaos/cli</code></pre>
+        <pre className="text-sm text-gray-300"><code>npm install -g @metaoslabs/cli</code></pre>
       </div>
 
-      <h2 className="text-2xl font-semibold mt-8 mb-4">2. Create a New Agent</h2>
-      
-      <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
-        <pre className="text-sm text-gray-300"><code>{`metaos create my-agent
-cd my-agent`}</code></pre>
-      </div>
-
-      <p className="text-gray-300 mb-6">
-        This scaffolds a new agent project with the following structure:
+      <p className="text-gray-300 mb-4">
+        Or for local development, clone the repo and link:
       </p>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
-        <pre className="text-sm text-gray-300"><code>{`my-agent/
-├── manifest.json    # Agent metadata & capabilities
-├── agent.js         # Main agent logic
-├── test/           # Test files
-└── package.json    # Dependencies`}</code></pre>
+        <pre className="text-sm text-gray-300"><code>{`git clone https://github.com/metaoslabs/metaos-labs-site
+cd metaos-labs-site/cli
+npm link`}</code></pre>
       </div>
 
-      <h2 className="text-2xl font-semibold mt-8 mb-4">3. Define Your Manifest</h2>
+      <h2 className="text-2xl font-semibold mt-8 mb-4">2. Initialize Your Project</h2>
+      
+      <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
+        <pre className="text-sm text-gray-300"><code>{`mkdir my-agent && cd my-agent
+metaos init`}</code></pre>
+      </div>
 
-      <p className="text-gray-300 mb-4">
-        Edit <code className="text-purple-400">manifest.json</code> to declare your agent's identity and required capabilities:
+      <p className="text-gray-300 mb-6">
+        This creates a <code className="text-purple-400">metaos.json</code> configuration file:
       </p>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
         <pre className="text-sm text-gray-300"><code>{`{
-  "id": "com.example.note-taker",
-  "name": "Smart Note Taker",
-  "version": "0.1.0",
-  "description": "Automatically captures and organizes notes",
-  "capabilities": [
-    "storage.write",
-    "storage.read"
-  ],
-  "scopes": {
-    "storage.write": ["metaos://notes/*"]
-  }
+  "backendUrl": "http://localhost:4000",
+  "agents": []
 }`}</code></pre>
       </div>
 
-      <h2 className="text-2xl font-semibold mt-8 mb-4">4. Implement Agent Logic</h2>
+      <h2 className="text-2xl font-semibold mt-8 mb-4">3. Start the Backend (Local Testing)</h2>
 
       <p className="text-gray-300 mb-4">
-        Edit <code className="text-purple-400">agent.js</code> to handle user intents:
+        In the backend directory, start the development server:
       </p>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
-        <pre className="text-sm text-gray-300"><code>{`export async function handleIntent(intent, context, tools) {
-  if (intent === "save_note") {
-    // Save note to storage
-    await tools.storage.write({
-      path: "metaos://notes/" + Date.now() + ".md",
-      content: context.text
-    });
+        <pre className="text-sm text-gray-300"><code>{`cd metaos-labs-site/backend
+npm run start:dev
 
-    // Return success card
-    return {
-      type: "result",
-      title: "Note saved",
-      body: \`Saved "\${context.text.substring(0, 50)}..."\`
-    };
-  }
-
-  if (intent === "list_notes") {
-    // Read all notes
-    const notes = await tools.storage.read({
-      path: "metaos://notes/*"
-    });
-
-    return {
-      type: "summary",
-      title: "Your Notes",
-      body: \`You have \${notes.length} notes\`,
-      actions: [
-        { label: "View all", intent: "notes.viewAll" }
-      ]
-    };
-  }
-}
-
-export const intents = ["save_note", "list_notes"];`}</code></pre>
+# Backend starts on http://localhost:4000`}</code></pre>
       </div>
 
-      <h2 className="text-2xl font-semibold mt-8 mb-4">5. Test Locally</h2>
+      <h2 className="text-2xl font-semibold mt-8 mb-4">4. Test Your First Agent</h2>
 
       <p className="text-gray-300 mb-4">
-        Run your agent in the local simulator:
+        Run an agent with the CLI. The backend currently supports <code className="text-purple-400">storage.write</code> for demo purposes:
       </p>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
-        <pre className="text-sm text-gray-300"><code>{`metaos dev
+        <pre className="text-sm text-gray-300"><code>{`metaos agent run travel --intent notes.write "Trip to Paris - remember Eiffel Tower"
 
-# In another terminal, trigger intents:
-metaos test save_note --text "Remember to buy milk"`}</code></pre>
+# Output:
+# 🤖 Running agent: travel
+# 📝 Intent: notes.write
+# 📦 Args: Trip to Paris - remember Eiffel Tower
+# 
+# ┌─────────────────────────────────────┐
+# │  ✅ Saved to notes                  │
+# │  📁 Path: metaos://notes/travel...  │
+# │  📊 Size: 43 bytes                  │
+# └─────────────────────────────────────┘`}</code></pre>
+      </div>
+
+      <h2 className="text-2xl font-semibold mt-8 mb-4">5. Understanding the Flow</h2>
+
+      <p className="text-gray-300 mb-6">
+        Here's what happens when you run an agent:
+      </p>
+
+      <ol className="list-decimal list-inside text-gray-300 mb-6 space-y-3">
+        <li>CLI sends HTTP POST to <code className="text-purple-400">/v1/tools/call</code></li>
+        <li>Backend's Tool Gateway receives the request</li>
+        <li>In demo mode (no auth), handles basic tools like <code className="text-purple-400">storage.write</code></li>
+        <li>Returns result: <code className="text-purple-400">{`{status:'ok', result:{ok:true, path, bytes}}`}</code></li>
+        <li>CLI displays formatted output card</li>
+      </ol>
+
+      <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6 mb-8">
+        <h3 className="text-xl font-semibold mb-2 text-blue-400">🔧 Tool Gateway Architecture</h3>
+        <p className="text-gray-300 text-sm mb-4">
+          The Tool Gateway supports two modes:
+        </p>
+        <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
+          <li><strong>Demo Mode:</strong> No authentication required, returns mock responses (perfect for testing)</li>
+          <li><strong>Authenticated Mode:</strong> Full platform controls with agent verification, capability grants, policy evaluation, approvals, and audit logs</li>
+        </ul>
+      </div>
+
+      <h2 className="text-2xl font-semibold mt-8 mb-4">6. Production Use</h2>
+
+      <p className="text-gray-300 mb-4">
+        For production, update your <code className="text-purple-400">metaos.json</code> to point to the live backend:
+      </p>
+
+      <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
+        <pre className="text-sm text-gray-300"><code>{`{
+  "backendUrl": "https://metaos-backend.onrender.com/v1",
+  "agents": []
+}`}</code></pre>
       </div>
 
       <p className="text-gray-300 mb-6">
-        The simulator provides:
-      </p>
-
-      <ul className="list-disc list-inside text-gray-300 mb-6 space-y-2">
-        <li>Fake tool implementations (no real data modified)</li>
-        <li>Mock user context</li>
-        <li>Approval flow preview</li>
-        <li>Trace logging (intent → tools → response)</li>
-      </ul>
-
-      <h2 className="text-2xl font-semibold mt-8 mb-4">6. Package & Publish</h2>
-
-      <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
-        <pre className="text-sm text-gray-300"><code>{`metaos build
-metaos publish`}</code></pre>
-      </div>
-
-      <p className="text-gray-300 mb-6">
-        This creates a signed package and submits it to the METAOS agent registry.
+        Authenticate with your API key (from dashboard) for full platform capabilities.
       </p>
 
       <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6 mb-8">
-        <h3 className="text-xl font-semibold mb-2 text-blue-400">💡 What Happens Next?</h3>
+        <h3 className="text-xl font-semibold mb-2 text-blue-400">💡 Current Status & Roadmap</h3>
         <p className="text-gray-300 text-sm mb-4">
-          After publishing:
+          The CLI and Tool Gateway are functional for basic testing. Coming soon:
         </p>
-        <ol className="list-decimal list-inside text-gray-300 text-sm space-y-2">
-          <li>METAOS reviews your agent (privacy, permissions, content policy)</li>
-          <li>Once approved, users can discover and install your agent</li>
-          <li>Users explicitly grant capabilities (storage.write, etc.)</li>
-          <li>Your agent runs securely in their personal OS</li>
-        </ol>
+        <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
+          <li><strong>More Tools:</strong> storage.read, web.search, web.fetch, terminal.exec, and more</li>
+          <li><strong>Agent Registry:</strong> Publish and discover agents via the marketplace</li>
+          <li><strong>Capability Grants:</strong> Fine-grained permission control per agent</li>
+          <li><strong>Approval System:</strong> User confirmation for sensitive operations</li>
+          <li><strong>Audit Logs:</strong> Track all agent actions for security and debugging</li>
+        </ul>
       </div>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">Next Steps</h2>

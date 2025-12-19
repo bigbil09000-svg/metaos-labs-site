@@ -45,6 +45,8 @@ export class AppController {
         error: error.message,
         timestamp: new Date().toISOString(),
       };
+    }
+  }
 
   @Get('config-check')
   async getConfigCheck() {
@@ -54,7 +56,5 @@ export class AppController {
       nodeEnv: this.configService.get('NODE_ENV'),
       port: this.configService.get('PORT'),
     };
-  }
-    }
   }
 }

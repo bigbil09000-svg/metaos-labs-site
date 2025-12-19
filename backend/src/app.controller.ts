@@ -1,8 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { prisma } from './common/db';
 
 @Controller()
 export class AppController {
+  constructor(private configService: ConfigService) {}
   @Get()
   getRoot() {
     return {
@@ -43,6 +45,16 @@ export class AppController {
         error: error.message,
         timestamp: new Date().toISOString(),
       };
+
+  @Get('config-check')
+  async getConfigCheck() {
+    return {
+      hasJwtSecret: !!this.configService.get('JWT_SECRET'),
+      hasDatabaseUrl: !!this.configService.get('DATABASE_URL'),
+      nodeEnv: this.configService.get('NODE_ENV'),
+      port: this.configService.get('PORT'),
+    };
+  }
     }
   }
 }

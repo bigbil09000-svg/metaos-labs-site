@@ -1,0 +1,11 @@
+{
+  "name": "@metaoslabs/cli",
+  "version": "1.0.0",
+  "description": "METAOS CLI for agent development and testing",
+  "bin": {
+    "metaos": "./bin/metaos.js"
+  },
+  "keywords": ["metaos", "agents", "cli"],
+  "author": "METAOS LABS",
+  "license": "MIT"
+}

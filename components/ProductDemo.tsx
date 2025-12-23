@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 type Scene = {
   id: number;
@@ -224,6 +225,14 @@ export default function ProductDemo() {
       <div className="max-w-6xl mx-auto px-5 pt-8 pb-6">
         <div className="flex items-center justify-between">
           <div>
+            <div className="flex items-center gap-4 mb-3">
+              <Link 
+                href="/" 
+                className="px-4 py-2 bg-white/10 rounded-xl font-medium hover:bg-white/20 transition flex items-center gap-2 text-sm"
+              >
+                <span>←</span> Home
+              </Link>
+            </div>
             <h1 className="text-3xl md:text-4xl font-semibold">Productivity OS Layer</h1>
             <p className="text-white/60 mt-2">Multi-app container system with integrated AI - 3 minute demo</p>
           </div>

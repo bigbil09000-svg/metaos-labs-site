@@ -64,7 +64,7 @@ export default function PressPage() {
               Meta-OS is what happens when you put conversation at the core and intelligence in the system, not the cloud."
             </blockquote>
             <p className="text-white/70">
-              — Founder, Bil Miracle, METAOS LABS
+              — Founder, Bil, CHINEDU OKAFOR - METAOS LABS
             </p>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PatentDiagrams from "@/components/PatentDiagrams";
 
 function Pill({ title, desc }: { title: string; desc: string }) {
   return (
@@ -299,6 +300,11 @@ export default function VisionPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Patent Diagrams Section */}
+      <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
+        <PatentDiagrams />
       </section>
 
       {/* Investment Opportunity */}

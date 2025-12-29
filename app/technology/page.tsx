@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PatentDiagrams from "@/components/PatentDiagrams";
 
 function Feature({ title, desc }: { title: string; desc: string }) {
   return (
@@ -69,6 +70,10 @@ export default function TechnologyPage() {
             />
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
+        <PatentDiagrams />
       </section>
 
       <Footer />

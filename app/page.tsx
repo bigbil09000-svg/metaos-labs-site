@@ -168,7 +168,6 @@ export default function Home() {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-lg font-semibold text-white">Meta-OS Interface</h3>
-                  <p className="text-sm text-white/60 mt-1">Live from production</p>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full">
                   <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>

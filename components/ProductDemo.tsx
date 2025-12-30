@@ -389,7 +389,6 @@ export default function ProductDemo() {
                       <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-green-400 bg-clip-text text-transparent">
                         META-OS
                       </div>
-                      <div className="text-sm text-white/60">AI-Native Operating System</div>
                       
                       {/* Loading dots */}
                       <div className="flex justify-center gap-2 pt-4">

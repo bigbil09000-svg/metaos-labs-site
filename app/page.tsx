@@ -167,55 +167,75 @@ export default function Home() {
             
             {/* Phone mockup */}
             <div className="mx-auto max-w-[300px] aspect-[9/19] bg-black/40 rounded-[2.5rem] p-3 border border-white/20">
-              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2rem] p-4 flex flex-col">
-                {/* Status bar */}
-                <div className="flex justify-between items-center text-xs text-white/60 mb-4">
-                  <span>9:41</span>
-                  <div className="flex gap-1">
-                    <span>📶</span>
-                    <span>🔋</span>
+              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2rem] p-4 flex flex-col justify-between">
+                {/* Time and Date */}
+                <div className="text-center mb-4">
+                  <div className="text-3xl font-light text-white mb-1">9:41</div>
+                  <div className="text-xs text-white/60">Monday, December 30</div>
+                </div>
+
+                {/* System Status Cards */}
+                <div className="space-y-2 mb-4">
+                  <div className="flex gap-2">
+                    <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
+                      <span>🔋</span>
+                      <span className="text-green-400">78%</span>
+                    </div>
+                    <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
+                      <span>📶</span>
+                      <span className="text-white/70">5G</span>
+                    </div>
+                    <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
+                      <span>💾</span>
+                      <span className="text-white/70">42GB</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Conversation */}
-                <div className="flex-1 space-y-3 overflow-hidden">
-                  <div className="text-right">
-                    <div className="inline-block bg-blue-600/80 rounded-2xl px-4 py-2 text-sm">
-                      Schedule a dinner with the team next week
-                    </div>
+                {/* METAOS Branding */}
+                <div className="text-center mb-4">
+                  <div className="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-1">
+                    METAOS
                   </div>
-                  
-                  <div className="text-left">
-                    <div className="inline-block bg-white/10 rounded-2xl px-4 py-2 text-sm">
-                      I found 3 available times next week when everyone is free. Would Tuesday 7pm work?
-                    </div>
-                  </div>
-
-                  {/* Action cards */}
-                  <div className="glass rounded-2xl p-3 text-xs">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold">📅 Calendar</span>
-                      <span className="text-white/60">Tue, Dec 24</span>
-                    </div>
-                    <div className="text-white/75">Team Dinner • 7:00 PM</div>
-                    <div className="text-white/60 mt-1">5 attendees confirmed</div>
-                  </div>
-
-                  <div className="glass rounded-2xl p-3 text-xs">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold">🍽️ Restaurant Agent</span>
-                      <span className="text-green-400">Ready</span>
-                    </div>
-                    <div className="text-white/75">Suggested: 3 restaurants nearby</div>
-                  </div>
+                  <div className="text-xs text-white/60">AI-Native Operating System</div>
                 </div>
 
-                {/* Input */}
-                <div className="mt-4 glass rounded-2xl px-4 py-3 flex items-center gap-2">
-                  <span className="text-white/40 text-sm flex-1">Ask me anything...</span>
-                  <div className="w-6 h-6 rounded-full bg-blue-600/80 flex items-center justify-center text-xs">
-                    🎤
-                  </div>
+                {/* Core Apps Grid */}
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  {[
+                    { icon: '🤖', label: 'Meta Assistant', color: '#00ff88' },
+                    { icon: '📱', label: 'Phone', color: '#00aaff' },
+                    { icon: '💬', label: 'Messages', color: '#ff4444' },
+                    { icon: '👥', label: 'Contacts', color: '#ff9900' },
+                    { icon: '📅', label: 'Calendar', color: '#9c27b0' },
+                    { icon: '🧠', label: 'Memory', color: '#ff6b6b' }
+                  ].map((app, idx) => (
+                    <div key={idx} className="flex flex-col items-center gap-1">
+                      <div 
+                        className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg"
+                        style={{ backgroundColor: `${app.color}20`, border: `1px solid ${app.color}40` }}
+                      >
+                        <span className="text-lg">{app.icon}</span>
+                      </div>
+                      <span className="text-[9px] text-white/80 text-center leading-tight">{app.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Quick Actions Bar */}
+                <div className="flex justify-center gap-4 glass rounded-xl py-2 px-3">
+                  <button className="flex items-center gap-1 text-xs text-white/70">
+                    <span className="text-sm">🎙️</span>
+                    <span>Voice</span>
+                  </button>
+                  <button className="flex items-center gap-1 text-xs text-white/70">
+                    <span className="text-sm">🔍</span>
+                    <span>Search</span>
+                  </button>
+                  <button className="flex items-center gap-1 text-xs text-white/70">
+                    <span className="text-sm">⚙️</span>
+                    <span>Settings</span>
+                  </button>
                 </div>
               </div>
             </div>

@@ -359,88 +359,259 @@ export default function ProductDemo() {
 
                 {/* Home Screen for Scene 0 */}
                 {currentScene === 0 && (
-                  <div className="flex-1 flex flex-col items-center justify-center space-y-6 animate-fade-in">
-                    {/* Meta Assistant Icon */}
-                    <div className="relative">
-                      <div className="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center shadow-2xl shadow-purple-500/50">
-                        <span className="text-5xl">🤖</span>
-                      </div>
-                      {sceneProgress > 20 && (
-                        <div className="absolute -bottom-1 -right-1 px-2 py-1 bg-green-500 rounded-lg text-xs font-bold border-2 border-[#0A0E14]">
-                          AI
-                        </div>
-                      )}
+                  <div className="flex-1 flex flex-col items-center justify-between py-4 px-4 animate-fade-in">
+                    {/* Time and Date */}
+                    <div className="text-center mb-6 mt-2">
+                      <div className="text-4xl font-light text-white mb-1">9:41</div>
+                      <div className="text-sm text-white/60">Monday, December 30</div>
                     </div>
 
-                    {/* Title */}
-                    {sceneProgress > 15 && (
-                      <div className="text-center space-y-2 animate-fade-in">
-                        <h1 className="text-2xl font-bold">METAOS</h1>
-                        <p className="text-xs text-white/60">AI-Native Operating System</p>
-                        <p className="text-xs text-green-400">⚡ Full OS • AOSP Fork • On-Device AI</p>
-                      </div>
-                    )}
-
-                    {/* System Status */}
-                    {sceneProgress > 40 && (
-                      <div className="w-full px-4 space-y-2 animate-fade-in">
-                        <div className="glass rounded-xl p-3 text-xs">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="font-semibold">🧠 LLM</span>
-                            <span className="text-green-400">Llama 3.1 8B (Q4)</span>
-                          </div>
-                          <div className="h-1 bg-white/10 rounded-full overflow-hidden">
-                            <div className="h-full bg-green-500 w-[85%]"></div>
-                          </div>
+                    {/* System Status Cards */}
+                    <div className="w-full space-y-2 mb-4">
+                      <div className="flex gap-2">
+                        <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
+                          <span>🔋</span>
+                          <span className="text-green-400">78%</span>
                         </div>
-                        <div className="glass rounded-xl p-3 text-xs">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="font-semibold">🎤 Speech</span>
-                            <span className="text-green-400">Whisper-tiny</span>
-                          </div>
-                          <div className="h-1 bg-white/10 rounded-full overflow-hidden">
-                            <div className="h-full bg-green-500 w-[92%]"></div>
-                          </div>
+                        <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
+                          <span>📶</span>
+                          <span className="text-white/70">5G</span>
+                        </div>
+                        <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
+                          <span>💾</span>
+                          <span className="text-white/70">42GB</span>
                         </div>
                       </div>
-                    )}
+                    </div>
 
-                    {/* Quick Actions */}
-                    {sceneProgress > 60 && (
-                      <div className="grid grid-cols-4 gap-3 w-full px-4 animate-fade-in">
-                        {[
-                          { icon: '📱', label: 'Apps', color: 'from-green-500 to-emerald-500' },
-                          { icon: '🎙️', label: 'Voice', color: 'from-blue-500 to-cyan-500' },
-                          { icon: '⚙️', label: 'Control', color: 'from-orange-500 to-red-500' },
-                          { icon: '🤖', label: 'Agents', color: 'from-purple-500 to-pink-500' }
-                        ].map((app, idx) => (
-                          <div key={idx} className="flex flex-col items-center gap-2">
-                            <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${app.color} flex items-center justify-center shadow-lg`}>
-                              <span className="text-2xl">{app.icon}</span>
-                            </div>
-                            <span className="text-xs text-white/80">{app.label}</span>
+                    {/* METAOS Branding */}
+                    <div className="text-center mb-6">
+                      <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-1">
+                        METAOS
+                      </div>
+                      <div className="text-xs text-white/60">AI-Native Operating System</div>
+                    </div>
+
+                    {/* Core Apps Grid - Matching actual Meta-OS launcher */}
+                    <div className="grid grid-cols-3 gap-4 w-full mb-6">
+                      {[
+                        { icon: '🤖', label: 'Meta Assistant', color: '#00ff88' },
+                        { icon: '📱', label: 'Phone', color: '#00aaff' },
+                        { icon: '💬', label: 'Messages', color: '#ff4444' },
+                        { icon: '👥', label: 'Contacts', color: '#ff9900' },
+                        { icon: '📅', label: 'Calendar', color: '#9c27b0' },
+                        { icon: '🧠', label: 'Memory', color: '#ff6b6b' }
+                      ].map((app, idx) => (
+                        <div key={idx} className="flex flex-col items-center gap-1.5">
+                          <div 
+                            className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
+                            style={{ backgroundColor: `${app.color}20`, border: `1px solid ${app.color}40` }}
+                          >
+                            <span className="text-2xl">{app.icon}</span>
                           </div>
-                        ))}
-                      </div>
-                    )}
+                          <span className="text-xs text-white/80 text-center leading-tight">{app.label}</span>
+                        </div>
+                      ))}
+                    </div>
 
-                    {/* Hint */}
-                    {sceneProgress > 80 && (
-                      <div className="absolute bottom-24 left-0 right-0 text-center animate-fade-in">
-                        <p className="text-xs text-white/50 italic">Hotword or push-to-talk 🎤</p>
-                        <p className="text-xs text-green-400 mt-1">Latency: &lt;1.2s on-device</p>
-                      </div>
-                    )}
+                    {/* Quick Actions Bar */}
+                    <div className="flex justify-center gap-6 w-full glass rounded-2xl py-3 px-4">
+                      <button className="flex items-center gap-1.5 text-xs text-white/70 hover:text-white">
+                        <span className="text-lg">🎙️</span>
+                        <span>Voice</span>
+                      </button>
+                      <button className="flex items-center gap-1.5 text-xs text-white/70 hover:text-white">
+                        <span className="text-lg">🔍</span>
+                        <span>Search</span>
+                      </button>
+                      <button className="flex items-center gap-1.5 text-xs text-white/70 hover:text-white">
+                        <span className="text-lg">⚙️</span>
+                        <span>Settings</span>
+                      </button>
+                    </div>
                   </div>
                 )}
 
                 {/* Scene Title for other scenes */}
                 {currentScene > 0 && (
-                  <div className="px-4 mb-4 pt-2">
-                    <div className="text-lg font-semibold text-white">{scene.title}</div>
-                    {scene.highlight && (
-                      <div className="text-xs text-purple-400 mt-1 italic">{scene.highlight}</div>
-                    )}
+                  <div className="px-4 mb-3 pt-2 border-b border-white/10 pb-3">
+                    <div className="flex items-center gap-2">
+                      <button className="text-white/60 hover:text-white" onClick={() => setCurrentScene(0)}>←</button>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          {currentScene === 1 && <span className="text-lg">🤖</span>}
+                          {currentScene === 2 && <span className="text-lg">📱</span>}
+                          {currentScene === 3 && <span className="text-lg">💬</span>}
+                          {currentScene === 4 && <span className="text-lg">👥</span>}
+                          {currentScene === 5 && <span className="text-lg">📅</span>}
+                          {currentScene === 6 && <span className="text-lg">🧠</span>}
+                          <span className="text-lg font-semibold text-white">{scene.title.split(' - ')[1] || scene.title}</span>
+                        </div>
+                        {scene.highlight && (
+                          <div className="text-xs text-purple-400 mt-1 italic">{scene.highlight}</div>
+                        )}
+                      </div>
+                      <button className="text-white/60 hover:text-white" onClick={() => setCurrentScene(0)}>🏠</button>
+                    </div>
+                  </div>
+                )}
+
+                {/* App-Specific UI Mockups */}
+                {currentScene === 2 && sceneProgress > 15 && ( // Phone App
+                  <div className="px-4 space-y-2 animate-fade-in">
+                    {/* Recent Calls List */}
+                    <div className="text-xs text-white/60 mb-2">Recent Calls</div>
+                    {[
+                      { name: 'Sarah Johnson', time: '2 hours ago', type: 'incoming', color: '#00ff88' },
+                      { name: 'Mom', time: 'Yesterday', type: 'outgoing', color: '#00aaff' },
+                      { name: 'Peter Chen', time: '2 days ago', type: 'missed', color: '#ff4444' }
+                    ].map((call, idx) => (
+                      <div key={idx} className="glass rounded-xl p-3 flex items-center gap-3 border border-white/10">
+                        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: call.color }}></div>
+                        <div className="flex-1">
+                          <div className="text-sm font-semibold text-white">{call.name}</div>
+                          <div className="text-xs text-white/60">{call.time}</div>
+                        </div>
+                        <button className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center">
+                          <span className="text-sm">📞</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {currentScene === 3 && sceneProgress > 15 && ( // Messages App
+                  <div className="px-4 space-y-2 animate-fade-in">
+                    <div className="text-xs text-white/60 mb-2">Conversations</div>
+                    {[
+                      { name: 'Sarah Johnson', preview: 'Hey! Are we still on for lunch tomorrow?', time: '2 min ago', unread: 2, platform: 'sms' },
+                      { name: 'Team Chat', preview: 'Great work everyone! 👏', time: '1 hour ago', unread: 0, platform: 'whatsapp' },
+                    ].map((conv, idx) => (
+                      <div key={idx} className="glass rounded-xl p-3 border border-white/10">
+                        <div className="flex items-start gap-3">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center text-white font-semibold">
+                            {conv.name[0]}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="text-sm font-semibold text-white">{conv.name}</span>
+                              <span className="text-xs text-white/50">{conv.time}</span>
+                            </div>
+                            <div className="text-xs text-white/60 truncate">{conv.preview}</div>
+                          </div>
+                          {conv.unread > 0 && (
+                            <div className="w-5 h-5 rounded-full bg-red-500 flex items-center justify-center text-xs font-bold">
+                              {conv.unread}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {currentScene === 4 && sceneProgress > 15 && ( // Contacts App
+                  <div className="px-4 space-y-2 animate-fade-in">
+                    {/* Search Bar */}
+                    <div className="glass rounded-xl p-2 flex items-center gap-2 border border-white/10 mb-3">
+                      <span className="text-sm text-white/50">🔍</span>
+                      <input 
+                        type="text" 
+                        placeholder="Search contacts..."
+                        className="flex-1 bg-transparent text-sm text-white placeholder-white/40 outline-none"
+                        defaultValue="Cyprus project"
+                      />
+                      <span className="text-sm text-green-400">🎤</span>
+                    </div>
+                    
+                    {/* Contact Results */}
+                    <div className="text-xs text-white/60 mb-2">3 contacts found</div>
+                    {[
+                      { name: 'Sarah Johnson', company: 'Tech Solutions', interaction: 'Message 2h ago', color: '#00aaff' },
+                      { name: 'John Smith', company: 'Marketing Plus', interaction: 'Meeting 3d ago', color: '#ff9900' },
+                      { name: 'Peter Chen', company: 'Investment Corp', interaction: 'Call 1w ago', color: '#9c27b0' }
+                    ].map((contact, idx) => (
+                      <div key={idx} className="glass rounded-xl p-3 border border-white/10">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold" style={{ backgroundColor: `${contact.color}40` }}>
+                            {contact.name[0]}
+                          </div>
+                          <div className="flex-1">
+                            <div className="text-sm font-semibold text-white">{contact.name}</div>
+                            <div className="text-xs text-white/60">{contact.company}</div>
+                            <div className="text-xs text-white/50 mt-1">💬 {contact.interaction}</div>
+                          </div>
+                          <span className="text-yellow-400">⭐</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {currentScene === 5 && sceneProgress > 15 && ( // Calendar App
+                  <div className="px-4 space-y-2 animate-fade-in">
+                    <div className="text-xs text-white/60 mb-2">Tomorrow's Schedule</div>
+                    {[
+                      { title: 'Team Meeting', time: '09:00 AM', duration: '1h', color: '#00aaff', location: 'Conf Room A' },
+                      { title: 'Lunch with Sarah', time: '12:00 PM', duration: '1h 30m', color: '#ff9900', location: 'Downtown Cafe' },
+                      { title: 'Doctor Appointment', time: '03:00 PM', duration: '45m', color: '#ff4444', location: 'Medical Center' }
+                    ].map((event, idx) => (
+                      <div key={idx} className="glass rounded-xl p-3 border-l-4 border-white/10" style={{ borderLeftColor: event.color }}>
+                        <div className="flex items-start gap-3">
+                          <div className="text-xl">📅</div>
+                          <div className="flex-1">
+                            <div className="text-sm font-semibold text-white">{event.title}</div>
+                            <div className="text-xs text-white/60 mt-1">{event.time} • {event.duration}</div>
+                            <div className="text-xs text-white/50 mt-1">📍 {event.location}</div>
+                          </div>
+                          {idx === 1 && <span className="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-lg">New</span>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {currentScene === 6 && sceneProgress > 15 && ( // Memory App
+                  <div className="px-4 space-y-2 animate-fade-in">
+                    <div className="text-xs text-white/60 mb-2">Relevant Memories</div>
+                    {[
+                      { 
+                        title: 'Cyprus Project Discussion', 
+                        content: 'Peter mentioned Cyprus project needs $50K seed funding. Has 3 key clients lined up...', 
+                        date: '2 weeks ago',
+                        tags: ['Peter', 'Investment', 'Cyprus'],
+                        relevance: 92
+                      },
+                      { 
+                        title: 'Market Research Notes', 
+                        content: 'Market looks promising. Competitors analysis shows gap in mobile sector...', 
+                        date: '10 days ago',
+                        tags: ['Research', 'Market'],
+                        relevance: 78
+                      }
+                    ].map((memory, idx) => (
+                      <div key={idx} className="glass rounded-xl p-3 border border-white/10">
+                        <div className="flex items-start gap-2 mb-2">
+                          <span className="text-lg">🧠</span>
+                          <div className="flex-1">
+                            <div className="text-sm font-semibold text-white">{memory.title}</div>
+                            <div className="text-xs text-white/50 mt-1">{memory.date}</div>
+                          </div>
+                          <div className="text-xs text-red-400 font-semibold">{memory.relevance}%</div>
+                        </div>
+                        <div className="text-xs text-white/70 leading-relaxed mb-2">{memory.content}</div>
+                        <div className="flex gap-1.5 flex-wrap">
+                          {memory.tags.map((tag, i) => (
+                            <span key={i} className="text-xs px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded-lg">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="mt-2 h-1 bg-white/10 rounded-full overflow-hidden">
+                          <div className="h-full bg-red-500" style={{ width: `${memory.relevance}%` }}></div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
 

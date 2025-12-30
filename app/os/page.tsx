@@ -11,11 +11,11 @@ export default function MetaOSPage() {
       <section className="mx-auto max-w-6xl px-5 pt-14 md:pt-20">
         <div className="glass rounded-[32px] p-8 md:p-12">
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">
-            Meta-OS
+            METAOS
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            A real operating system needs core experiences users rely on every day — upgraded with
-            intelligence, not complexity.
+            A complete AI-native operating system forked from AOSP. No apps, no icons - just 
+            conversation with autonomous agents that handle all capabilities.
           </p>
         </div>
       </section>
@@ -23,33 +23,33 @@ export default function MetaOSPage() {
       <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
         <div className="glass rounded-3xl p-8 md:p-10">
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-6">
-            Core System Features
+            Core System Capabilities
           </h2>
           <p className="text-white/75 mb-8 max-w-3xl">
-            Meta-OS includes a complete suite of intelligent applications that work together seamlessly.
-            Each feature is reimagined with AI at its core.
+            METAOS provides capabilities through autonomous agents. No app icons to launch - 
+            just natural conversation with AI that understands intent and executes actions.
           </p>
 
           <div className="space-y-6">
-            {/* Meta Assistant */}
+            {/* Conversation Interface */}
             <div className="glass rounded-3xl p-6 hover:bg-white/10 transition">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-2xl shrink-0">
-                  🤖
+                  💬
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold">Meta Assistant</h3>
-                  <p className="text-sm text-white/60 mt-1">Voice-first conversational AI hub</p>
+                  <h3 className="text-xl font-semibold">Conversation Interface</h3>
+                  <p className="text-sm text-white/60 mt-1">Natural language as primary UI</p>
                   <p className="text-white/75 mt-3 leading-relaxed">
-                    Your conversational home screen and system brain. Meta Assistant understands context, 
-                    orchestrates all system capabilities, and learns your preferences over time. Voice-first 
-                    design with seamless text fallback for any situation.
+                    Your home screen is a conversation. Just talk to your phone naturally - the on-device 
+                    AI understands intent and routes to the right capability agent. Voice-first with text 
+                    fallback. No apps to launch, no icons to find.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                    <span className="glass rounded-full px-3 py-1">Voice commands</span>
-                    <span className="glass rounded-full px-3 py-1">Context awareness</span>
+                    <span className="glass rounded-full px-3 py-1">Voice-first interface</span>
+                    <span className="glass rounded-full px-3 py-1">Intent understanding</span>
                     <span className="glass rounded-full px-3 py-1">Multi-turn conversations</span>
-                    <span className="glass rounded-full px-3 py-1">System orchestration</span>
+                    <span className="glass rounded-full px-3 py-1">On-device processing</span>
                   </div>
                 </div>
               </div>

@@ -34,7 +34,8 @@ export default function VisionPage() {
             Our Vision
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-3xl leading-relaxed">
-            We're building the world's first AI-native mobile operating system. Not another app, not another chatbot — a complete reimagining of how humans interact with technology.
+            We're building the world's first AI-native mobile operating system. Not a layer on Android/iOS, 
+            not an app - a complete standalone OS built from the ground up that replaces them entirely.
           </p>
         </div>
       </section>
@@ -60,28 +61,29 @@ export default function VisionPage() {
 
           <div className="glass rounded-3xl p-8">
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
-              We're building the AI-first OS.
+              We're building a complete AI-native OS.
             </h2>
             <p className="mt-4 text-white/75 leading-relaxed">
-              Meta-OS is designed around conversation — with a capability-based ecosystem that lets
-              intelligence coordinate the system, not just answer questions.
+              METAOS is a standalone operating system forked from AOSP, designed around conversation 
+              from the ground up. No apps, no icons - just AI agents that handle capabilities through 
+              natural language.
             </p>
             <div className="mt-6 space-y-3">
               <Feature
-                title="AI as the interface"
-                desc="Voice-first, text-second. The conversation is the home screen."
+                title="Complete OS replacement"
+                desc="Forked from AOSP, not a layer. Replaces Android/iOS entirely."
               />
               <Feature
-                title="Agents, not apps"
-                desc="Install abilities. The right agent appears when needed."
+                title="Conversation as interface"
+                desc="No app icons. Just talk to your phone. AI understands intent."
               />
               <Feature
-                title="Privacy by design"
-                desc="On-device first. You control what's remembered and what's shared."
+                title="Agent-based capabilities"
+                desc="Email agent, calendar agent, navigation agent - no apps to install."
               />
               <Feature
-                title="System-level integration"
-                desc="Intelligence lives inside the OS — not bolted on top."
+                title="On-device intelligence"
+                desc="3-7B LLM runs locally. Complete privacy, zero cloud dependency."
               />
             </div>
           </div>

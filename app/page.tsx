@@ -14,16 +14,17 @@ export default function Home() {
         <div className="glass rounded-[32px] p-8 md:p-12">
           <div className="inline-flex items-center gap-2 text-xs text-white/70 glass rounded-2xl px-3 py-2">
             <span className="h-2 w-2 rounded-full bg-white/70" />
-            Building the AI-first operating system
+            Building the AI-native operating system
           </div>
 
           <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight">
-            The next era of mobile computing starts here.
+            The complete AI-native mobile OS.
           </h1>
 
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            METAOS LABS is creating an AI-first operating system where conversation replaces apps,
-            and intelligence lives at the core of the system — private, fast, and human-centered.
+            METAOS LABS is building a complete operating system that replaces Android and iOS. 
+            No apps, no icons - just conversation. On-device AI, agent-based architecture, 
+            complete privacy. The future of mobile computing.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
@@ -50,17 +51,17 @@ export default function Home() {
           {/* Mini demo panel */}
           <div className="mt-10 grid md:grid-cols-2 gap-4">
             <div className="glass rounded-3xl p-6">
-              <div className="text-sm text-white/70">Meta-OS in one sentence</div>
+              <div className="text-sm text-white/70">METAOS in one sentence</div>
               <div className="mt-3 text-white/90 leading-relaxed">
-                You express intent. The OS orchestrates everything — messages, calls, calendar, camera,
-                and agents — without app switching.
+                A complete operating system forked from AOSP where you just talk to your phone. 
+                No apps, no icons - AI agents handle everything through natural conversation.
               </div>
             </div>
             <div className="glass rounded-3xl p-6">
               <div className="text-sm text-white/70">Example</div>
               <div className="mt-3 space-y-2 text-sm">
                 <div className="text-white/90">&gt; "Text Sarah I'll be 10 minutes late for our 3pm."</div>
-                <div className="text-white/70">Meta-OS: "Sent. Updated your calendar. ETA noted."</div>
+                <div className="text-white/70">METAOS: "Message sent. Calendar updated. ETA shared."</div>
               </div>
             </div>
           </div>
@@ -73,7 +74,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Why Now?</h2>
             <p className="mt-5 text-lg text-white/75 leading-relaxed">
-              Three fundamental shifts make Meta-OS possible today:
+              Three fundamental shifts make METAOS possible today:
             </p>
             
             <div className="mt-10 grid md:grid-cols-3 gap-6 text-left">
@@ -112,7 +113,7 @@ export default function Home() {
       {/* Use Cases Section */}
       <section className="mx-auto max-w-6xl px-5 mt-16 md:mt-24">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">What Meta-OS Is Good At</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">What METAOS Is Good At</h2>
           <p className="mt-3 text-white/75">Real scenarios where conversation beats apps</p>
         </div>
 
@@ -124,7 +125,7 @@ export default function Home() {
               <p className="text-sm text-green-400">"Reschedule my 3pm to tomorrow and notify everyone."</p>
             </div>
             <p className="text-sm text-white/70">
-              Meta-OS handles calendar changes, sends updates, and adjusts related events — all from one sentence.
+              METAOS handles calendar changes, sends updates, and adjusts related events — all from one sentence.
             </p>
           </div>
 
@@ -146,7 +147,7 @@ export default function Home() {
               <p className="text-sm text-green-400">"Plan my SF trip, track confirmations, and adjust my calendar."</p>
             </div>
             <p className="text-sm text-white/70">
-              Meta-OS coordinates flights, hotels, activities, and automatically blocks time on your calendar.
+              METAOS coordinates flights, hotels, activities, and automatically blocks time on your calendar.
             </p>
           </div>
         </div>
@@ -155,7 +156,7 @@ export default function Home() {
       {/* Product Mockups */}
       <section className="mx-auto max-w-6xl px-5 mt-12 md:mt-16">
         <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Experience Meta-OS</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Experience METAOS</h2>
           <p className="mt-3 text-white/75">A glimpse into the future of mobile computing</p>
         </div>
 

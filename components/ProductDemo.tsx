@@ -22,17 +22,17 @@ type Scene = {
 const demoScenes: Scene[] = [
   {
     id: 0,
-    title: 'METAOS Interface',
+    title: 'METAOS: Complete AI Operating System',
     duration: 8,
     type: 'feature',
-    aiResponse: 'Productivity-focused OS layer with integrated apps and AI coordination',
+    aiResponse: 'World\'s first AI-native mobile operating system - built from the ground up',
     systemActions: [
-      { icon: '⚡', label: 'OS Layer', detail: 'Sits on top of Android/iOS', status: 'complete' },
-      { icon: '🎙️', label: 'Voice Interface', detail: 'Natural conversation control', status: 'complete' },
-      { icon: '📦', label: 'App Container', detail: 'Multi-app orchestration', status: 'complete' },
-      { icon: '🔗', label: 'App Integration', detail: 'All your apps work together', status: 'complete' },
+      { icon: '🤖', label: 'AI-Native OS', detail: 'Complete operating system, not a layer', status: 'complete' },
+      { icon: '🎙️', label: 'Voice-First', detail: 'Conversation replaces apps', status: 'complete' },
+      { icon: '⚡', label: 'AOSP Fork', detail: 'Built on custom Android fork', status: 'complete' },
+      { icon: '🧠', label: 'On-Device AI', detail: 'All intelligence runs locally', status: 'complete' },
     ],
-    highlight: 'OS layer that makes your existing apps work better together'
+    highlight: 'Complete operating system that replaces Android/iOS with AI-first design'
   },
   {
     id: 1,
@@ -233,8 +233,8 @@ export default function ProductDemo() {
                 <span>←</span> Home
               </Link>
             </div>
-            <h1 className="text-3xl md:text-4xl font-semibold">Productivity OS Layer</h1>
-            <p className="text-white/60 mt-2">Multi-app container system with integrated AI - 3 minute demo</p>
+            <h1 className="text-3xl md:text-4xl font-semibold">METAOS: AI-Native Mobile OS</h1>
+            <p className="text-white/60 mt-2">Complete operating system built from the ground up for AI - 3 minute demo</p>
           </div>
           <div className="flex gap-3">
             {!isPlaying ? (
@@ -333,8 +333,8 @@ export default function ProductDemo() {
                     {sceneProgress > 15 && (
                       <div className="text-center space-y-2 animate-fade-in">
                         <h1 className="text-2xl font-bold">METAOS</h1>
-                        <p className="text-xs text-white/60">Productivity OS Layer</p>
-                        <p className="text-xs text-green-400">⚡ Integrated Apps with AI</p>
+                        <p className="text-xs text-white/60">AI-Native Operating System</p>
+                        <p className="text-xs text-green-400">⚡ Full OS • AOSP Fork • On-Device AI</p>
                       </div>
                     )}
 
@@ -492,66 +492,66 @@ export default function ProductDemo() {
             <div className="glass rounded-3xl p-8">
               {currentScene === 0 ? (
                 <div className="space-y-4">
-                  <h2 className="text-2xl font-semibold mb-4">Productivity OS Layer</h2>
+                  <h2 className="text-2xl font-semibold mb-4">AI-Native Operating System</h2>
                   <p className="text-white/90 leading-relaxed">
-                    METAOS is a productivity-focused OS layer that sits on top of Android/iOS. 
-                    It integrates all your existing apps through AI, enabling seamless multi-app 
-                    workflows without switching.
+                    METAOS is the world's first complete AI-native mobile operating system, built from the ground up to 
+                    replace Android and iOS. Forked from AOSP with a completely new user experience - no apps, no icons, 
+                    just natural conversation powered by on-device AI.
                   </p>
                   
                   <div className="mt-6 space-y-3">
                     <div className="glass rounded-2xl p-4 border-l-4 border-blue-500">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="text-lg">📦</span>
-                        <div className="font-semibold text-sm">Multi-App Container System</div>
+                        <span className="text-lg">�️</span>
+                        <div className="font-semibold text-sm">Complete Operating System</div>
                       </div>
                       <div className="text-xs text-white/70">
-                        All your apps run in an intelligent container. AI coordinates them 
-                        seamlessly - no more manual switching between apps.
+                        Not a layer or launcher - a complete standalone OS forked from AOSP. 
+                        Replaces Android/iOS entirely with AI-first architecture.
                       </div>
                     </div>
                     
                     <div className="glass rounded-2xl p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="text-lg">🎙️</span>
-                        <div className="font-semibold text-sm">AI-Powered Coordination</div>
+                        <span className="text-lg">💬</span>
+                        <div className="font-semibold text-sm">Conversation Replaces Apps</div>
                       </div>
                       <div className="text-xs text-white/70">
-                        Talk naturally to control multiple apps at once. The OS layer 
-                        understands your intent and coordinates everything behind the scenes.
+                        No app icons, no launchers. Just talk to your phone naturally. 
+                        The OS understands intent and executes capabilities through agents.
+                      </div>
+                    </div>
+                    
+                    <div className="glass rounded-2xl p-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-lg">🧠</span>
+                        <div className="font-semibold text-sm">On-Device Intelligence</div>
+                      </div>
+                      <div className="text-xs text-white/70">
+                        3-7B parameter LLM runs entirely on-device using NNAPI acceleration. 
+                        Your data never leaves your phone - complete privacy by design.
+                      </div>
+                    </div>
+                    
+                    <div className="glass rounded-2xl p-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-lg">🤖</span>
+                        <div className="font-semibold text-sm">Agent-Based Architecture</div>
+                      </div>
+                      <div className="text-xs text-white/70">
+                        Capabilities delivered through autonomous agents - email agent, calendar agent, 
+                        navigation agent. No apps to install or manage.
                       </div>
                     </div>
                     
                     <div className="glass rounded-2xl p-4">
                       <div className="flex items-center gap-2 mb-2">
                         <span className="text-lg">�</span>
-                        <div className="font-semibold text-sm">Integrated Apps</div>
+                        <div className="font-semibold text-sm">Privacy-First Design</div>
                       </div>
                       <div className="text-xs text-white/70">
-                        Keep all your existing apps. METAOS integrates them through an intelligent 
-                        OS layer - Gmail, Calendar, Messages, Maps all work together.
-                      </div>
-                    </div>
-                    
-                    <div className="glass rounded-2xl p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="text-lg">�</span>
-                        <div className="font-semibold text-sm">All Your Apps Work</div>
-                      </div>
-                      <div className="text-xs text-white/70">
-                        Use all your existing apps. METAOS adds AI coordination on top - 
-                        no need to replace anything you already use.
-                      </div>
-                    </div>
-                    
-                    <div className="glass rounded-2xl p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="text-lg">🛠️</span>
-                        <div className="font-semibold text-sm">Agent Framework Ready</div>
-                      </div>
-                      <div className="text-xs text-white/70">
-                        Intent router, capability registry, execution sandbox architecture complete. 
-                        Mock integration keeps AI-first vision intact.
+                        All processing on-device. Your conversations, data, and context stay local. 
+                        Open-source core ensures transparency and auditability.
                       </div>
                     </div>
                   </div>
@@ -610,11 +610,11 @@ export default function ProductDemo() {
               {currentScene === demoScenes.length - 1 && (
                 <div className="mt-8 space-y-4">
                   <div className="p-6 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-2xl border border-purple-500/30">
-                    <h3 className="text-xl font-semibold mb-3">Better Mobile Interface</h3>
+                    <h3 className="text-xl font-semibold mb-3">The Future of Mobile Computing</h3>
                     <p className="text-white/80 mb-4">
-                      METAOS is a productivity-focused OS layer for general users. Multi-app container 
-                      system integrates all your existing apps. AI coordination means seamless workflows 
-                      without switching. Get more done, faster.
+                      METAOS is the world's first complete AI-native mobile operating system. Built from 
+                      the ground up to replace Android and iOS - no apps, no icons, just natural conversation. 
+                      On-device AI, agent-based architecture, complete privacy. Join us in building the future.
                     </p>
                     <div className="flex gap-3">
                       <a 

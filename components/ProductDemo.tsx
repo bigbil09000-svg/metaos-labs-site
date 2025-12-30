@@ -66,8 +66,7 @@ const demoScenes: Scene[] = [
   },
   {
     id: 3,
-    title: 'Vision + Speech Integration',
-    durationMessages - Smart Messaging',
+    title: 'Messages - Smart Messaging',
     duration: 10,
     type: 'voice',
     userInput: 'Reply to Sarah: Yes, sounds good! See you at noon',
@@ -78,7 +77,8 @@ const demoScenes: Scene[] = [
       { icon: '📱', label: 'Multi-Platform', detail: 'SMS, WhatsApp, Telegram', status: 'complete' },
       { icon: '✅', label: 'Smart Send', detail: 'Auto-delivery with status', status: 'complete' },
     ],
-    highlight: 'Smart messaging with AI reply suggestions and multi-platform support
+    highlight: 'Smart messaging with AI reply suggestions and multi-platform support'
+  },
   {
     id: 4,
     title: 'Contacts - AI-Enriched Management',
@@ -682,6 +682,7 @@ export default function ProductDemo() {
                     </div>
                   )}
                 </div>
+                )}
 
                 {/* Floating Voice Button - Mobile OS Style */}
                 {currentScene > 0 && (

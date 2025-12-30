@@ -151,7 +151,7 @@ const demoScenes: Scene[] = [
 ];
 
 export default function ProductDemo() {
-  const [currentScene, setCurrentScene] = useState(0);
+  const [currentScene, setCurrentScene] = useState(-1);
   const [sceneProgress, setSceneProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [actionProgress, setActionProgress] = useState<number[]>([]);
@@ -161,7 +161,8 @@ export default function ProductDemo() {
   useEffect(() => {
     if (!isPlaying) return;
 
-    const scene = demoScenes[currentScene];
+    const scene = demoScenes.find(s => s.id === currentScene);
+    if (!scene) return;
     const startTime = Date.now();
 
     const interval = setInterval(() => {
@@ -182,8 +183,9 @@ export default function ProductDemo() {
       }
 
       if (progress >= 100) {
-        if (currentScene < demoScenes.length - 1) {
-          setCurrentScene(prev => prev + 1);
+        const currentIndex = demoScenes.findIndex(s => s.id === currentScene);
+        if (currentIndex < demoScenes.length - 1) {
+          setCurrentScene(demoScenes[currentIndex + 1].id);
           setSceneProgress(0);
           setActionProgress([]);
         } else {
@@ -214,8 +216,9 @@ export default function ProductDemo() {
     setActionProgress([]);
   };
 
-  const scene = demoScenes[currentScene];
-  const elapsedTime = demoScenes.slice(0, currentScene).reduce((sum, s) => sum + s.duration, 0) + 
+  const scene = demoScenes.find(s => s.id === currentScene) || demoScenes[0];
+  const currentIndex = demoScenes.findIndex(s => s.id === currentScene);
+  const elapsedTime = demoScenes.slice(0, Math.max(0, currentIndex)).reduce((sum, s) => sum + s.duration, 0) + 
                       (scene.duration * sceneProgress / 100);
 
   const formatTime = (seconds: number) => {

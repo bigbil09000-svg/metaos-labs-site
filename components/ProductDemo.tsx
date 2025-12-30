@@ -21,6 +21,14 @@ type Scene = {
 
 const demoScenes: Scene[] = [
   {
+    id: -1,
+    title: 'Boot Animation',
+    duration: 3,
+    type: 'feature',
+    aiResponse: 'Initializing Meta-OS...',
+    highlight: 'Boot sequence with Meta-OS logo'
+  },
+  {
     id: 0,
     title: 'METAOS: Complete AI Operating System',
     duration: 8,
@@ -189,7 +197,7 @@ export default function ProductDemo() {
   }, [isPlaying, currentScene]);
 
   const startDemo = () => {
-    setCurrentScene(0);
+    setCurrentScene(-1); // Start with boot animation
     setSceneProgress(0);
     setActionProgress([]);
     setIsPlaying(true);
@@ -201,7 +209,7 @@ export default function ProductDemo() {
 
   const resetDemo = () => {
     setIsPlaying(false);
-    setCurrentScene(0);
+    setCurrentScene(-1); // Reset to boot animation
     setSceneProgress(0);
     setActionProgress([]);
   };
@@ -356,6 +364,41 @@ export default function ProductDemo() {
                       </div>
                     </div>
                   )}
+
+                {/* Boot Animation for Scene -1 */}
+                {currentScene === -1 && (
+                  <div className="flex-1 flex flex-col items-center justify-center animate-fade-in">
+                    <div className="relative">
+                      {/* Animated glow rings */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="absolute w-32 h-32 rounded-full bg-gradient-to-r from-purple-500/20 to-blue-500/20 animate-ping"></div>
+                        <div className="absolute w-24 h-24 rounded-full bg-gradient-to-r from-blue-500/30 to-green-500/30 animate-pulse"></div>
+                      </div>
+                      
+                      {/* Meta-OS Logo */}
+                      <div className="relative z-10 w-28 h-28 rounded-3xl bg-gradient-to-br from-purple-600 via-blue-600 to-green-600 flex items-center justify-center shadow-2xl shadow-purple-500/50 animate-scale-in">
+                        <div className="text-5xl font-black text-white drop-shadow-lg">M</div>
+                      </div>
+                    </div>
+                    
+                    {/* Boot text */}
+                    <div className="mt-12 text-center space-y-3 animate-fade-in-delay">
+                      <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-green-400 bg-clip-text text-transparent">
+                        META-OS
+                      </div>
+                      <div className="text-sm text-white/60">AI-Native Operating System</div>
+                      
+                      {/* Loading dots */}
+                      <div className="flex justify-center gap-2 pt-4">
+                        <div className="w-2 h-2 rounded-full bg-purple-500 animate-bounce"></div>
+                        <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce delay-100"></div>
+                        <div className="w-2 h-2 rounded-full bg-green-500 animate-bounce delay-200"></div>
+                      </div>
+                      
+                      <div className="text-xs text-white/40 pt-2">Initializing...</div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Home Screen for Scene 0 */}
                 {currentScene === 0 && (

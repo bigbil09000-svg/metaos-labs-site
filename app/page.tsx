@@ -219,7 +219,7 @@ export default function Home() {
                       <div className="px-4 pb-4">
                         <div className="flex items-center justify-between mb-4 px-2">
                           <span className="text-xs font-semibold text-white/70 uppercase tracking-wide">Core Apps</span>
-                          <span className="text-xs text-white/40">6 installed</span>
+                          <span className="text-xs text-white/40">12 installed</span>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           {[
@@ -228,7 +228,13 @@ export default function Home() {
                             { icon: '💬', label: 'Messages', color: 'from-red-500/20 to-pink-500/20', border: 'border-red-500/30', accent: 'text-red-400' },
                             { icon: '👥', label: 'Contacts', color: 'from-orange-500/20 to-amber-500/20', border: 'border-orange-500/30', accent: 'text-orange-400' },
                             { icon: '📅', label: 'Calendar', color: 'from-purple-500/20 to-violet-500/20', border: 'border-purple-500/30', accent: 'text-purple-400' },
-                            { icon: '🧠', label: 'Memory', color: 'from-pink-500/20 to-rose-500/20', border: 'border-pink-500/30', accent: 'text-pink-400' }
+                            { icon: '🧠', label: 'Memory', color: 'from-pink-500/20 to-rose-500/20', border: 'border-pink-500/30', accent: 'text-pink-400' },
+                            { icon: '📧', label: 'Email', color: 'from-indigo-500/20 to-blue-500/20', border: 'border-indigo-500/30', accent: 'text-indigo-400' },
+                            { icon: '📸', label: 'Camera', color: 'from-teal-500/20 to-cyan-500/20', border: 'border-teal-500/30', accent: 'text-teal-400' },
+                            { icon: '🎵', label: 'Music', color: 'from-rose-500/20 to-red-500/20', border: 'border-rose-500/30', accent: 'text-rose-400' },
+                            { icon: '🗺️', label: 'Maps', color: 'from-emerald-500/20 to-green-500/20', border: 'border-emerald-500/30', accent: 'text-emerald-400' },
+                            { icon: '☁️', label: 'Storage', color: 'from-sky-500/20 to-blue-500/20', border: 'border-sky-500/30', accent: 'text-sky-400' },
+                            { icon: '🎨', label: 'Gallery', color: 'from-fuchsia-500/20 to-purple-500/20', border: 'border-fuchsia-500/30', accent: 'text-fuchsia-400' }
                           ].map((app, idx) => (
                             <div key={idx} className="group/app">
                               <div className={`relative bg-gradient-to-br ${app.color} backdrop-blur-sm rounded-2xl p-4 border ${app.border} hover:border-white/30 transition-all duration-300 hover:scale-105 cursor-pointer`}>

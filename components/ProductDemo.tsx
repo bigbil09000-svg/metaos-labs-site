@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 type Scene = {
@@ -126,8 +126,7 @@ const demoScenes: Scene[] = [
   },
   {
     id: 7,
-    title: 'Mocked System Integration',
-    durationSystem Integration - Complete Architecture',
+    title: 'System Integration - Complete Architecture',
     duration: 10,
     type: 'feature',
     aiResponse: 'Full METAOS system with 6 core apps, agent orchestration, and backend integration',
@@ -139,7 +138,8 @@ const demoScenes: Scene[] = [
       { icon: '🔧', label: 'Backend APIs', detail: 'FastAPI + MongoDB', status: 'complete' },
       { icon: '⚡', label: 'Live System', detail: 'Running at meta-layer.preview', status: 'complete' },
     ],
-    highlight: 'Complete AI-native OS with all apps tested and working
+    highlight: 'Complete AI-native OS with all apps tested and working'
+  }
 ];
 
 export default function ProductDemo() {

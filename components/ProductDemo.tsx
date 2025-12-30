@@ -296,23 +296,69 @@ export default function ProductDemo() {
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Phone Mockup */}
           <div className="flex flex-col items-center">
-            <div className="text-sm text-white/60 mb-2 flex items-center gap-2">
-              <span>📱</span> Scene {currentScene + 1} of {demoScenes.length}
+            <div className="text-sm text-white/60 mb-4 flex items-center gap-2">
+              <span>📱</span> METAOS running on mobile hardware
             </div>
-            <div className="text-xs text-purple-400 mb-3">iOS/Android Mobile View</div>
-            <div className="w-full max-w-[380px] aspect-[9/19] bg-black/60 rounded-[3rem] p-4 border-2 border-white/20 shadow-2xl">
-              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2.5rem] p-5 flex flex-col">
-                {/* Status Bar */}
-                <div className="flex justify-between items-center text-xs text-white/60 mb-6">
-                  <span>9:41</span>
-                  <div className="px-3 py-1 bg-black/40 rounded-full">
-                    <span className="font-semibold">METAOS</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <span>📶</span>
-                    <span>🔋 95%</span>
+            {/* Enhanced realistic phone frame */}
+            <div className="relative">
+              {/* Phone shadow and glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-blue-500/20 blur-3xl rounded-[4rem] scale-110"></div>
+              
+              {/* Phone device */}
+              <div className="relative w-[360px] h-[740px] bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 rounded-[3.5rem] p-2 shadow-2xl border-[14px] border-gray-900">
+                {/* Camera notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150px] h-8 bg-black rounded-b-3xl z-30 flex items-end justify-center pb-1">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gray-700"></div>
+                    <div className="w-14 h-1 bg-gray-800 rounded-full"></div>
                   </div>
                 </div>
+                
+                {/* Physical buttons */}
+                <div className="absolute -right-[16px] top-32 w-1 h-16 bg-gray-700 rounded-r-sm shadow-inner"></div>
+                <div className="absolute -left-[16px] top-28 w-1 h-12 bg-gray-700 rounded-l-sm shadow-inner"></div>
+                <div className="absolute -left-[16px] top-44 w-1 h-12 bg-gray-700 rounded-l-sm shadow-inner"></div>
+                
+                {/* Screen */}
+                <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2.5rem] overflow-hidden shadow-inner flex flex-col relative">
+                  {/* Mobile OS Status Bar */}
+                  <div className="flex justify-between items-center px-6 pt-10 pb-3 text-xs text-white/70 bg-black/20 backdrop-blur-sm relative z-20">
+                    <div className="flex items-center gap-2">
+                      <span>9:41</span>
+                      <span className="text-[10px]">Mon, Dec 30</span>
+                    </div>
+                    <div className="px-2 py-0.5 bg-gradient-to-r from-purple-600/30 to-blue-600/30 rounded-full border border-purple-500/30">
+                      <span className="font-semibold text-[10px] bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">METAOS</span>
+                    </div>
+                    <div className="flex gap-1.5 items-center">
+                      <span className="text-[10px]">📶</span>
+                      <span className="text-[10px]">5G</span>
+                      <span className="text-[10px]">🔋</span>
+                      <span className="text-[10px]">95%</span>
+                    </div>
+                  </div>
+                  
+                  {/* AI Processing Notification - appears when active */}
+                  {isPlaying && sceneProgress > 20 && sceneProgress < 80 && currentScene > 0 && (
+                    <div className="absolute top-20 left-4 right-4 z-30 animate-fade-in">
+                      <div className="bg-black/80 backdrop-blur-xl rounded-2xl p-3 border border-purple-500/30 shadow-2xl">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+                            <span className="text-xl">🤖</span>
+                          </div>
+                          <div className="flex-1">
+                            <div className="text-xs font-semibold text-white">METAOS AI</div>
+                            <div className="text-[10px] text-white/60">Processing on-device...</div>
+                          </div>
+                          <div className="flex gap-1">
+                            <div className="w-1 h-4 bg-blue-500 rounded-full animate-pulse"></div>
+                            <div className="w-1 h-4 bg-purple-500 rounded-full animate-pulse delay-75"></div>
+                            <div className="w-1 h-4 bg-blue-500 rounded-full animate-pulse delay-150"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                 {/* Home Screen for Scene 0 */}
                 {currentScene === 0 && (
@@ -393,8 +439,8 @@ export default function ProductDemo() {
 
                 {/* Scene Title for other scenes */}
                 {currentScene > 0 && (
-                  <div className="mb-6">
-                    <div className="text-xl font-semibold">{scene.title}</div>
+                  <div className="px-4 mb-4 pt-2">
+                    <div className="text-lg font-semibold text-white">{scene.title}</div>
                     {scene.highlight && (
                       <div className="text-xs text-purple-400 mt-1 italic">{scene.highlight}</div>
                     )}
@@ -403,11 +449,11 @@ export default function ProductDemo() {
 
                 {/* Conversation Area for non-home scenes */}
                 {currentScene > 0 && (
-                  <div className="flex-1 space-y-4 overflow-auto">
+                  <div className="flex-1 px-4 space-y-4 overflow-auto pb-24">
                   {/* User Input */}
                   {scene.userInput && sceneProgress > 10 && currentScene > 0 && (
                     <div className="flex justify-end animate-fade-in">
-                      <div className="bg-blue-600/80 rounded-2xl px-4 py-3 text-sm max-w-[85%]">
+                      <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-[85%] shadow-lg">
                         {scene.userInput}
                       </div>
                     </div>
@@ -416,7 +462,10 @@ export default function ProductDemo() {
                   {/* AI Response */}
                   {scene.aiResponse && sceneProgress > 25 && currentScene > 0 && (
                     <div className="flex justify-start animate-fade-in">
-                      <div className="bg-white/10 rounded-2xl px-4 py-3 text-sm max-w-[85%]">
+                      <div className="bg-white/10 backdrop-blur-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm max-w-[85%] border border-white/10 shadow-lg">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-xs text-purple-400">METAOS</span>
+                        </div>
                         {scene.aiResponse}
                       </div>
                     </div>
@@ -465,27 +514,39 @@ export default function ProductDemo() {
                     </div>
                   )}
                 </div>
-                )}
 
-                {/* Input Bar */}
-                <div className="mt-4 bg-white/5 backdrop-blur rounded-2xl px-4 py-3 flex items-center gap-3">
-                  <span className="text-white/40 text-sm flex-1">Ask me anything...</span>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition cursor-pointer">
-                      ➕
-                    </div>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition ${
-                      isPlaying && scene.type === 'voice' 
-                        ? 'bg-red-600 animate-pulse' 
-                        : 'bg-blue-600/80 hover:bg-blue-600'
-                    }`}>
-                      🎤
+                {/* Floating Voice Button - Mobile OS Style */}
+                {currentScene > 0 && (
+                  <div className="absolute bottom-28 right-6 z-30 animate-fade-in">
+                    <div className="relative">
+                      {isPlaying && scene.type === 'voice' && (
+                        <div className="absolute inset-0 bg-blue-500/50 rounded-full animate-ping"></div>
+                      )}
+                      <button className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 ${
+                        isPlaying && scene.type === 'voice'
+                          ? 'bg-gradient-to-br from-red-500 to-red-600 shadow-red-500/50'
+                          : 'bg-gradient-to-br from-blue-600 to-purple-600 shadow-blue-500/50'
+                      }`}>
+                        <span className="text-2xl">{isPlaying && scene.type === 'voice' ? '⏹️' : '🎤'}</span>
+                      </button>
                     </div>
                   </div>
+                )}
+
+                {/* Mobile OS Navigation Bar - Bottom gesture bar */}
+                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-3 z-20">
+                  <div className="w-32 h-1.5 bg-white/30 rounded-full hover:bg-white/50 transition cursor-pointer"></div>
                 </div>
               </div>
             </div>
+            
+            {/* Device label */}
+            <div className="mt-4 text-center space-y-1">
+              <div className="text-xs text-white/50">Running on custom AOSP fork</div>
+              <div className="text-[10px] text-purple-400/60">Hardware: Snapdragon 8 Gen 3 • NNAPI Acceleration</div>
+            </div>
           </div>
+        </div>
 
           {/* Info Panel */}
           <div className="flex flex-col justify-center">

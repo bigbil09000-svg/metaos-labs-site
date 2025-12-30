@@ -187,23 +187,47 @@ export default function Home() {
                     {/* Screen */}
                     <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#050810] rounded-[2.5rem] overflow-hidden shadow-inner">
                       {/* Status Bar - More polished */}
-                      <div className="px-6 pt-8 pb-3 flex items-center justify-between text-xs bg-gradient-to-b from-black/40 to-transparent backdrop-blur-sm">
-                        <div className="flex items-center gap-2">
-                          <span className="text-white font-medium">01:11</span>
+                      <div className="px-4 pt-8 pb-4 bg-gradient-to-b from-black/40 to-transparent backdrop-blur-sm">
+                        {/* Top row - Time and Date */}
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-2">
+                            <span className="text-white font-semibold text-base">01:11</span>
+                            <div className="w-1 h-1 rounded-full bg-white/30"></div>
+                            <span className="text-white/70 text-xs">Wed, Dec 31</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <div className="flex gap-0.5">
+                              <div className="w-0.5 h-2.5 bg-white/70 rounded-full"></div>
+                              <div className="w-0.5 h-2.5 bg-white/70 rounded-full"></div>
+                              <div className="w-0.5 h-2.5 bg-white/50 rounded-full"></div>
+                              <div className="w-0.5 h-2.5 bg-white/30 rounded-full"></div>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2 text-white/60 text-xs">
-                          <span>Wednesday, December 31</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-green-400 font-semibold">78%</span>
-                          <span className="text-white/60">Home-WiFi</span>
-                          <span className="text-white/60">45GB</span>
-                          <span className="text-white/60">3</span>
+                        
+                        {/* Bottom row - System stats */}
+                        <div className="flex items-center gap-3 text-xs">
+                          <div className="flex items-center gap-1.5 px-2 py-1 bg-green-500/10 rounded-lg border border-green-500/20">
+                            <div className="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+                            <span className="text-green-400 font-medium">78%</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 px-2 py-1 glass rounded-lg border border-white/10">
+                            <span className="text-white/50">📶</span>
+                            <span className="text-white/70">Home-WiFi</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 px-2 py-1 glass rounded-lg border border-white/10">
+                            <span className="text-white/50">💾</span>
+                            <span className="text-white/70">45GB</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 px-2 py-1 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                            <span className="text-blue-400 font-medium">3</span>
+                            <span className="text-blue-400/70 text-xs">new</span>
+                          </div>
                         </div>
                       </div>
 
                       {/* Main Content */}
-                      <div className="px-4 pb-4 space-y-4 overflow-y-auto" style={{ maxHeight: 'calc(100% - 80px)' }}>
+                      <div className="px-4 pb-4 space-y-4 overflow-y-auto" style={{ maxHeight: 'calc(100% - 120px)' }}>
                         {/* Branding */}
                         <div className="text-center py-4">
                           <div className="text-lg font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-green-400 bg-clip-text text-transparent mb-1">

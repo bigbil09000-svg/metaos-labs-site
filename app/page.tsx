@@ -213,7 +213,6 @@ export default function Home() {
                             Meta-OS
                           </span>
                         </div>
-                        <p className="text-xs text-white/40 font-medium">AI-Native Operating System</p>
                       </div>
 
                       {/* Core Apps - Premium card design */}

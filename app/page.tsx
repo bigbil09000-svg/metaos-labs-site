@@ -163,79 +163,103 @@ export default function Home() {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* AI Home Screen Mockup */}
           <div className="glass rounded-3xl p-6">
-            <div className="text-sm text-white/70 mb-4">AI Home Screen</div>
+            <div className="text-sm text-white/70 mb-4">Meta-OS Live Interface</div>
             
             {/* Phone mockup */}
             <div className="mx-auto max-w-[300px] aspect-[9/19] bg-black/40 rounded-[2.5rem] p-3 border border-white/20">
-              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2rem] p-4 flex flex-col justify-between">
-                {/* Time and Date */}
-                <div className="text-center mb-4">
-                  <div className="text-3xl font-light text-white mb-1">9:41</div>
-                  <div className="text-xs text-white/60">Monday, December 30</div>
-                </div>
-
-                {/* System Status Cards */}
-                <div className="space-y-2 mb-4">
-                  <div className="flex gap-2">
-                    <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
-                      <span>🔋</span>
-                      <span className="text-green-400">78%</span>
-                    </div>
-                    <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
-                      <span>📶</span>
-                      <span className="text-white/70">5G</span>
-                    </div>
-                    <div className="flex-1 glass rounded-xl p-2 text-xs flex items-center gap-2">
-                      <span>💾</span>
-                      <span className="text-white/70">42GB</span>
-                    </div>
+              <div className="h-full bg-gradient-to-b from-[#0A0E14] to-[#070A0F] rounded-[2rem] overflow-hidden">
+                {/* Status Bar */}
+                <div className="px-4 py-3 flex items-center justify-between text-xs border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <span className="text-white/60">01:11</span>
+                    <span className="text-white/40">Wednesday, December 31</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-green-400">78%</span>
+                    <span className="text-white/60">📶</span>
                   </div>
                 </div>
 
-                {/* METAOS Branding */}
-                <div className="text-center mb-4">
-                  <div className="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-1">
-                    METAOS
+                {/* Quick Status */}
+                <div className="px-4 py-2 flex items-center justify-between text-xs border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <span className="text-green-400">🔋</span>
+                    <span className="text-white/60">Home-WiFi</span>
+                    <span className="text-white/60">45GB</span>
+                    <span className="text-white/60">3</span>
                   </div>
-                  <div className="text-xs text-white/60">AI-Native Operating System</div>
                 </div>
 
-                {/* Core Apps Grid */}
-                <div className="grid grid-cols-3 gap-3 mb-4">
-                  {[
-                    { icon: '🤖', label: 'Meta Assistant', color: '#00ff88' },
-                    { icon: '📱', label: 'Phone', color: '#00aaff' },
-                    { icon: '💬', label: 'Messages', color: '#ff4444' },
-                    { icon: '👥', label: 'Contacts', color: '#ff9900' },
-                    { icon: '📅', label: 'Calendar', color: '#9c27b0' },
-                    { icon: '🧠', label: 'Memory', color: '#ff6b6b' }
-                  ].map((app, idx) => (
-                    <div key={idx} className="flex flex-col items-center gap-1">
-                      <div 
-                        className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg"
-                        style={{ backgroundColor: `${app.color}20`, border: `1px solid ${app.color}40` }}
-                      >
-                        <span className="text-lg">{app.icon}</span>
+                {/* Branding */}
+                <div className="px-4 py-4 text-center border-b border-white/10">
+                  <div className="text-lg font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                    Meta-OS
+                  </div>
+                  <div className="text-xs text-white/50">AI-First Operating System</div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="px-4 py-3 flex justify-center gap-4 border-b border-white/10">
+                  <button className="flex flex-col items-center gap-1">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
+                      <span className="text-lg">🎙️</span>
+                    </div>
+                    <span className="text-xs text-white/60">Voice</span>
+                  </button>
+                  <button className="flex flex-col items-center gap-1">
+                    <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center border border-purple-500/30">
+                      <span className="text-lg">📷</span>
+                    </div>
+                    <span className="text-xs text-white/60">Camera</span>
+                  </button>
+                  <button className="flex flex-col items-center gap-1">
+                    <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center border border-green-500/30">
+                      <span className="text-lg">🔍</span>
+                    </div>
+                    <span className="text-xs text-white/60">Search</span>
+                  </button>
+                </div>
+
+                {/* Core System Apps */}
+                <div className="px-4 py-3">
+                  <div className="text-xs text-white/60 mb-3">Core System Apps</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { icon: '🤖', label: 'Meta Assistant', desc: 'Your AI companion', color: '#00ff88' },
+                      { icon: '📱', label: 'Phone', desc: 'AI-powered calling', color: '#00aaff' },
+                      { icon: '💬', label: 'Messages', desc: 'Smart messaging', color: '#ff4444' },
+                      { icon: '👥', label: 'Contacts', desc: 'AI-enriched people', color: '#ff9900' }
+                    ].map((app, idx) => (
+                      <div key={idx} className="glass rounded-xl p-2 border border-white/10">
+                        <div className="flex items-center gap-2">
+                          <div 
+                            className="w-8 h-8 rounded-lg flex items-center justify-center"
+                            style={{ backgroundColor: `${app.color}20`, border: `1px solid ${app.color}40` }}
+                          >
+                            <span className="text-sm">{app.icon}</span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-xs font-semibold text-white truncate">{app.label}</div>
+                            <div className="text-xs text-white/50 truncate">{app.desc}</div>
+                          </div>
+                        </div>
                       </div>
-                      <span className="text-[9px] text-white/80 text-center leading-tight">{app.label}</span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
-                {/* Quick Actions Bar */}
-                <div className="flex justify-center gap-4 glass rounded-xl py-2 px-3">
-                  <button className="flex items-center gap-1 text-xs text-white/70">
-                    <span className="text-sm">🎙️</span>
-                    <span>Voice</span>
-                  </button>
-                  <button className="flex items-center gap-1 text-xs text-white/70">
-                    <span className="text-sm">🔍</span>
-                    <span>Search</span>
-                  </button>
-                  <button className="flex items-center gap-1 text-xs text-white/70">
-                    <span className="text-sm">⚙️</span>
-                    <span>Settings</span>
-                  </button>
+                {/* More Apps */}
+                <div className="px-4 py-2">
+                  <div className="text-xs text-white/60 mb-2">More Apps</div>
+                  <div className="grid grid-cols-4 gap-2">
+                    {['📅', '🧠', '🛒', '📷'].map((icon, idx) => (
+                      <div key={idx} className="flex flex-col items-center gap-1">
+                        <div className="w-10 h-10 rounded-xl glass flex items-center justify-center">
+                          <span className="text-lg">{icon}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

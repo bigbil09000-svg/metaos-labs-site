@@ -53,7 +53,7 @@ export default function Home() {
             <div className="glass rounded-3xl p-6">
               <div className="text-sm text-white/70">METAOS in one sentence</div>
               <div className="mt-3 text-white/90 leading-relaxed">
-                A complete operating system forked from AOSP where you just talk to your phone. 
+                A complete AI-native operating system where you just talk to your phone. 
                 No apps, no icons - AI agents handle everything through natural conversation.
               </div>
             </div>

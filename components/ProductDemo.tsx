@@ -37,7 +37,7 @@ const demoScenes: Scene[] = [
     systemActions: [
       { icon: '🤖', label: 'AI-Native OS', detail: 'Complete operating system, not a layer', status: 'complete' },
       { icon: '🎙️', label: 'Voice-First', detail: 'Conversation replaces apps', status: 'complete' },
-      { icon: '⚡', label: 'AOSP Fork', detail: 'Built on custom Android fork', status: 'complete' },
+      { icon: '⚡', label: 'Native OS', detail: 'Built from ground up', status: 'complete' },
       { icon: '🧠', label: 'On-Device AI', detail: 'All intelligence runs locally', status: 'complete' },
     ],
     highlight: 'Complete operating system that replaces Android/iOS with AI-first design'
@@ -756,7 +756,7 @@ export default function ProductDemo() {
             
             {/* Device label */}
             <div className="mt-4 text-center space-y-1">
-              <div className="text-xs text-white/50">Running on custom AOSP fork</div>
+              <div className="text-xs text-white/50">Complete AI-native operating system</div>
               <div className="text-[10px] text-purple-400/60">Hardware: Snapdragon 8 Gen 3 • NNAPI Acceleration</div>
             </div>
           </div>
@@ -770,7 +770,7 @@ export default function ProductDemo() {
                   <h2 className="text-2xl font-semibold mb-4">AI-Native Operating System</h2>
                   <p className="text-white/90 leading-relaxed">
                     METAOS is the world's first complete AI-native mobile operating system, built from the ground up to 
-                    replace Android and iOS. Forked from AOSP with a completely new user experience - no apps, no icons, 
+                    replace Android and iOS. A completely new user experience - no apps, no icons, 
                     just natural conversation powered by on-device AI.
                   </p>
                   
@@ -781,7 +781,7 @@ export default function ProductDemo() {
                         <div className="font-semibold text-sm">Complete Operating System</div>
                       </div>
                       <div className="text-xs text-white/70">
-                        Not a layer or launcher - a complete standalone OS forked from AOSP. 
+                        Not a layer or launcher - a complete standalone AI-native OS. 
                         Replaces Android/iOS entirely with AI-first architecture.
                       </div>
                     </div>

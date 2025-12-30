@@ -14,7 +14,7 @@ export default function MetaOSPage() {
             METAOS
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            A complete AI-native operating system forked from AOSP. No apps, no icons - just 
+            A complete AI-native operating system. No apps, no icons - just 
             conversation with autonomous agents that handle all capabilities.
           </p>
         </div>

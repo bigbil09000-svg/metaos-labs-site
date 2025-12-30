@@ -24,7 +24,7 @@ export default function TechnologyPage() {
             Technology
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            METAOS is a complete operating system forked from AOSP, rebuilt from the ground up around 
+            METAOS is a complete AI-native operating system, built from the ground up around 
             AI-native architecture. On-device intelligence, agent-based capabilities, conversation as 
             the primary interface.
           </p>
@@ -39,7 +39,7 @@ export default function TechnologyPage() {
 
           <div className="mt-8 grid md:grid-cols-3 gap-4">
             <Feature
-              title="AOSP Fork"
+              title="Native Architecture"
               desc="Complete standalone OS, not a layer. Full control of kernel to UI."
             />
             <Feature
@@ -63,7 +63,7 @@ export default function TechnologyPage() {
             />
             <Feature
               title="Native Performance"
-              desc="Built directly on AOSP. No overhead from running on top of Android/iOS."
+              desc="Built from the ground up. No overhead from running on top of Android/iOS."
             />
             <Feature
               title="Agent Ecosystem"

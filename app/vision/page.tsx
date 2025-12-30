@@ -64,14 +64,14 @@ export default function VisionPage() {
               We're building a complete AI-native OS.
             </h2>
             <p className="mt-4 text-white/75 leading-relaxed">
-              METAOS is a standalone operating system forked from AOSP, designed around conversation 
+              METAOS is a standalone AI-native operating system, designed around conversation 
               from the ground up. No apps, no icons - just AI agents that handle capabilities through 
               natural language.
             </p>
             <div className="mt-6 space-y-3">
               <Feature
                 title="Complete OS replacement"
-                desc="Forked from AOSP, not a layer. Replaces Android/iOS entirely."
+                desc="Complete OS, not a layer. Replaces Android/iOS entirely."
               />
               <Feature
                 title="Conversation as interface"

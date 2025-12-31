@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function FAQPage() {
   const faqs = [
     {
@@ -116,6 +118,19 @@ export default function FAQPage() {
     <div className="min-h-screen bg-gradient-to-b from-[#0A0E14] to-[#070A0F] text-white">
       {/* Header */}
       <div className="max-w-4xl mx-auto px-5 pt-24 pb-12">
+        {/* Back to Home Button */}
+        <div className="mb-8">
+          <Link 
+            href="/"
+            className="inline-flex items-center gap-2 px-4 py-2 glass rounded-xl border border-white/10 hover:border-white/30 transition-all text-white/70 hover:text-white"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            Back to Home
+          </Link>
+        </div>
+
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-blue-400 to-green-400 bg-clip-text text-transparent">
             Frequently Asked Questions

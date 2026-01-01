@@ -8,6 +8,7 @@ import { PolicyModule } from './policy/policy.module';
 import { AuditModule } from './audit/audit.module';
 import { ChatModule } from './chat/chat.module';
 import { SystemModule } from './system/system.module';
+import { CoreModule } from './core/core.module';
 import { AppController } from './app.controller';
 
 @Module({
@@ -29,6 +30,7 @@ import { AppController } from './app.controller';
     // AI & System modules
     ChatModule,
     SystemModule,
+    CoreModule,
   ],
   controllers: [AppController],
 })

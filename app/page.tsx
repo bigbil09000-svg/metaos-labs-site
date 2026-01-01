@@ -29,10 +29,10 @@ export default function Home() {
 
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <Link
-              href="/chat"
+              href="/kernel"
               className="px-5 py-3 rounded-2xl bg-purple-600 text-white font-medium text-sm hover:bg-purple-500 transition text-center"
             >
-              🤖 Try AI Chat
+              🌟 Try OS Kernel
             </Link>
             <Link
               href="/demo"

@@ -104,6 +104,24 @@ class MetaOSClient {
     return this.request<any>('/auth/me');
   }
 
+  // ==================== OS KERNEL ====================
+
+  async executeOS(input: string, context?: Record<string, any>) {
+    return this.request<{
+      success: boolean;
+      output: string;
+      actions?: Array<{
+        type: string;
+        target: string;
+        result: any;
+      }>;
+      metadata?: Record<string, any>;
+    }>('/os/execute', {
+      method: 'POST',
+      body: JSON.stringify({ input, context }),
+    });
+  }
+
   // ==================== AGENTS ====================
 
   async publishAgent(manifest: any) {

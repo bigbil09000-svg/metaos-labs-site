@@ -1,0 +1,216 @@
+'use client';
+
+import { useState, useRef, useEffect } from 'react';
+import { useAuth } from '@/lib/auth-context';
+import { useRouter } from 'next/navigation';
+import { useOS } from '@/lib/use-os';
+import Link from 'next/link';
+
+interface Message {
+  role: 'user' | 'assistant';
+  content: string;
+  actions?: Array<{
+    type: string;
+    result: any;
+  }>;
+}
+
+export default function OSKernelPage() {
+  const router = useRouter();
+  const { user, isAuthenticated } = useAuth();
+  const { execute, isLoading, error } = useOS();
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push('/login');
+    }
+  }, [isAuthenticated, router]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  const handleSend = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
+
+    const userMessage = input.trim();
+    setInput('');
+
+    // Add user message
+    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+
+    try {
+      // Execute via OS kernel
+      const response = await execute(userMessage);
+
+      if (response) {
+        // Add AI response
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: response.output,
+          actions: response.actions?.map(a => ({
+            type: a.type,
+            result: a.result,
+          })),
+        }]);
+      } else if (error) {
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: `Error: ${error}`,
+        }]);
+      }
+    } catch (err: any) {
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: `Error: ${err.message}`,
+      }]);
+    }
+  };
+
+  const handleClear = () => {
+    if (confirm('Clear all messages?')) {
+      setMessages([]);
+    }
+  };
+
+  if (!isAuthenticated || !user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"></div>
+          <p className="text-white/70">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <main className="min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="glass border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-5 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Link href="/" className="font-semibold text-lg">METAOS LABS</Link>
+            <span className="text-white/40">|</span>
+            <span className="text-white/70">Meta-OS Kernel</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link href="/dashboard" className="text-sm text-white/70 hover:text-white transition">
+              Dashboard
+            </Link>
+            <Link href="/chat" className="text-sm text-white/70 hover:text-white transition">
+              Old Chat
+            </Link>
+            <button
+              onClick={handleClear}
+              className="text-sm text-white/70 hover:text-white transition"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* OS Interface */}
+      <div className="flex-1 mx-auto w-full max-w-4xl px-5 py-8 flex flex-col">
+        {/* Welcome Message */}
+        {messages.length === 0 && (
+          <div className="flex-1 flex items-center justify-center">
+            <div className="text-center glass rounded-3xl p-12 max-w-2xl">
+              <div className="text-5xl mb-4">🌟</div>
+              <h1 className="text-3xl font-semibold mb-3">Meta-OS AI Kernel</h1>
+              <p className="text-white/70 mb-6">
+                Your AI-native operating system. Control everything through natural language.
+              </p>
+              <div className="flex flex-wrap gap-2 justify-center">
+                <button
+                  onClick={() => setInput("What's my battery level?")}
+                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                >
+                  Check Battery
+                </button>
+                <button
+                  onClick={() => setInput("Turn on WiFi")}
+                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                >
+                  Control WiFi
+                </button>
+                <button
+                  onClick={() => setInput("Show all system info")}
+                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                >
+                  System Status
+                </button>
+                <button
+                  onClick={() => setInput("Launch WhatsApp")}
+                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                >
+                  Launch App
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Messages */}
+        <div className="flex-1 space-y-4 mb-4 overflow-y-auto">
+          {messages.map((msg, i) => (
+            <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div className={`max-w-[80%] rounded-2xl p-4 ${
+                msg.role === 'user'
+                  ? 'bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30'
+                  : 'glass'
+              }`}>
+                <div className="whitespace-pre-wrap">{msg.content}</div>
+                {msg.actions && msg.actions.length > 0 && (
+                  <div className="mt-3 pt-3 border-t border-white/10">
+                    <div className="text-xs text-white/50 mb-2">Actions executed:</div>
+                    {msg.actions.map((action, j) => (
+                      <div key={j} className="text-xs text-white/70 mb-1">
+                        • {action.type.replace(/_/g, ' ')}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+          {isLoading && (
+            <div className="flex justify-start">
+              <div className="glass rounded-2xl p-4">
+                <div className="flex items-center gap-2">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-purple-500"></div>
+                  <span className="text-white/70">Thinking...</span>
+                </div>
+              </div>
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input Form */}
+        <form onSubmit={handleSend} className="glass rounded-2xl p-4 flex gap-3">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask Meta-OS anything..."
+            className="flex-1 bg-transparent border-none outline-none text-white placeholder-white/40"
+            disabled={isLoading}
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || isLoading}
+            className="px-6 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition hover:opacity-90"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+    </main>
+  );
+}

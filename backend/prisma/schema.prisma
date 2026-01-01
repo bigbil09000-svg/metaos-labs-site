@@ -2,12 +2,14 @@
 // OS-grade database design
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
 }
 
 // Users
@@ -24,10 +26,11 @@ model users {
 
 // Agent Registry
 model agents {
-  id         String   @id
-  manifest   Json     // Store full agent manifest
+  id         String                       @id
+  manifest   Json                         // Store full agent manifest
   version    String
-  created_at DateTime @default(now())
+  created_at DateTime                     @default(now())
+  embedding  Unsupported("vector(1536)")?
 
   @@unique([id, version])
   @@map("agents")
@@ -95,13 +98,14 @@ model audit_logs {
 
 // Chat Messages (conversational AI history)
 model chat_messages {
-  id           String   @id @default(uuid())
+  id           String                       @id @default(uuid())
   session_id   String
   user_id      String?
   message      String
   response     String
-  message_type String   @default("text") // text, voice, system
-  timestamp    DateTime @default(now())
+  message_type String                       @default("text") // text, voice, system
+  timestamp    DateTime                     @default(now())
+  embedding    Unsupported("vector(1536)")?
 
   @@index([session_id])
   @@index([user_id])

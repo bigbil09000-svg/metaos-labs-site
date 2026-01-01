@@ -32,7 +32,7 @@ export default function Home() {
               href="/kernel"
               className="px-5 py-3 rounded-2xl bg-purple-600 text-white font-medium text-sm hover:bg-purple-500 transition text-center"
             >
-              🌟 Try OS Kernel
+              🌟 Try MetaOS AI
             </Link>
             <Link
               href="/demo"

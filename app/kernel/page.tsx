@@ -96,7 +96,7 @@ export default function OSKernelPage() {
           <div className="flex items-center gap-3">
             <Link href="/" className="font-semibold text-lg">METAOS LABS</Link>
             <span className="text-white/40">|</span>
-            <span className="text-white/70">Meta-OS Kernel</span>
+            <span className="text-white/70">Meta-OS AI</span>
           </div>
           <div className="flex items-center gap-3">
             <Link href="/dashboard" className="text-sm text-white/70 hover:text-white transition">
@@ -122,7 +122,7 @@ export default function OSKernelPage() {
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center glass rounded-3xl p-12 max-w-2xl">
               <div className="text-5xl mb-4">🌟</div>
-              <h1 className="text-3xl font-semibold mb-3">Meta-OS AI Kernel</h1>
+              <h1 className="text-3xl font-semibold mb-3">Meta-OS AI </h1>
               <p className="text-white/70 mb-6">
                 Your AI-native operating system. Control everything through natural language.
               </p>

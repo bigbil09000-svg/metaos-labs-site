@@ -92,3 +92,19 @@ model audit_logs {
   @@index([timestamp])
   @@map("audit_logs")
 }
+
+// Chat Messages (conversational AI history)
+model chat_messages {
+  id           String   @id @default(uuid())
+  session_id   String
+  user_id      String?
+  message      String
+  response     String
+  message_type String   @default("text") // text, voice, system
+  timestamp    DateTime @default(now())
+
+  @@index([session_id])
+  @@index([user_id])
+  @@index([timestamp])
+  @@map("chat_messages")
+}

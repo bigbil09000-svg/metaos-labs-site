@@ -10,6 +10,19 @@ GET  /v1/auth/me          # Current user
 POST /v1/auth/logout      # Logout
 ```
 
+### Chat (NEW - AI Powered)
+```
+POST   /v1/chat                      # Send message to AI
+GET    /v1/chat/history/:sessionId   # Get conversation history
+DELETE /v1/chat/history/:sessionId   # Clear chat history
+```
+
+### System Control (NEW)
+```
+POST /v1/system/command              # Execute system command
+GET  /v1/system/status               # Get system status
+```
+
 ### Agents
 ```
 POST /v1/agents                                    # Publish agent

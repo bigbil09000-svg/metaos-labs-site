@@ -192,6 +192,43 @@ class MetaOSClient {
       method: 'POST',
     });
   }
+
+  // ==================== CHAT ====================
+
+  async sendChatMessage(message: string, sessionId: string = 'default', messageType: string = 'text') {
+    return this.request<any>('/chat', {
+      method: 'POST',
+      body: JSON.stringify({ 
+        message, 
+        session_id: sessionId,
+        message_type: messageType 
+      }),
+    });
+  }
+
+  async getChatHistory(sessionId: string, limit?: number) {
+    const params = limit ? `?limit=${limit}` : '';
+    return this.request<any[]>(`/chat/history/${sessionId}${params}`);
+  }
+
+  async clearChatHistory(sessionId: string) {
+    return this.request(`/chat/history/${sessionId}`, {
+      method: 'DELETE',
+    });
+  }
+
+  // ==================== SYSTEM ====================
+
+  async executeSystemCommand(command: string, parameters?: Record<string, any>) {
+    return this.request<any>('/system/command', {
+      method: 'POST',
+      body: JSON.stringify({ command, parameters }),
+    });
+  }
+
+  async getSystemStatus() {
+    return this.request<any>('/system/status');
+  }
 }
 
 // Export singleton instance

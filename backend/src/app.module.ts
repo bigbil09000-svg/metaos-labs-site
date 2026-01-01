@@ -6,6 +6,8 @@ import { ToolsModule } from './tools/tools.module';
 import { ApprovalsModule } from './approvals/approvals.module';
 import { PolicyModule } from './policy/policy.module';
 import { AuditModule } from './audit/audit.module';
+import { ChatModule } from './chat/chat.module';
+import { SystemModule } from './system/system.module';
 import { AppController } from './app.controller';
 
 @Module({
@@ -23,6 +25,10 @@ import { AppController } from './app.controller';
     ApprovalsModule,
     PolicyModule,
     AuditModule,
+    
+    // AI & System modules
+    ChatModule,
+    SystemModule,
   ],
   controllers: [AppController],
 })

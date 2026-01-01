@@ -91,23 +91,23 @@ export default function OSKernelPage() {
   return (
     <main className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="glass border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-5 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="font-semibold text-lg">METAOS LABS</Link>
-            <span className="text-white/40">|</span>
-            <span className="text-white/70">Meta-OS AI</span>
+      <header className="glass border-b border-white/10 sticky top-0 z-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/" className="font-semibold text-base sm:text-lg">METAOS LABS</Link>
+            <span className="text-white/40 hidden sm:inline">|</span>
+            <span className="text-white/70 text-sm sm:text-base hidden sm:inline">Meta-OS AI</span>
           </div>
-          <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="text-sm text-white/70 hover:text-white transition">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/dashboard" className="text-xs sm:text-sm text-white/70 hover:text-white transition min-h-[44px] flex items-center px-2 sm:px-0">
               Dashboard
             </Link>
-            <Link href="/chat" className="text-sm text-white/70 hover:text-white transition">
+            <Link href="/chat" className="text-xs sm:text-sm text-white/70 hover:text-white transition min-h-[44px] flex items-center px-2 sm:px-0 hidden sm:flex">
               Old Chat
             </Link>
             <button
               onClick={handleClear}
-              className="text-sm text-white/70 hover:text-white transition"
+              className="text-xs sm:text-sm text-white/70 hover:text-white transition min-h-[44px] flex items-center px-2 sm:px-0"
             >
               Clear
             </button>
@@ -116,38 +116,38 @@ export default function OSKernelPage() {
       </header>
 
       {/* OS Interface */}
-      <div className="flex-1 mx-auto w-full max-w-4xl px-5 py-8 flex flex-col">
+      <div className="flex-1 mx-auto w-full max-w-4xl px-3 sm:px-5 py-4 sm:py-8 flex flex-col pb-28 sm:pb-24">
         {/* Welcome Message */}
         {messages.length === 0 && (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center glass rounded-3xl p-12 max-w-2xl">
-              <div className="text-5xl mb-4">🌟</div>
-              <h1 className="text-3xl font-semibold mb-3">Meta-OS AI </h1>
-              <p className="text-white/70 mb-6">
+          <div className="flex-1 flex items-center justify-center px-2">
+            <div className="text-center glass rounded-3xl p-8 sm:p-12 max-w-2xl">
+              <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">🌟</div>
+              <h1 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-3">Meta-OS AI </h1>
+              <p className="text-white/70 mb-5 sm:mb-6 text-sm sm:text-base">
                 Your AI-native operating system. Control everything through natural language.
               </p>
               <div className="flex flex-wrap gap-2 justify-center">
                 <button
                   onClick={() => setInput("What's my battery level?")}
-                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                  className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   Check Battery
                 </button>
                 <button
                   onClick={() => setInput("Turn on WiFi")}
-                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                  className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   Control WiFi
                 </button>
                 <button
                   onClick={() => setInput("Show all system info")}
-                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                  className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   System Status
                 </button>
                 <button
                   onClick={() => setInput("Launch WhatsApp")}
-                  className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition"
+                  className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   Launch App
                 </button>
@@ -157,18 +157,18 @@ export default function OSKernelPage() {
         )}
 
         {/* Messages */}
-        <div className="flex-1 space-y-4 mb-4 overflow-y-auto">
+        <div className="flex-1 space-y-3 sm:space-y-4 mb-4 overflow-y-auto">
           {messages.map((msg, i) => (
             <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[80%] rounded-2xl p-4 ${
+              <div className={`max-w-[85%] sm:max-w-[80%] rounded-2xl p-3.5 sm:p-4 ${
                 msg.role === 'user'
                   ? 'bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30'
                   : 'glass'
               }`}>
-                <div className="whitespace-pre-wrap">{msg.content}</div>
+                <div className="whitespace-pre-wrap text-sm sm:text-base">{msg.content}</div>
                 {msg.actions && msg.actions.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-white/10">
-                    <div className="text-xs text-white/50 mb-2">Actions executed:</div>
+                  <div className="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-white/10">
+                    <div className="text-xs text-white/50 mb-1.5 sm:mb-2">Actions executed:</div>
                     {msg.actions.map((action, j) => (
                       <div key={j} className="text-xs text-white/70 mb-1">
                         • {action.type.replace(/_/g, ' ')}
@@ -181,10 +181,10 @@ export default function OSKernelPage() {
           ))}
           {isLoading && (
             <div className="flex justify-start">
-              <div className="glass rounded-2xl p-4">
+              <div className="glass rounded-2xl p-3.5 sm:p-4">
                 <div className="flex items-center gap-2">
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-purple-500"></div>
-                  <span className="text-white/70">Thinking...</span>
+                  <span className="text-white/70 text-sm sm:text-base">Thinking...</span>
                 </div>
               </div>
             </div>
@@ -193,19 +193,21 @@ export default function OSKernelPage() {
         </div>
 
         {/* Input Form */}
-        <form onSubmit={handleSend} className="glass rounded-2xl p-4 flex gap-3">
+        <form onSubmit={handleSend} className="glass rounded-2xl p-3 sm:p-4 flex gap-2 sm:gap-3 fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:relative sm:bottom-auto max-w-4xl mx-auto">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask Meta-OS anything..."
-            className="flex-1 bg-transparent border-none outline-none text-white placeholder-white/40"
+            className="flex-1 bg-transparent border-none outline-none text-white placeholder-white/40 text-base min-h-[40px]"
             disabled={isLoading}
+            autoComplete="off"
+            autoCapitalize="sentences"
           />
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
-            className="px-6 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition hover:opacity-90"
+            className="px-5 sm:px-6 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition hover:opacity-90 active:opacity-80 min-h-[44px] whitespace-nowrap text-sm sm:text-base"
           >
             Send
           </button>

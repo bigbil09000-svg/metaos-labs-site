@@ -128,25 +128,25 @@ export default function OSKernelPage() {
               </p>
               <div className="flex flex-wrap gap-2 justify-center">
                 <button
-                  onClick={() => setInput("What's my battery level?")}
+                  onClick={() => setInput(" Device Control?")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   Device Control
                 </button>
                 <button
-                  onClick={() => setInput("Turn on WiFi")}
+                  onClick={() => setInput("System Information")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   System Information
                 </button>
                 <button
-                  onClick={() => setInput("Show all system info")}
+                  onClick={() => setInput("App & Agent Management")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   App & Agent Management
                 </button>
                 <button
-                  onClick={() => setInput("Launch WhatsApp")}
+                  onClick={() => setInput("Data Access")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
                   Data Access

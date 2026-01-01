@@ -132,7 +132,7 @@ export default function VisionPage() {
               <div className="space-y-2 text-sm text-white/70">
                 <div className="flex items-start gap-2">
                   <span className="text-blue-400">→</span>
-                  <span>OpenAI GPT-4o for conversational AI</span>
+                  <span>DeepSeek AI for conversational OS kernel</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="text-blue-400">→</span>

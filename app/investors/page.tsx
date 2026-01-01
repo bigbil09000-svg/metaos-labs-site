@@ -105,7 +105,7 @@ export default function InvestorsPage() {
                 <div>
                   <div className="font-semibold">User Expectations Have Shifted</div>
                   <div className="text-sm text-white/75 mt-1">
-                    ChatGPT proved conversational interfaces work. Users now expect this everywhere.
+                    DeepSeek and modern AI proved conversational interfaces work. Users now expect this everywhere.
                   </div>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../common/prisma.service';
+import { prisma } from '../common/db';
 
 /**
  * Vector Embeddings Service
@@ -7,7 +7,6 @@ import { PrismaService } from '../common/prisma.service';
  */
 @Injectable()
 export class VectorService {
-  constructor(private prisma: PrismaService) {}
 
   /**
    * Generate text embeddings using external API
@@ -31,7 +30,7 @@ export class VectorService {
     const embedding = await this.generateEmbedding(searchableText);
 
     // Store using raw SQL since Prisma doesn't fully support vector type yet
-    await this.prisma.$executeRawUnsafe(
+    await prisma.$executeRawUnsafe(
       `UPDATE agents SET embedding = $1::vector WHERE id = $2`,
       `[${embedding.join(',')}]`,
       agentId
@@ -45,7 +44,7 @@ export class VectorService {
     const queryEmbedding = await this.generateEmbedding(query);
     
     // Use cosine distance for similarity search
-    const results = await this.prisma.$queryRawUnsafe<any[]>(`
+    const results = await prisma.$queryRawUnsafe<any[]>(`
       SELECT 
         id,
         manifest,
@@ -66,7 +65,7 @@ export class VectorService {
   async indexChatMessage(messageId: string, message: string): Promise<void> {
     const embedding = await this.generateEmbedding(message);
 
-    await this.prisma.$executeRawUnsafe(
+    await prisma.$executeRawUnsafe(
       `UPDATE chat_messages SET embedding = $1::vector WHERE id = $2`,
       `[${embedding.join(',')}]`,
       messageId
@@ -79,7 +78,7 @@ export class VectorService {
   async findSimilarMessages(query: string, sessionId: string, limit: number = 5): Promise<any[]> {
     const queryEmbedding = await this.generateEmbedding(query);
     
-    const results = await this.prisma.$queryRawUnsafe<any[]>(`
+    const results = await prisma.$queryRawUnsafe<any[]>(`
       SELECT 
         id,
         message,

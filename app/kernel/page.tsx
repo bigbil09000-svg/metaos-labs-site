@@ -131,25 +131,25 @@ export default function OSKernelPage() {
                   onClick={() => setInput("What's my battery level?")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
-                  Check Battery
+                  Device Control
                 </button>
                 <button
                   onClick={() => setInput("Turn on WiFi")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
-                  Control WiFi
+                  System Information
                 </button>
                 <button
                   onClick={() => setInput("Show all system info")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
-                  System Status
+                  App & Agent Management
                 </button>
                 <button
                   onClick={() => setInput("Launch WhatsApp")}
                   className="px-4 py-3 sm:py-2 rounded-xl glass text-sm hover:bg-white/10 active:bg-white/15 transition min-h-[44px] flex items-center"
                 >
-                  Launch App
+                  Data Access
                 </button>
               </div>
             </div>

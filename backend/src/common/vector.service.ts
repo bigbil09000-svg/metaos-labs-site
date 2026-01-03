@@ -1,4 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { HfInference } from '@huggingface/inference';
 import { prisma } from '../common/db';
 
 /**
@@ -7,18 +9,60 @@ import { prisma } from '../common/db';
  */
 @Injectable()
 export class VectorService {
+  private readonly logger = new Logger(VectorService.name);
+  private hf: HfInference;
+
+  constructor(private configService: ConfigService) {
+    const apiKey = this.configService.get<string>('HUGGINGFACE_API_KEY');
+    if (!apiKey) {
+      this.logger.warn('HUGGINGFACE_API_KEY not configured - using mock embeddings');
+    }
+    this.hf = new HfInference(apiKey);
+  }
 
   /**
-   * Generate text embeddings using external API
-   * (Currently placeholder - integrate with OpenAI or similar)
+   * Generate text embeddings using Hugging Face Inference API
+   * Uses sentence-transformers/all-MiniLM-L6-v2 (384 dimensions) by default
    */
   async generateEmbedding(text: string): Promise<number[]> {
-    // TODO: Integrate with OpenAI text-embedding-3-small or text-embedding-3-large
-    // For now, return mock embedding (1536 dimensions for compatibility)
-    // In production, call: await openai.embeddings.create({ model: "text-embedding-3-large", input: text })
+    const apiKey = this.configService.get<string>('HUGGINGFACE_API_KEY');
     
-    // Mock implementation - returns random vector for development
-    return Array(1536).fill(0).map(() => Math.random() * 0.1);
+    // Fallback to mock if no API key
+    if (!apiKey) {
+      this.logger.debug('Using mock embedding (no API key)');
+      return Array(1536).fill(0).map(() => Math.random() * 0.1);
+    }
+
+    try {
+      // Using sentence-transformers/all-MiniLM-L6-v2 (384 dims, fast, free tier friendly)
+      const result = await this.hf.featureExtraction({
+        model: 'sentence-transformers/all-MiniLM-L6-v2',
+        inputs: text,
+      });
+
+      // Convert to number array and pad to 1536 dimensions
+      let embedding: number[];
+      
+      if (Array.isArray(result)) {
+        embedding = result.flat() as number[];
+      } else {
+        embedding = [result as number];
+      }
+      
+      // Pad with zeros to match 1536 dimension schema
+      while (embedding.length < 1536) {
+        embedding.push(0);
+      }
+      
+      // Truncate if longer
+      embedding = embedding.slice(0, 1536);
+      
+      return embedding;
+    } catch (error) {
+      this.logger.error(`Hugging Face API error: ${error.message}`);
+      // Fallback to mock on error
+      return Array(1536).fill(0).map(() => Math.random() * 0.1);
+    }
   }
 
   /**

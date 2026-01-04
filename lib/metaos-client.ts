@@ -159,6 +159,10 @@ class MetaOSClient {
     );
   }
 
+  async getInstalledAgents() {
+    return this.request<any[]>('/agents/installed');
+  }
+
   // ==================== TOOLS ====================
 
   async callTool(request: {

@@ -121,6 +121,15 @@ export default function DashboardPage() {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Link href="/marketplace" className="glass rounded-2xl p-6 hover:bg-white/5 transition group">
+            <div className="flex items-start justify-between mb-4">
+              <div className="text-3xl">🛒</div>
+              <span className="text-white/40 group-hover:text-white/60 transition">→</span>
+            </div>
+            <h3 className="text-xl font-bold mb-2">Agent Marketplace</h3>
+            <p className="text-white/70 text-sm">Browse and install agents to extend your OS capabilities</p>
+          </Link>
+
           <Link href="/resources/developers/quickstart" className="glass rounded-2xl p-6 hover:bg-white/5 transition group">
             <div className="flex items-start justify-between mb-4">
               <div className="text-3xl">🚀</div>

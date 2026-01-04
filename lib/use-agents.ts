@@ -101,6 +101,20 @@ export function useAgents() {
     }
   };
 
+  const getInstalledAgents = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const installed = await metaosClient.getInstalledAgents();
+      return installed;
+    } catch (err: any) {
+      setError(err.message);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     loading,
     error,
@@ -110,5 +124,6 @@ export function useAgents() {
     publishAgent,
     grantCapability,
     revokeCapability,
+    getInstalledAgents,
   };
 }

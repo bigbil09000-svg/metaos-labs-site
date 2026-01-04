@@ -142,17 +142,12 @@ function backendTools(root, agentId = "com.metaoslabs.agent.local") {
     },
     process: {
       async start({ command, background = true }) {
-        return callTool("process.s3001",
-    authToken: null,
-    agents: []
-  };
-
-  fs.writeFileSync(cfgPath, JSON.stringify(config, null, 2));
-  console.log("✅ Created metaos.json");
-  console.log("\n📝 Next steps:");
-  console.log("  1. Add your JWT token to metaos.json:");
-  console.log('     "authToken": "eyJhbGciOiJIUzI1NiI..."');
-  console.log("  2. Get your token from: http://localhost:3000/logi
+        return callTool("process.start", "process.start", { command, background });
+      },
+      async kill({ processId }) {
+        return callTool("process.kill", "process.kill", { processId });
+      }
+    },
     email: {
       async send({ to, subject, body }) {
         return callTool("email.send", "email.send", { to, subject, body });
@@ -180,7 +175,8 @@ function cmdInit(root) {
   }
 
   const config = {
-    backendUrl: "http://localhost:4000",
+    backendUrl: "http://localhost:3001",
+    authToken: null,
     agents: []
   };
 

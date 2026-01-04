@@ -3,11 +3,6 @@
  * Run with: pnpm test
  */
 
-import { describe, it, expect, beforeAll, afterAll } from '@jest/globals';
-
-// This is a placeholder for your actual test implementation
-// Install @jest/globals and configure Jest properly
-
 describe('METAOS Backend API', () => {
   let authToken: string;
   let userId: string;

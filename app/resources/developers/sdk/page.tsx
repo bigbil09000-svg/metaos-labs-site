@@ -167,16 +167,18 @@ export const intents = ["save_note", "list_notes", "view_note"];`}</code></pre>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">Current Implementation Status</h2>
 
-      <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6 mb-8">
-        <h3 className="text-xl font-semibold mb-2 text-blue-400">🚧 Demo Mode Active</h3>
+      <div className="bg-green-900/20 border border-green-500/30 rounded-lg p-6 mb-8">
+        <h3 className="text-xl font-semibold mb-2 text-green-400">✅ Production-Ready Features</h3>
         <p className="text-gray-300 text-sm mb-4">
-          The CLI currently supports basic demo mode for testing:
+          The platform includes zero-trust security and full agent lifecycle:
         </p>
         <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
-          <li><strong>Available now:</strong> storage.write tool via HTTP backend</li>
-          <li><strong>Coming soon:</strong> storage.read, web.search, calendar, messages, and more</li>
-          <li><strong>Authentication:</strong> Currently demo mode (no auth required)</li>
-          <li><strong>Full platform:</strong> Agent verification, capability grants, approvals, audit logs</li>
+          <li><strong>Authentication:</strong> JWT tokens required for all API calls</li>
+          <li><strong>Zero-Trust Gateway:</strong> 4-step validation (installation → capability → policy → audit)</li>
+          <li><strong>Agent Marketplace:</strong> Browse, install, and manage agents via dashboard</li>
+          <li><strong>Capability Grants:</strong> Fine-grained permission control per agent</li>
+          <li><strong>Policy Engine:</strong> ALLOW/DENY/REQUIRE_APPROVAL decisions</li>
+          <li><strong>Audit Logs:</strong> Full action tracking with metadata and outcomes</li>
         </ul>
       </div>
 

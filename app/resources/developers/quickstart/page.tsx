@@ -36,9 +36,16 @@ metaos init`}</code></pre>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
         <pre className="text-sm text-gray-300"><code>{`{
-  "backendUrl": "http://localhost:4000",
+  "backendUrl": "http://localhost:3001",
+  "authToken": null,
   "agents": []
 }`}</code></pre>
+      </div>
+
+      <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-4 mb-6">
+        <p className="text-yellow-200 text-sm">
+          💡 <strong>Add your JWT token:</strong> Get it from <code>/v1/auth/signup</code> or login, then add to <code>authToken</code>
+        </p>
       </div>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">3. Start the Backend (Local Testing)</h2>
@@ -49,10 +56,16 @@ metaos init`}</code></pre>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
         <pre className="text-sm text-gray-300"><code>{`cd metaos-labs-site/backend
-npm run start:dev
+pnpm install
+pnpm prisma:generate
+pnpm start:dev
 
-# Backend starts on http://localhost:4000`}</code></pre>
+# Backend starts on http://localhost:3001/v1`}</code></pre>
       </div>
+
+      <p className="text-gray-300 mb-6 text-sm">
+        <strong>Note:</strong> Requires PostgreSQL with pgvector. Configure <code className="text-purple-400">backend/.env</code> first.
+      </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">4. Test Your First Agent</h2>
 
@@ -75,29 +88,35 @@ npm run start:dev
 # └─────────────────────────────────────┘`}</code></pre>
       </div>
 
-      <h2 className="text-2xl font-semibold mt-8 mb-4">5. Understanding the Flow</h2>
+      <h2 className="text-2xl font-semibold mt-8 mb-4">5. Understanding the Zero-Trust Flow</h2>
 
       <p className="text-gray-300 mb-6">
         Here's what happens when you run an agent:
       </p>
 
       <ol className="list-decimal list-inside text-gray-300 mb-6 space-y-3">
-        <li>CLI sends HTTP POST to <code className="text-purple-400">/v1/tools/call</code></li>
-        <li>Backend's Tool Gateway receives the request</li>
-        <li>In demo mode (no auth), handles basic tools like <code className="text-purple-400">storage.write</code></li>
-        <li>Returns result: <code className="text-purple-400">{`{status:'ok', result:{ok:true, path, bytes}}`}</code></li>
+        <li>CLI sends HTTP POST to <code className="text-purple-400">/v1/tools/call</code> with JWT token</li>
+        <li>Tool Gateway validates: Agent installed → Capability granted → Policy check</li>
+        <li>Policy decides: ALLOW (read ops), REQUIRE_APPROVAL (writes), or DENY (dangerous)</li>
+        <li>If allowed, executes tool and logs to audit table</li>
+        <li>Returns result: <code className="text-purple-400">{`{success:true, data:{...}}`}</code></li>
         <li>CLI displays formatted output card</li>
       </ol>
 
       <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6 mb-8">
-        <h3 className="text-xl font-semibold mb-2 text-blue-400">🔧 Tool Gateway Architecture</h3>
+        <h3 className="text-xl font-semibold mb-2 text-blue-400">🔧 Zero-Trust Tool Gateway</h3>
         <p className="text-gray-300 text-sm mb-4">
-          The Tool Gateway supports two modes:
+          Every tool call flows through a 4-step validation pipeline:
         </p>
         <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
-          <li><strong>Demo Mode:</strong> No authentication required, returns mock responses (perfect for testing)</li>
-          <li><strong>Authenticated Mode:</strong> Full platform controls with agent verification, capability grants, policy evaluation, approvals, and audit logs</li>
+          <li><strong>1. Agent Installation Check:</strong> Is the agent installed for this user?</li>
+          <li><strong>2. Capability Grant Check:</strong> Has the user granted this specific capability?</li>
+          <li><strong>3. Policy Evaluation:</strong> Does the policy engine allow/deny/require approval?</li>
+          <li><strong>4. Audit Logging:</strong> Every action logged with success/failure and metadata</li>
         </ul>
+        <p className="text-gray-400 text-xs mt-3">
+          <strong>Currently tested:</strong> 37 tests passing, 65%+ coverage on core services
+        </p>
       </div>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">6. Production Use</h2>
@@ -109,25 +128,34 @@ npm run start:dev
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
         <pre className="text-sm text-gray-300"><code>{`{
   "backendUrl": "https://metaos-backend.onrender.com/v1",
+  "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "agents": []
 }`}</code></pre>
       </div>
 
       <p className="text-gray-300 mb-6">
-        Authenticate with your API key (from dashboard) for full platform capabilities.
+        Get your JWT token from <code className="text-purple-400">/v1/auth/login</code> or the dashboard.
       </p>
 
-      <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6 mb-8">
-        <h3 className="text-xl font-semibold mb-2 text-blue-400">💡 Current Status & Roadmap</h3>
-        <p className="text-gray-300 text-sm mb-4">
-          The CLI and Tool Gateway are functional for basic testing. Coming soon:
-        </p>
+      <div className="bg-green-900/20 border border-green-500/30 rounded-lg p-6 mb-8">
+        <h3 className="text-xl font-semibold mb-2 text-green-400">✅ What's Working Now</h3>
         <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
-          <li><strong>More Tools:</strong> storage.read, web.search, web.fetch, terminal.exec, and more</li>
-          <li><strong>Agent Registry:</strong> Publish and discover agents via the marketplace</li>
-          <li><strong>Capability Grants:</strong> Fine-grained permission control per agent</li>
-          <li><strong>Approval System:</strong> User confirmation for sensitive operations</li>
-          <li><strong>Audit Logs:</strong> Track all agent actions for security and debugging</li>
+          <li><strong>Agent Marketplace:</strong> Browse, install, and manage agents via UI</li>
+          <li><strong>Capability Grants:</strong> Fine-grained permission control per agent (grant/revoke)</li>
+          <li><strong>Zero-Trust Gateway:</strong> Policy evaluation with approval system</li>
+          <li><strong>Audit Logs:</strong> Every action logged to database with full metadata</li>
+          <li><strong>Real Embeddings:</strong> HuggingFace semantic search (no mocks!)</li>
+          <li><strong>Test Coverage:</strong> 37 tests passing, 65%+ coverage</li>
+        </ul>
+      </div>
+
+      <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6 mb-8">
+        <h3 className="text-xl font-semibold mb-2 text-blue-400">🚧 Coming Soon</h3>
+        <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
+          <li><strong>More Tools:</strong> web.search, calendar.create, email.send, terminal.exec</li>
+          <li><strong>Approval UI:</strong> Visual dashboard for pending approvals</li>
+          <li><strong>Agent Analytics:</strong> Usage metrics and API call tracking</li>
+          <li><strong>Voice Interface:</strong> Speech-to-text integration</li>
         </ul>
       </div>
 

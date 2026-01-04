@@ -48,14 +48,52 @@ function httpPostJson(url, data) {
   });
 }
 
+// Helper: HTTP POST with auth headers
+function httpPostJsonWithAuth(url, data, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const http = require(u.protocol === "https:" ? "https" : "http");
+
+    const req = http.request(
+      {
+        method: "POST",
+        hostname: u.hostname,
+        port: u.port,
+        path: u.pathname + u.search,
+        headers: { ...headers }
+      },
+      (res) => {
+        let body = "";
+        res.on("data", (c) => (body += c));
+        res.on("end", () => {
+          try {
+            resolve({ status: res.statusCode, json: JSON.parse(body || "{}") });
+          } catch {
+            resolve({ status: res.statusCode, json: { raw: body } });
+          }
+        });
+      }
+    );
+
+    req.on("error", reject);
+    req.write(JSON.stringify(data));
+    req.end();
+  });
+}
+
 // Backend Tools - Real API calls
 function backendTools(root, agentId = "com.metaoslabs.agent.local") {
   const cfg = readConfig(root);
-  const base = cfg.backendUrl || "http://localhost:4000";
+  const base = cfg.backendUrl || "http://localhost:3001";
+  const token = cfg.authToken; // JWT token from config
 
   async function callTool(capability, tool, args) {
     const payload = { agent_id: agentId, capability, tool, args };
-    const res = await httpPostJson(`${base}/v1/tools/call`, payload);
+    const headers = { "Content-Type": "application/json" };
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+    const res = await httpPostJsonWithAuth(`${base}/v1/tools/call`, payload, headers);
     
     if (res.status >= 400 || res.json.status === "error") {
       throw new Error(res.json.error || `Tool call failed (${res.status})`);
@@ -104,12 +142,17 @@ function backendTools(root, agentId = "com.metaoslabs.agent.local") {
     },
     process: {
       async start({ command, background = true }) {
-        return callTool("process.start", "process.start", { command, background });
-      },
-      async kill({ processId }) {
-        return callTool("process.kill", "process.kill", { processId });
-      }
-    },
+        return callTool("process.s3001",
+    authToken: null,
+    agents: []
+  };
+
+  fs.writeFileSync(cfgPath, JSON.stringify(config, null, 2));
+  console.log("✅ Created metaos.json");
+  console.log("\n📝 Next steps:");
+  console.log("  1. Add your JWT token to metaos.json:");
+  console.log('     "authToken": "eyJhbGciOiJIUzI1NiI..."');
+  console.log("  2. Get your token from: http://localhost:3000/logi
     email: {
       async send({ to, subject, body }) {
         return callTool("email.send", "email.send", { to, subject, body });

@@ -21,7 +21,20 @@ This creates a `metaos.json` file:
 
 ```json
 {
-  "backendUrl": "http://localhost:4000",
+  "backendUrl": "http://localhost:3001",
+  "authToken": null,
+  "agents": []
+}
+```
+
+### Add your JWT token
+
+Get your token from the dashboard at `http://localhost:3000/login`, then add it to `metaos.json`:
+
+```json
+{
+  "backendUrl": "http://localhost:3001",
+  "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "agents": []
 }
 ```
@@ -33,8 +46,8 @@ metaos agent run travel --intent notes.write "Trip to Paris"
 ```
 
 This will:
-1. Call the backend Tool Gateway at `/v1/tools/call`
-2. Execute the `storage.write` tool
+1. Call the backend Tool Gateway at `/v1/tools/call` with your JWT token
+2. Execute the `storage.write` tool (if capabilities are granted)
 3. Display the result
 
 ## Configuration
@@ -43,10 +56,21 @@ Edit `metaos.json` to point to your backend:
 
 ```json
 {
-  "backendUrl": "https://metaos-backend.onrender.com",
+  "backendUrl": "https://metaos-backend.onrender.com/v1",
+  "authToken": "your-jwt-token-from-login",
   "agents": []
 }
 ```
+
+## Authentication
+
+The CLI uses JWT tokens for authentication. Before using agent commands:
+
+1. Sign up at the backend: `POST /v1/auth/signup`
+2. Get your token from the response
+3. Add it to `metaos.json` as `authToken`
+
+All API calls will include `Authorization: Bearer <token>` header.
 
 ## Development
 

@@ -1,0 +1,11 @@
+# Don't publish these to npm
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+test/
+tests/
+*.test.js
+coverage/
+.nyc_output/

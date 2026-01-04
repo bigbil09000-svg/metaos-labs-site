@@ -2,10 +2,37 @@
   "name": "@metaoslabs/cli",
   "version": "1.0.0",
   "description": "METAOS CLI for agent development and testing",
+  "main": "./bin/metaos.js",
   "bin": {
     "metaos": "./bin/metaos.js"
   },
-  "keywords": ["metaos", "agents", "cli"],
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BilBillions/metaos-labs-site.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/BilBillions/metaos-labs-site/issues"
+  },
+  "homepage": "https://metaos.com",
+  "keywords": [
+    "metaos",
+    "agents",
+    "cli",
+    "ai",
+    "automation",
+    "os"
+  ],
   "author": "METAOS LABS",
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }

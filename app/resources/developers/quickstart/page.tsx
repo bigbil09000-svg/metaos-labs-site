@@ -9,14 +9,12 @@ export default function QuickstartPage() {
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">1. Install the CLI</h2>
       
-      <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-4 mb-4">
-        <p className="text-yellow-200 text-sm">
-          ⚠️ <strong>Not yet published to npm.</strong> Use local development setup below.
-        </p>
+      <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
+        <pre className="text-sm text-gray-300"><code>npm install -g @metaoslabs/cli</code></pre>
       </div>
 
-      <p className="text-gray-300 mb-4">
-        Clone the repository and link the CLI globally:
+      <p className="text-gray-300 text-sm mb-6">
+        Or for local development:
       </p>
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
@@ -25,10 +23,6 @@ cd metaos-labs-site/cli
 npm install
 npm link`}</code></pre>
       </div>
-
-      <p className="text-gray-300 text-sm mb-6">
-        This makes the <code className="text-purple-400">metaos</code> command available globally on your system.
-      </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">2. Initialize Your Project</h2>
       

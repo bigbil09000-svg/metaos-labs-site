@@ -25,12 +25,12 @@ const demoScenes: Scene[] = [
     title: 'Boot Animation',
     duration: 3,
     type: 'feature',
-    aiResponse: 'Initializing Meta-OS...',
-    highlight: 'Boot sequence with Meta-OS logo'
+    aiResponse: 'Initializing RUA...',
+    highlight: 'Boot sequence with RUA logo'
   },
   {
     id: 0,
-    title: 'METAOS: Complete AI Operating System',
+    title: 'RUA: Complete AI Orchestration Platform',
     duration: 8,
     type: 'feature',
     aiResponse: 'World\'s first AI-native mobile operating system - built from the ground up',
@@ -44,7 +44,7 @@ const demoScenes: Scene[] = [
   },
   {
     id: 1,
-    title: 'Meta Assistant - Voice Interface',
+    title: 'RUA Assistant - Voice Interface',
     duration: 12,
     type: 'voice',
     userInput: 'What\'s my battery level?',
@@ -137,14 +137,14 @@ const demoScenes: Scene[] = [
     title: 'System Integration - Complete Architecture',
     duration: 10,
     type: 'feature',
-    aiResponse: 'Full METAOS system with 6 core apps, agent orchestration, and backend integration',
+    aiResponse: 'Full RUA system with 6 core apps, agent orchestration, and backend integration',
     systemActions: [
-      { icon: '🤖', label: 'Meta Assistant', detail: 'Voice-first AI companion', status: 'complete' },
+      { icon: '🤖', label: 'RUA Assistant', detail: 'Voice-first AI companion', status: 'complete' },
       { icon: '📱', label: 'Phone + Messages', detail: 'Smart communication', status: 'complete' },
       { icon: '👥', label: 'Contacts + Calendar', detail: 'AI-enriched management', status: 'complete' },
       { icon: '🧠', label: 'Personal Memory', detail: 'Conversation vault', status: 'complete' },
       { icon: '🔧', label: 'Backend APIs', detail: 'FastAPI + MongoDB', status: 'complete' },
-      { icon: '⚡', label: 'Live System', detail: 'Running at meta-layer.preview', status: 'complete' },
+      { icon: '⚡', label: 'Live System', detail: 'Running at rua-layer.preview', status: 'complete' },
     ],
     highlight: 'Complete AI-native OS with all apps tested and working'
   }
@@ -241,10 +241,16 @@ export default function ProductDemo() {
                 <span>←</span> Home
               </Link>
             </div>
-            <h1 className="text-3xl md:text-4xl font-semibold">METAOS: AI-Native Mobile OS</h1>
+            <h1 className="text-3xl md:text-4xl font-semibold">RUA: AI-Native Mobile OS</h1>
             <p className="text-white/60 mt-2">Complete operating system built from the ground up for AI - 3 minute demo</p>
           </div>
           <div className="flex gap-3">
+            <a
+              href="/api/demo/download"
+              className="px-6 py-3 bg-white/10 rounded-2xl font-medium hover:bg-white/20 transition flex items-center gap-2"
+            >
+              <span>⬇️</span> Download Demo
+            </a>
             {!isPlaying ? (
               <button
                 onClick={startDemo}
@@ -305,7 +311,7 @@ export default function ProductDemo() {
           {/* Phone Mockup */}
           <div className="flex flex-col items-center">
             <div className="text-sm text-white/60 mb-4 flex items-center gap-2">
-              <span>📱</span> METAOS running on mobile hardware
+              <span>📱</span> RUA running on mobile hardware
             </div>
             {/* Enhanced realistic phone frame */}
             <div className="relative">
@@ -335,8 +341,8 @@ export default function ProductDemo() {
                       <span>9:41</span>
                       <span className="text-[10px]">Mon, Dec 30</span>
                     </div>
-                    <div className="px-2 py-0.5 bg-gradient-to-r from-purple-600/30 to-blue-600/30 rounded-full border border-purple-500/30">
-                      <span className="font-semibold text-[10px] bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">METAOS</span>
+                      <div className="px-2 py-0.5 bg-gradient-to-r from-purple-600/30 to-blue-600/30 rounded-full border border-purple-500/30">
+                      <span className="font-semibold text-[10px] bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">RUA</span>
                     </div>
                     <div className="flex gap-1.5 items-center">
                       <span className="text-[10px]">📶</span>
@@ -355,7 +361,7 @@ export default function ProductDemo() {
                             <span className="text-xl">🤖</span>
                           </div>
                           <div className="flex-1">
-                            <div className="text-xs font-semibold text-white">METAOS AI</div>
+                            <div className="text-xs font-semibold text-white">RUA AI</div>
                             <div className="text-[10px] text-white/60">Processing on-device...</div>
                           </div>
                           <div className="flex gap-1">
@@ -378,16 +384,16 @@ export default function ProductDemo() {
                         <div className="absolute w-24 h-24 rounded-full bg-gradient-to-r from-blue-500/30 to-green-500/30 animate-pulse"></div>
                       </div>
                       
-                      {/* Meta-OS Logo */}
-                      <div className="relative z-10 w-28 h-28 rounded-3xl bg-gradient-to-br from-purple-600 via-blue-600 to-green-600 flex items-center justify-center shadow-2xl shadow-purple-500/50 animate-scale-in">
-                        <div className="text-5xl font-black text-white drop-shadow-lg">M</div>
+                      {/* RUA Logo */}
+                        <div className="relative z-10 w-28 h-28 rounded-3xl bg-gradient-to-br from-purple-600 via-blue-600 to-green-600 flex items-center justify-center shadow-2xl shadow-purple-500/50 animate-scale-in">
+                        <div className="text-5xl font-black text-white drop-shadow-lg">R</div>
                       </div>
                     </div>
                     
                     {/* Boot text */}
                     <div className="mt-12 text-center space-y-3 animate-fade-in-delay">
                       <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-green-400 bg-clip-text text-transparent">
-                        META-OS
+                        RUA
                       </div>
                       
                       {/* Loading dots */}
@@ -429,18 +435,18 @@ export default function ProductDemo() {
                       </div>
                     </div>
 
-                    {/* METAOS Branding */}
+                    {/* RUA Branding */}
                     <div className="text-center mb-6">
                       <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-1">
-                        METAOS
+                        RUA
                       </div>
                       <div className="text-xs text-white/60">AI-Native Operating System</div>
                     </div>
 
-                    {/* Core Apps Grid - Matching actual Meta-OS launcher */}
+                    {/* Core Apps Grid - Matching actual RUA launcher */}
                     <div className="grid grid-cols-3 gap-4 w-full mb-6">
                       {[
-                        { icon: '🤖', label: 'Meta Assistant', color: '#00ff88' },
+                        { icon: '🤖', label: 'RUA Assistant', color: '#00ff88' },
                         { icon: '📱', label: 'Phone', color: '#00aaff' },
                         { icon: '💬', label: 'Messages', color: '#ff4444' },
                         { icon: '👥', label: 'Contacts', color: '#ff9900' },
@@ -677,7 +683,7 @@ export default function ProductDemo() {
                     <div className="flex justify-start animate-fade-in">
                       <div className="bg-white/10 backdrop-blur-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm max-w-[85%] border border-white/10 shadow-lg">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs text-purple-400">METAOS</span>
+                          <span className="text-xs text-purple-400">RUA</span>
                         </div>
                         {scene.aiResponse}
                       </div>
@@ -769,7 +775,7 @@ export default function ProductDemo() {
                 <div className="space-y-4">
                   <h2 className="text-2xl font-semibold mb-4">AI-Native Operating System</h2>
                   <p className="text-white/90 leading-relaxed">
-                    METAOS is the world's first complete AI-native mobile operating system, built from the ground up to 
+                    RUA is the world's first complete AI-native mobile operating system, built from the ground up to 
                     replace Android and iOS. A completely new user experience - no apps, no icons, 
                     just natural conversation powered by on-device AI.
                   </p>
@@ -887,7 +893,7 @@ export default function ProductDemo() {
                   <div className="p-6 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-2xl border border-purple-500/30">
                     <h3 className="text-xl font-semibold mb-3">The Future of Mobile Computing</h3>
                     <p className="text-white/80 mb-4">
-                      METAOS is the world's first complete AI-native mobile operating system. Built from 
+                      RUA is the world's first complete AI-native mobile operating system. Built from 
                       the ground up to replace Android and iOS - no apps, no icons, just natural conversation. 
                       On-device AI, agent-based architecture, complete privacy. Join us in building the future.
                     </p>

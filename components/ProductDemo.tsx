@@ -249,7 +249,7 @@ export default function ProductDemo() {
               href="/api/demo/download"
               className="px-6 py-3 bg-white/10 rounded-2xl font-medium hover:bg-white/20 transition flex items-center gap-2"
             >
-              <span>⬇️</span> Download Demo
+              <span>⬇️</span> Download Demo Video
             </a>
             {!isPlaying ? (
               <button

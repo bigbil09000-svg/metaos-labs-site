@@ -1,4 +1,8 @@
 import { NextResponse } from 'next/server';
+import { readFile } from 'fs/promises';
+import path from 'path';
+
+const DEFAULT_DEMO_FILE = path.join(process.cwd(), 'public', 'demo', 'demo.mp4');
 
 function resolveDownloadUrl(): string | null {
   const candidate =
@@ -23,13 +27,56 @@ function resolveDownloadUrl(): string | null {
   }
 }
 
-export async function GET(request: Request) {
-  const downloadUrl = resolveDownloadUrl();
-
+async function loadDemoAsset(downloadUrl: string | null): Promise<Buffer | null> {
   if (downloadUrl) {
-    return NextResponse.redirect(downloadUrl, { status: 302 });
+    try {
+      if (downloadUrl.startsWith('http://') || downloadUrl.startsWith('https://')) {
+        const response = await fetch(downloadUrl);
+        if (!response.ok) {
+          return null;
+        }
+
+        const arrayBuffer = await response.arrayBuffer();
+        return Buffer.from(arrayBuffer);
+      }
+
+      const localPath = downloadUrl.startsWith('/')
+        ? path.join(process.cwd(), 'public', downloadUrl)
+        : path.isAbsolute(downloadUrl)
+          ? downloadUrl
+          : path.join(process.cwd(), downloadUrl);
+
+      return await readFile(localPath);
+    } catch {
+      return null;
+    }
   }
 
-  const fallbackUrl = new URL('/join?intent=download-demo', request.url);
-  return NextResponse.redirect(fallbackUrl, { status: 302 });
+  try {
+    return await readFile(DEFAULT_DEMO_FILE);
+  } catch {
+    return null;
+  }
+}
+
+export async function GET() {
+  const downloadUrl = resolveDownloadUrl();
+  const demoAsset = await loadDemoAsset(downloadUrl);
+
+  if (!demoAsset) {
+    return NextResponse.json(
+      { error: 'Demo video is not available yet' },
+      { status: 404 }
+    );
+  }
+
+  const filename = 'rua-demo.mp4';
+  return new Response(demoAsset, {
+    status: 200,
+    headers: {
+      'Content-Type': 'video/mp4',
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+    },
+  });
 }

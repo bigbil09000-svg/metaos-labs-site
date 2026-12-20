@@ -64,22 +64,21 @@ export default function VisionPage() {
               We're building a complete AI-native OS.
             </h2>
             <p className="mt-4 text-white/75 leading-relaxed">
-              METAOS is a standalone AI-native operating system, designed around conversation 
-              from the ground up. No apps, no icons - just AI agents that handle capabilities through 
-              natural language.
+              METAOS is a complete AI operating system for phones, designed around conversation from the ground up.
+              No app maze: you say what you want, and AI agents get it done across the apps you already use.
             </p>
             <div className="mt-6 space-y-3">
               <Feature
-                title="Complete OS replacement"
-                desc="Complete OS, not a layer. Replaces Android/iOS entirely."
+                title="A complete operating system"
+                desc="The home screen, the AI, permissions and memory are all Meta-OS, built on Android's open-source base so your apps keep working."
               />
               <Feature
                 title="Conversation as interface"
-                desc="No app icons. Just talk to your phone. AI understands intent."
+                desc="No app maze. Just talk to your phone. Your apps wait in a library for when you want them."
               />
               <Feature
                 title="Agent-based capabilities"
-                desc="Email agent, calendar agent, navigation agent - no apps to install."
+                desc="Email, calendar and travel agents handle tasks for you, working across the apps you already use."
               />
               <Feature
                 title="On-device intelligence"
@@ -316,7 +315,7 @@ export default function VisionPage() {
             Join Us in Building the Future
           </h2>
           <p className="text-white/80 leading-relaxed mb-6 max-w-3xl">
-            We're at the inflection point where AI meets mobile computing. The next billion-dollar company won't be another app — it will be the platform that makes apps obsolete.
+            We're at the inflection point where AI meets mobile computing. The next billion-dollar company won't be another app — it will be the platform that turns apps into tools an AI uses for you.
           </p>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="text-center">

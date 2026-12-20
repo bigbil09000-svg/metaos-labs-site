@@ -7,36 +7,49 @@ export default function FAQPage() {
       questions: [
         {
           q: "What is Meta-OS?",
-          a: "Meta-OS is a complete AI-native mobile operating system built from the ground up. Unlike traditional operating systems, Meta-OS is designed around conversation - you talk to your phone instead of tapping through apps and menus."
+          a: "Meta-OS is a complete AI operating system for phones, designed around conversation. Instead of hunting through apps and menus, you say what you want, and Meta-OS gets it done across AI agents and the apps you already use."
         },
         {
           q: "How is Meta-OS different from Android and iOS?",
-          a: "Meta-OS is not a launcher or layer on top of Android/iOS. It's a standalone operating system that replaces them entirely. Instead of apps and icons, you have AI agents and voice-first interactions. Everything is conversational and context-aware."
+          a: "On Android and iOS, you do the work: open an app, find the right screen, copy details into another app. On Meta-OS, the AI is the center of the phone. It understands what you want, works across your apps for you, asks before anything important, and keeps a private log of what it did, with undo. Like the phone systems from Samsung and Xiaomi, Meta-OS is planned to build on Android's open-source foundation, so the Android apps you rely on keep working."
         },
         {
           q: "Is Meta-OS just a launcher or theme?",
-          a: "No. Meta-OS is a complete operating system, not a launcher, theme, or app running on Android. It's built from the ground up with AI-first architecture."
+          a: "No. Meta-OS is a complete operating system: the home screen, the AI, permissions, memory and the activity log are all Meta-OS. The first version you'll be able to try is planned as an AI home screen and assistant for Android phones, so you can use Meta-OS before the full system and our own phone are ready."
         }
       ]
     },
     {
-      category: "App Compatibility",
+      category: "Your Apps",
+      id: "your-apps",
       questions: [
         {
-          q: "Can I use Instagram, Facebook, and other social media apps?",
-          a: "Meta-OS takes a web-first approach. Popular services like Instagram, Facebook, Twitter, and TikTok can be accessed through their web versions in the browser. Additionally, developers can create AI agents that interface with these platforms' APIs, allowing voice-controlled posting and interaction without opening the app."
+          q: "Can I still use WhatsApp, Instagram and my other apps?",
+          a: "Yes. Meta-OS is designed to run the Android apps you already use, including WhatsApp, Instagram and your banking apps. The difference is that you rarely need to open them for everyday tasks. Say \u201cTell Mum I'll call her tonight\u201d and Meta-OS prepares the message and sends it through the app Mum uses. When you want to scroll, watch or play, the app opens full screen as usual, and Meta-OS stays one tap away."
         },
         {
-          q: "What about banking apps and other critical applications?",
-          a: "Banking and financial apps can be accessed via their web versions, which most major banks now offer. For services requiring native apps, Meta-OS encourages developers to build lightweight AI agents through the Agent Store."
+          q: "If there's no app maze, where do my apps live?",
+          a: "In your app library, one swipe up from the home screen. The home screen shows your day instead of a grid of icons, but every app you install is still there whenever you want it."
         },
         {
-          q: "How do I install new capabilities?",
-          a: "Instead of traditional apps, you install AI agents from the Agent Store. These agents add new capabilities to your OS - like weather updates, news summaries, or service integrations - all accessible via voice."
+          q: "How does the AI use my apps?",
+          a: "In order of preference: through agents built for Meta-OS; through the standard features every Android app supports, like notifications, quick replies, sharing and opening straight to the right screen; through the service's website; and, only as a last resort, by tapping through the app for you, on screen, with your permission, and only where the app's rules allow it."
+        },
+        {
+          q: "Will Meta-OS use unofficial versions of my apps?",
+          a: "No. Meta-OS uses the official apps and follows each app's rules. It never uses modified copies or scrapes your accounts. WhatsApp, for example, bans accounts that use unofficial versions, and Meta-OS will never put your account at risk."
+        },
+        {
+          q: "What about banking apps?",
+          a: "Your bank's own app keeps working and stays in charge of security. Meta-OS can take you straight to the right screen, but you always confirm payments with your face or fingerprint in the bank's app."
+        },
+        {
+          q: "How do I add new abilities?",
+          a: "Through agents from the Agent Store, installed alongside your apps. Agents give Meta-OS new skills, like travel planning or budgeting, and each one gets only the permissions it needs."
         },
         {
           q: "Can developers build for Meta-OS?",
-          a: "Yes! The Agent Store allows developers to create AI agents and capabilities. Building an agent is lighter than building a full app - you define capabilities, APIs, and conversation flows rather than entire UIs."
+          a: "Yes! Developers can build agents for the Agent Store, and app makers will be able to connect their existing apps so Meta-OS can use them directly. Building an agent is lighter than building a full app: you define capabilities, APIs and conversation flows rather than entire screens."
         }
       ]
     },
@@ -45,15 +58,15 @@ export default function FAQPage() {
       questions: [
         {
           q: "Where does my data go?",
-          a: "All AI processing happens on-device. Meta-OS uses local LLMs (3-7B models) that run entirely on your phone. Your conversations, personal data, and memories never leave your device."
+          a: "Meta-OS is designed to run its AI on your phone, using local models of 3-7B parameters, so your conversations, personal data and memories stay on your device unless you choose to share them. Today's web preview, Try MetaOS AI, uses a cloud AI model, so please don't share sensitive personal details there."
         },
         {
           q: "Is my voice data stored?",
-          a: "Voice recognition happens locally using on-device models. Voice data is processed in real-time and not transmitted to external servers unless you explicitly use a cloud service."
+          a: "Meta-OS is designed to recognize your voice on the phone itself. Voice data is processed in real time and isn't sent to outside servers unless you choose a cloud service."
         },
         {
           q: "How does Personal Memory work?",
-          a: "Personal Memory is your private AI vault that stores conversations, context, and information locally on your device. It's encrypted and never synced to cloud servers without your explicit permission."
+          a: "Personal Memory is planned as your private AI vault. It keeps conversations, context and information on your device, encrypted, and never syncs them to the cloud without your permission. You can see, edit or delete anything it remembers."
         }
       ]
     },
@@ -70,7 +83,7 @@ export default function FAQPage() {
         },
         {
           q: "Does Meta-OS work offline?",
-          a: "Yes! Core AI features, voice recognition, and all built-in apps work completely offline. Only cloud-based services (like web browsing or streaming) require internet."
+          a: "That's the plan. Core AI features, voice recognition and built-in features are designed to work offline. Apps and services that need the internet, like social media, streaming or web browsing, still need a connection."
         },
         {
           q: "What about battery life?",
@@ -143,7 +156,7 @@ export default function FAQPage() {
         {/* FAQ Sections */}
         <div className="space-y-12">
           {faqs.map((category, idx) => (
-            <div key={idx}>
+            <div key={idx} id={category.id} className="scroll-mt-24">
               <h2 className="text-2xl font-semibold mb-6 text-white/90 border-b border-white/10 pb-3">
                 {category.category}
               </h2>
@@ -162,6 +175,10 @@ export default function FAQPage() {
             </div>
           ))}
         </div>
+
+        <p className="mt-10 text-center text-xs text-white/45">
+          WhatsApp and Instagram are trademarks of their owners. METAOS LABS is not affiliated with them.
+        </p>
 
         {/* Contact Section */}
         <div className="mt-16 text-center glass rounded-2xl p-8 border border-white/10">

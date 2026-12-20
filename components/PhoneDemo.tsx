@@ -136,6 +136,9 @@ function HomeScreen({ t }: { t: number }) {
           </p>
         </Card>
       </div>
+      <p className={`${appear(on(t, 0.5))} absolute inset-x-0 bottom-[66px] text-center text-[10px] text-white/40`}>
+        ︿ Swipe up for your apps
+      </p>
       <AskBar />
     </div>
   );
@@ -464,15 +467,197 @@ function TranslateScreen({ t }: { t: number }) {
   );
 }
 
+const INBOX = [
+  { at: 0.04, who: 'Mum', app: 'Chats', icon: '💬', tone: 'bg-teal-400/20', text: 'Did you see the photos? 📸', time: '8:02' },
+  { at: 0.1, who: 'Sam', app: 'Social', icon: '📷', tone: 'bg-pink-400/20', text: 'Loved your post! Dinner tonight?', time: '7:55' },
+  { at: 0.16, who: 'Team', app: 'Email', icon: '✉️', tone: 'bg-blue-400/20', text: 'Stand-up moved to 9:30', time: '7:40' },
+  { at: 0.22, who: 'Courier', app: 'Texts', icon: '📦', tone: 'bg-amber-400/20', text: 'Your parcel arrives 2–4 PM', time: '7:31' },
+];
+
+function InboxScreen({ t }: { t: number }) {
+  const asking = on(t, 0.3) && !on(t, 0.52);
+  const sheetOpen = on(t, 0.52) && !on(t, 0.76);
+  const sent = on(t, 0.76);
+  return (
+    <div className="pt-5">
+      <div className="flex items-end justify-between">
+        <div>
+          <p className="text-[20px] font-semibold leading-tight">Inbox</p>
+          <p className="mt-0.5 text-[11px] text-white/55">All your apps in one place</p>
+        </div>
+        <span className="rounded-full bg-purple-500/25 px-2 py-0.5 text-[10px] text-purple-100">{sent ? '3 new' : '4 new'}</span>
+      </div>
+      <div className="mt-3 space-y-2">
+        {INBOX.map((m, i) => {
+          const replied = i === 0 && sent;
+          return (
+            <Card key={m.who} className={`${appear(on(t, m.at))} py-2 ${replied ? 'border-green-400/30 bg-green-500/10' : ''}`}>
+              <div className="flex items-center gap-2.5">
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[14px] ${m.tone}`}>{m.icon}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="truncate text-[12px] font-medium">
+                      {m.who} <span className="font-normal text-white/45">· {m.app}</span>
+                    </p>
+                    <span className="shrink-0 text-[9.5px] text-white/40">{replied ? 'now' : m.time}</span>
+                  </div>
+                  <p className={`truncate text-[11px] ${replied ? 'text-green-200' : 'text-white/60'}`}>
+                    {replied ? 'You: I’ll call you tonight ❤️' : m.text}
+                  </p>
+                </div>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+      <p className={`${appear(on(t, 0.82))} mt-3 text-center text-[10.5px] leading-snug text-white/55`}>
+        Replied in Chats, the app Mum uses. Nothing changes for her.
+      </p>
+      <AskBar listening={asking} text={asking ? typed('Tell Mum I’ll call her tonight', t, 0.3, 0.46) : ''} />
+      <div
+        className={`absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-white/15 bg-[#121526] p-4 pb-6 transition-transform duration-500 ease-out ${
+          sheetOpen ? 'translate-y-0' : 'translate-y-full'
+        }`}
+      >
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/25" />
+        <p className="text-[10px] uppercase tracking-widest text-purple-300">Reply in Chats · to Mum</p>
+        <div className="ml-auto mt-2 w-fit max-w-[85%] rounded-2xl rounded-br-md bg-teal-500/25 px-3 py-2 text-[12.5px]">
+          I’ll call you tonight ❤️
+        </div>
+        <p className="mt-2 text-[10.5px] text-white/55">Sent from your own account, in the app Mum uses.</p>
+        <div className="mt-3 flex gap-2">
+          <span className="flex-1 rounded-xl border border-white/20 py-2 text-center text-[12px]">Edit</span>
+          <Tap pressed={tapAt(t, 0.68)} className="flex-1 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 py-2 text-[12px] font-medium">
+            Send
+          </Tap>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const LIBRARY = [
+  { icon: '📷', name: 'Social' },
+  { icon: '💬', name: 'Chats' },
+  { icon: '🎬', name: 'Video' },
+  { icon: '🎵', name: 'Music' },
+  { icon: '🏦', name: 'Bank' },
+  { icon: '🗺️', name: 'Maps' },
+  { icon: '🛍️', name: 'Shop' },
+  { icon: '🚕', name: 'Rides' },
+  { icon: '🎮', name: 'Games' },
+  { icon: '📰', name: 'News' },
+  { icon: '📸', name: 'Camera' },
+  { icon: '📝', name: 'Notes' },
+];
+
+function AppsScreen({ t }: { t: number }) {
+  const inApp = on(t, 0.32);
+  const scroll = Math.min(Math.max((t - 0.36) / 0.2, 0), 1) * 118;
+  const asking = on(t, 0.6);
+  const sent = on(t, 0.8);
+  return (
+    <div className="pt-5">
+      {/* The app library: every app you installed, one swipe up from home */}
+      <div className={`transition-opacity duration-300 ${inApp ? 'opacity-0' : 'opacity-100'}`}>
+        <p className="text-[20px] font-semibold leading-tight">Your apps</p>
+        <p className="mt-0.5 text-[11px] text-white/55">One swipe up from home, whenever you want them</p>
+        <div className="mt-3 rounded-xl bg-white/[0.07] px-3 py-2 text-[11px] text-white/45">🔍 Search apps</div>
+        <div className="mt-4 grid grid-cols-4 gap-x-2 gap-y-3.5">
+          {LIBRARY.map((a, i) => (
+            <div key={a.name} className={`${appear(on(t, 0.03 + i * 0.012))} flex flex-col items-center gap-1`}>
+              <Tap pressed={i === 0 && tapAt(t, 0.24)} className="h-11 w-11 rounded-2xl bg-white/[0.08] text-[20px]">
+                {a.icon}
+              </Tap>
+              <span className="text-[9.5px] text-white/65">{a.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* The app itself, full screen */}
+      <div
+        className={`absolute inset-0 bg-[#0b0c12] px-4 pt-3 transition-all duration-500 ease-out ${
+          inApp ? 'scale-100 opacity-100' : 'pointer-events-none scale-95 opacity-0'
+        }`}
+      >
+        <div className="flex items-center justify-between">
+          <p className="text-[16px] font-semibold tracking-tight">social</p>
+          <span className="text-[13px] text-white/70">♡ ✉</span>
+        </div>
+        <div className="mt-3 overflow-hidden">
+          <div style={{ transform: `translateY(-${scroll}px)` }}>
+            <div className="flex gap-2.5">
+              {['You', 'Sam', 'Lucía', 'Kofi', 'Mia'].map((n) => (
+                <div key={n} className="flex flex-col items-center gap-1">
+                  <span className="h-10 w-10 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-[2px]">
+                    <span className="block h-full w-full rounded-full bg-[#1c1f2e]" />
+                  </span>
+                  <span className="text-[9px] text-white/60">{n}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <span className="h-6 w-6 rounded-full bg-gradient-to-br from-pink-400 to-orange-300" />
+              <p className="text-[11.5px] font-medium">Lucía</p>
+            </div>
+            <div className="relative mt-2 h-[190px] overflow-hidden rounded-xl bg-gradient-to-b from-orange-300 via-pink-500 to-indigo-800">
+              <span className="absolute bottom-9 left-1/2 h-14 w-14 -translate-x-1/2 rounded-full bg-amber-100/90" />
+              <span className="absolute inset-x-0 bottom-0 h-11 bg-indigo-950/75" />
+            </div>
+            <p className="mt-2 text-[14px] text-white/80">♡ 💬 ↗</p>
+            <p className="mt-1 text-[11px] text-white/70">
+              <span className="font-medium text-white">Lucía</span> Sunset by the water
+            </p>
+            <div className="mt-4 flex items-center gap-2">
+              <span className="h-6 w-6 rounded-full bg-gradient-to-br from-emerald-300 to-sky-500" />
+              <p className="text-[11.5px] font-medium">Kofi</p>
+            </div>
+            <div className="relative mt-2 h-[150px] overflow-hidden rounded-xl bg-gradient-to-b from-sky-300 via-teal-400 to-emerald-700">
+              <span className="absolute inset-x-0 bottom-0 h-20 bg-emerald-950/70 [clip-path:polygon(0_100%,0_55%,28%_10%,48%_60%,72%_0,100%_50%,100%_100%)]" />
+            </div>
+          </div>
+        </div>
+
+        {/* Meta-OS stays one tap away */}
+        <div className={`absolute bottom-5 right-4 transition-opacity duration-300 ${on(t, 0.4) && !asking ? 'opacity-100' : 'opacity-0'}`}>
+          <Tap pressed={tapAt(t, 0.54)} className="rounded-full">
+            <Orb size={34} />
+          </Tap>
+        </div>
+        <div
+          className={`absolute inset-x-3 bottom-4 flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 backdrop-blur transition-all duration-500 ${
+            asking ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+          } ${sent ? 'border-green-400/30 bg-green-500/15' : 'border-white/10 bg-white/[0.09]'}`}
+        >
+          <Orb size={22} active={asking && !sent} />
+          <span className={`flex-1 truncate text-[12px] ${sent ? 'text-green-200' : 'text-white/80'}`}>
+            {sent ? 'Sent to Sam in Chats ✓' : typed('Send this to Sam', t, 0.6, 0.72)}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const SCENES: Scene[] = [
   {
     key: 'home',
     icon: '🏠',
     label: 'Home',
     title: 'A home that shows what matters now',
-    caption: 'No grid of apps. Meta-OS greets you with your day: what’s next, what changed, and who needs a reply.',
+    caption: 'No grid of icons to hunt through. Meta-OS greets you with your day: what’s next, what changed, and who needs a reply. Your apps are one swipe away.',
     duration: 7000,
     Screen: HomeScreen,
+  },
+  {
+    key: 'inbox',
+    icon: '📥',
+    label: 'Inbox',
+    title: 'All your apps, one inbox',
+    caption: 'Messages from your chat, social, email and text apps arrive in one place. Reply in a sentence, and Meta-OS sends it through the app the person uses.',
+    duration: 8000,
+    Screen: InboxScreen,
   },
   {
     key: 'ask',
@@ -502,6 +687,15 @@ export const SCENES: Scene[] = [
     Screen: ScreensOnDemand,
   },
   {
+    key: 'apps',
+    icon: '📲',
+    label: 'Your apps',
+    title: 'Your apps, whenever you want them',
+    caption: 'Scrolling, watching and playing still happen in the apps you love. They live in your app library, open full screen, and Meta-OS stays one tap away.',
+    duration: 8000,
+    Screen: AppsScreen,
+  },
+  {
     key: 'proactive',
     icon: '🔔',
     label: 'Proactive',
@@ -514,8 +708,8 @@ export const SCENES: Scene[] = [
     key: 'agents',
     icon: '🧠',
     label: 'Agents',
-    title: 'Abilities, not apps',
-    caption: 'Add agents from the Agent Store. Each one gets only the permissions it needs, and you see exactly what they are.',
+    title: 'Agents add new abilities',
+    caption: 'Add agents from the Agent Store to give Meta-OS new skills, alongside your apps. Each one gets only the permissions it needs, and you see exactly what they are.',
     duration: 8000,
     Screen: AgentsScreen,
   },

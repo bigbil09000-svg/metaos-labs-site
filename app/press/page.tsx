@@ -24,9 +24,9 @@ export default function PressPage() {
         <div className="glass rounded-3xl p-8">
           <h2 className="text-2xl font-semibold mb-4">Company Overview</h2>
           <p className="text-white/90 leading-relaxed">
-            <strong>METAOS LABS</strong> is building the first AI-first operating system where conversation replaces apps. 
-            Meta-OS enables users to express intent naturally while the system orchestrates everything — messages, 
-            calendar, camera, and intelligent agents — without app switching. Founded on the belief that the next 
+            <strong>METAOS LABS</strong> is building Meta-OS, a complete AI operating system for phones with no app maze.
+            People say what they want, and Meta-OS gets it done across messages, calendar, camera, AI agents and the apps
+            they already use, without switching between apps. Founded on the belief that the next 
             era of mobile computing will be conversational, private, and human-centered.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function PressPage() {
             <div>
               <h3 className="font-semibold text-white mb-2">The Headline</h3>
               <p className="text-white/90">
-                Meta-OS: The AI-first operating system that replaces apps with conversation
+                Meta-OS: the AI-first phone operating system with no app maze. Just say what you want.
               </p>
             </div>
 

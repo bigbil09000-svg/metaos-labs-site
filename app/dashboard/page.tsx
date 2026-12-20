@@ -10,7 +10,7 @@ const nextSteps = [
     href: '/vision',
     icon: '🔭',
     title: 'Explore the Vision',
-    text: 'Learn where Meta-OS is headed and why conversation will replace apps.',
+    text: 'Learn where Meta-OS is headed and how it ends the app maze.',
   },
   {
     href: '/roadmap',

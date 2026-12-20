@@ -8,15 +8,22 @@ import { useAuth } from "@/lib/auth-context";
 
 // Ideas for the phone, shown as planned features (none of this is shipped yet).
 const plannedFeatures = [
-  { icon: '🏠', title: 'A home screen that thinks', text: 'Your day at a glance instead of a grid of icons: the next meeting, travel, and the replies that need you.' },
+  { icon: '🏠', title: 'A home screen that thinks', text: 'Your day at a glance instead of a grid of icons: the next meeting, travel, and the replies that need you. Your apps are one swipe away.' },
   { icon: '🗣️', title: 'Ask once, done everywhere', text: 'One sentence becomes a plan that agents carry out together: book, schedule, pay and message.' },
   { icon: '✅', title: 'You approve what matters', text: 'Payments, bookings and messages to new people always ask first, and every action can be undone.' },
   { icon: '🧩', title: 'Screens on demand', text: "When words aren't enough, Meta-OS builds the screen you need on the spot: a comparison, a seat map, a checkout." },
-  { icon: '🧠', title: 'Abilities, not apps', text: 'Add agents from the Agent Store. Each one gets only the permissions it needs, and you can see every one.' },
+  { icon: '🧠', title: 'Agents that add abilities', text: 'Add agents from the Agent Store to give Meta-OS new skills, alongside your apps. Each one gets only the permissions it needs.' },
   { icon: '🔐', title: 'A private memory you control', text: 'It remembers what helps you, encrypted on your phone. See it, edit it, or tell it to forget.' },
   { icon: '🌍', title: 'Live translation everywhere', text: 'Calls, messages and signs translated in real time, so you can talk to anyone in their language.' },
   { icon: '📶', title: 'Works without signal', text: "The core assistant runs on the phone's own AI chip, so the essentials keep working offline." },
   { icon: '🤝', title: 'Simple for everyone', text: 'Talking instead of tapping makes a smartphone easier for older people, kids and anyone with low vision.' },
+];
+
+// How Meta-OS fits around the apps people already use.
+const appModes = [
+  { icon: '🛠️', name: 'Doing', title: 'Meta-OS does it for you', text: 'Send, book, pay and schedule in one sentence. Meta-OS works across your apps and asks before anything important.', example: '“Tell Mum I’ll call her tonight.”' },
+  { icon: '📥', name: 'Checking', title: 'One inbox, one summary', text: 'Messages and updates from all your apps land in one place, with a short summary of what needs you.', example: '“What did I miss in the family group?”' },
+  { icon: '🎬', name: 'Enjoying', title: 'The app, full screen', text: 'Scrolling, watching, playing and creating happen in the apps you love. Meta-OS opens them when you want and stays one tap away.', example: '“Send this video to Sam.”' },
 ];
 
 export default function Home() {
@@ -38,10 +45,13 @@ export default function Home() {
             The complete AI-native mobile OS.
           </h1>
 
-          <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            METAOS LABS is building a complete operating system that replaces Android and iOS. 
-            No apps, no icons - just conversation. On-device AI, agent-based architecture, 
-            complete privacy. The future of mobile computing.
+          <p className="mt-4 text-xl md:text-2xl font-medium text-white/90">
+            No app maze. Just say what you want.
+          </p>
+          <p className="mt-4 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
+            METAOS LABS is building a complete AI operating system for phones. Meta-OS gets things done
+            across the apps you already use, so you rarely need to open them. On-device AI, agents you
+            control, privacy by design.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
@@ -70,8 +80,7 @@ export default function Home() {
             <div className="glass rounded-3xl p-6">
               <div className="text-sm text-white/70">METAOS in one sentence</div>
               <div className="mt-3 text-white/90 leading-relaxed">
-                A complete AI-native operating system where you just talk to your phone. 
-                No apps, no icons - AI agents handle everything through natural conversation.
+                A complete AI operating system where you just talk to your phone, and AI agents get things done across all your apps.
               </div>
             </div>
             <div className="glass rounded-3xl p-6">
@@ -90,11 +99,42 @@ export default function Home() {
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">See Meta-OS in action</h2>
           <p className="mt-3 text-white/75 max-w-2xl mx-auto">
-            A one-minute look at the AI-first phone we&apos;re building: how it will look, and what it will do for you.
+            A short look at the AI-first phone we&apos;re building: how it will look, and what it will do for you.
           </p>
         </div>
         <div className="glass rounded-[32px] p-6 md:p-10">
           <PhoneDemo />
+        </div>
+      </section>
+
+      {/* Your apps still work */}
+      <section id="your-apps" className="mx-auto max-w-6xl px-5 mt-16 md:mt-24 scroll-mt-24">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Your apps still work</h2>
+          <p className="mt-3 text-white/75 max-w-2xl mx-auto">
+            No app maze doesn&apos;t mean no apps. Your chat, social, banking and other apps keep working.
+            Meta-OS does the running between them, so you only open an app when you want to.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-5">
+          {appModes.map((mode) => (
+            <div key={mode.name} className="glass rounded-3xl p-6">
+              <div className="text-3xl">{mode.icon}</div>
+              <p className="mt-4 text-xs uppercase tracking-[0.18em] text-purple-300">{mode.name}</p>
+              <h3 className="mt-1 text-lg font-semibold">{mode.title}</h3>
+              <p className="mt-2 text-sm text-white/70 leading-relaxed">{mode.text}</p>
+              <p className="mt-4 text-sm text-white/85 italic">{mode.example}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-white/85">Meta-OS removes the chores, not the fun.</p>
+        <div className="mt-5 flex flex-col sm:flex-row justify-center gap-3 text-sm">
+          <Link href="/os#apps" className="rounded-2xl glass px-5 py-3 text-center hover:bg-white/10 transition">
+            How Meta-OS works with your apps →
+          </Link>
+          <Link href="/faq#your-apps" className="rounded-2xl glass px-5 py-3 text-center hover:bg-white/10 transition">
+            Questions about your apps? Read the FAQ →
+          </Link>
         </div>
       </section>
 
@@ -226,7 +266,7 @@ export default function Home() {
           
           <Link href="/agents" className="glass rounded-3xl p-6 hover:bg-white/10 transition">
             <h3 className="text-lg font-semibold tracking-tight">Agent Store</h3>
-            <p className="mt-2 text-sm text-white/75">Install abilities, not apps</p>
+            <p className="mt-2 text-sm text-white/75">Add new abilities with agents</p>
           </Link>
         </div>
       </section>

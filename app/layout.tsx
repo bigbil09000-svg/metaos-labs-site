@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     default: 'METAOS LABS - AI-First Operating System',
     template: '%s | METAOS LABS'
   },
-  description: 'Building the AI-first operating system where conversation replaces apps, and intelligence lives at the core of the system — private, fast, and human-centered.',
+  description: 'Building Meta-OS, the AI-first phone operating system with no app maze: say what you want, and it gets done across the apps you already use. Private, fast and human-centered.',
   keywords: ['AI', 'operating system', 'mobile computing', 'AI-first OS', 'Meta-OS', 'conversational interface', 'agent store'],
   authors: [{ name: 'METAOS LABS' }],
   creator: 'METAOS LABS',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     title: 'METAOS LABS - AI-First Operating System',
-    description: 'Building the AI-first operating system where conversation replaces apps, and intelligence lives at the core of the system.',
+    description: 'Building the AI-first phone operating system with no app maze: say what you want, and it gets done across the apps you already use.',
     siteName: 'METAOS LABS',
     images: [
       {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'METAOS LABS - AI-First Operating System',
-    description: 'Building the AI-first operating system where conversation replaces apps.',
+    description: 'The AI-first phone operating system with no app maze. Just say what you want.',
     images: ['/og-image.png'],
     creator: '@metaoslabs',
   },

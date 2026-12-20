@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -14,9 +15,94 @@ export default function MetaOSPage() {
             METAOS
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            A complete AI-native operating system. No apps, no icons - just 
-            conversation with autonomous agents that handle all capabilities.
+            A complete AI operating system for your phone. No app maze: you say what you want, and Meta-OS gets it done
+            across AI agents and the apps you already use.
           </p>
+        </div>
+      </section>
+
+      {/* Works with the apps you already use */}
+      <section id="apps" className="mx-auto max-w-6xl px-5 mt-12 md:mt-16 scroll-mt-24">
+        <div className="glass rounded-3xl p-8 md:p-10">
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Works with the apps you already use</h2>
+          <p className="mt-4 text-white/75 max-w-3xl leading-relaxed">
+            The people and services in your life live in apps: your family chat, your social feeds, your bank.
+            So Meta-OS doesn&apos;t throw apps away. It makes the AI the way you use them. Apps become tools the AI
+            uses for you, and they&apos;re always there when you want to open one yourself.
+          </p>
+
+          <div className="mt-8 grid md:grid-cols-3 gap-4">
+            {[
+              { name: 'Doing', text: 'Send, book, pay and schedule: Meta-OS does it for you across your apps, and asks before anything important.' },
+              { name: 'Checking', text: 'What did I miss? One inbox and one short summary for all your apps.' },
+              { name: 'Enjoying', text: 'Scrolling, watching, playing and creating: the app opens full screen, and the AI stays one tap away.' },
+            ].map((mode) => (
+              <div key={mode.name} className="rounded-2xl bg-white/5 p-5">
+                <p className="text-xs uppercase tracking-[0.18em] text-purple-300">{mode.name}</p>
+                <p className="mt-2 text-sm text-white/80 leading-relaxed">{mode.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-white/85">Meta-OS removes the chores, not the fun.</p>
+
+          <div className="mt-10 grid lg:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-lg font-semibold">How the AI reaches your apps, best way first</h3>
+              <ol className="mt-4 space-y-3 text-sm text-white/75 leading-relaxed">
+                {[
+                  ['Agents built for Meta-OS', 'by partner companies, which the AI can use directly.'],
+                  ['The standard features every Android app supports:', 'notifications, quick replies, sharing, and opening straight to the right screen.'],
+                  ['The service’s website,', 'when there’s no better way.'],
+                  ['Tapping through the app for you,', 'only as a last resort: on screen, with your permission, and only where the app’s rules allow it.'],
+                ].map(([lead, rest], i) => (
+                  <li key={lead} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-500/25 text-xs text-purple-100">{i + 1}</span>
+                    <span><strong className="font-medium text-white">{lead}</strong> {rest}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">Ground rules</h3>
+              <ul className="mt-4 space-y-3 text-sm text-white/75 leading-relaxed">
+                {[
+                  ['Official apps only.', 'Meta-OS never uses modified copies of apps, so your accounts stay safe.'],
+                  ['Each app’s rules respected.', 'No scraping and no workarounds.'],
+                  ['You approve what matters.', 'Payments, bookings and messages to new people always ask first, and actions can be undone.'],
+                  ['Your bank stays in charge.', 'You confirm payments with your face or fingerprint in the bank’s own app.'],
+                ].map(([lead, rest]) => (
+                  <li key={lead} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500/20 text-xs text-green-200">✓</span>
+                    <span><strong className="font-medium text-white">{lead}</strong> {rest}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 grid lg:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-lg font-semibold">How it&apos;s built</h3>
+              <p className="mt-3 text-sm text-white/75 leading-relaxed">
+                Like the phone systems from Samsung, Xiaomi and Nothing, Meta-OS is planned to build on Android&apos;s
+                free, open-source foundation, so the Android apps people rely on keep working. Everything you see and
+                control on top of it is Meta-OS: the home screen, the AI at the center, one inbox for every app,
+                permissions for agents, a private memory on your phone, and an activity log with undo.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">How we plan to get there</h3>
+              <ol className="mt-3 space-y-2 text-sm text-white/75 leading-relaxed">
+                <li><strong className="font-medium text-white">1. Meta-OS for Android phones.</strong> An AI home screen and assistant you can install: the first way to try Meta-OS.</li>
+                <li><strong className="font-medium text-white">2. The full Meta-OS system</strong> for selected phones, with deeper control and privacy.</li>
+                <li><strong className="font-medium text-white">3. A Meta-OS phone</strong>, built with a hardware partner.</li>
+              </ol>
+              <p className="mt-3 text-xs text-white/50">
+                Plans can change as we learn, and members help shape them.{' '}
+                <Link href="/signup" className="underline hover:text-white">Join and share your ideas</Link>.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -26,8 +112,8 @@ export default function MetaOSPage() {
             Core System Capabilities
           </h2>
           <p className="text-white/75 mb-8 max-w-3xl">
-            METAOS provides capabilities through autonomous agents. No app icons to launch - 
-            just natural conversation with AI that understands intent and executes actions.
+            Meta-OS gets things done through AI agents and the apps you already have. Instead of hunting for icons, you say
+            what you want: the AI understands it, picks the right agent or app, and asks before anything important.
           </p>
 
           <div className="space-y-6">
@@ -41,9 +127,9 @@ export default function MetaOSPage() {
                   <h3 className="text-xl font-semibold">Conversation Interface</h3>
                   <p className="text-sm text-white/60 mt-1">Natural language as primary UI</p>
                   <p className="text-white/75 mt-3 leading-relaxed">
-                    Your home screen is a conversation. Just talk to your phone naturally - the on-device 
-                    AI understands intent and routes to the right capability agent. Voice-first with text 
-                    fallback. No apps to launch, no icons to find.
+                    Your home screen is a conversation. Just talk to your phone naturally: the on-device AI understands what you
+                    want and routes it to the right agent or app. Voice-first, with text when you prefer. Your apps wait in a
+                    library, one swipe away, for when you want to open one yourself.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs">
                     <span className="glass rounded-full px-3 py-1">Voice-first interface</span>
@@ -190,7 +276,7 @@ export default function MetaOSPage() {
                   </div>
                   <p className="text-sm text-white/60 mt-1">Capability-based software distribution</p>
                   <p className="text-white/75 mt-3 leading-relaxed">
-                    Install abilities, not apps. The Agent Store represents a fundamental shift in software 
+                    Add new abilities, alongside your apps. The Agent Store represents a fundamental shift in software
                     distribution—capabilities that integrate directly with the OS, work together seamlessly, 
                     and respect your privacy by design. From travel planning to fitness tracking, agents extend 
                     Meta-OS without the overhead of traditional apps.

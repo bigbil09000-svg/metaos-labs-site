@@ -78,9 +78,9 @@ export default function RoadmapPage() {
               </div>
 
               <div className="pb-4">
-                <h3 className="font-semibold text-white mb-2">Deeper Android Integration</h3>
+                <h3 className="font-semibold text-white mb-2">Meta-OS for Android Phones</h3>
                 <p className="text-sm text-white/70">
-                  Enhanced system-level access for seamless orchestration of device capabilities.
+                  The first version you can try: an AI home screen and assistant that works with the apps you already use.
                 </p>
               </div>
             </div>
@@ -96,9 +96,16 @@ export default function RoadmapPage() {
             
             <div className="space-y-4">
               <div className="pb-4 border-b border-white/10">
-                <h3 className="font-semibold text-white mb-2">Dedicated Hardware</h3>
+                <h3 className="font-semibold text-white mb-2">The Full Meta-OS System</h3>
                 <p className="text-sm text-white/70">
-                  Purpose-built devices optimized for AI-first interaction and on-device intelligence.
+                  The complete operating system for selected phones, with deeper control and privacy.
+                </p>
+              </div>
+
+              <div className="pb-4 border-b border-white/10">
+                <h3 className="font-semibold text-white mb-2">A Meta-OS Phone</h3>
+                <p className="text-sm text-white/70">
+                  Purpose-built with a hardware partner for AI-first interaction and on-device intelligence.
                 </p>
               </div>
 

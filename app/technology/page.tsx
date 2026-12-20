@@ -40,15 +40,15 @@ export default function TechnologyPage() {
           <div className="mt-8 grid md:grid-cols-3 gap-4">
             <Feature
               title="Native Architecture"
-              desc="Complete standalone OS, not a layer. Full control of kernel to UI."
+              desc="A complete OS on Android's open-source foundation: full control from the kernel to the interface, and Android apps keep working."
             />
             <Feature
               title="Agent Framework"
-              desc="Capabilities delivered through autonomous agents, not apps."
+              desc="Capabilities delivered through agents, which can also use the apps you already have."
             />
             <Feature
               title="Conversation Interface"
-              desc="Natural language replaces app icons and menus entirely."
+              desc="Natural language comes first. Apps open full screen only when you want them."
             />
           </div>
 

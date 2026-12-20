@@ -16,8 +16,7 @@ export default function DemoPage() {
       <section className="mx-auto w-full max-w-6xl px-5 pt-14 md:pt-20">
         <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">See Meta-OS in action</h1>
         <p className="mt-5 max-w-2xl text-base md:text-lg text-white/75 leading-relaxed">
-          A concept preview of the first full AI mobile operating system: no grid of apps, just a phone you talk to
-          that plans, asks before it acts, and keeps your data on your device. Every scene shows a feature we&apos;re
+          A concept preview of the first full AI mobile operating system: no app maze, just a phone you talk to. It works across the apps you already use, asks before it acts, and keeps your data on your device. Every scene shows a feature we&apos;re
           building.
         </p>
 

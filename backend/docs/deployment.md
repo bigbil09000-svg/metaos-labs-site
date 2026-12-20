@@ -58,7 +58,7 @@ CORS_ORIGIN=https://your-frontend.com
 **Step 4: Deploy**
 - Click "Create Web Service"
 - Wait for build (5-10 minutes)
-- Your API will be live at `https://metaos-backend.onrender.com`
+- Your API will be live at `https://metaos-labs-site-v605.onrender.com`
 
 ---
 

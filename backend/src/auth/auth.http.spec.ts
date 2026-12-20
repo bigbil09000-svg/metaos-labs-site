@@ -239,8 +239,14 @@ describe('parseCorsOrigins', () => {
     expect(parseCorsOrigins('https://a.com/, https://b.com')).toEqual(['https://a.com', 'https://b.com']);
   });
 
-  it('falls back to localhost when unset', () => {
-    expect(parseCorsOrigins(undefined)).toEqual(['http://localhost:3000']);
-    expect(parseCorsOrigins(' , ')).toEqual(['http://localhost:3000']);
+  it("falls back to the site's own addresses and localhost when unset", () => {
+    const defaults = [
+      'https://metaoslabs.com',
+      'https://www.metaoslabs.com',
+      'https://metaos-labs-site.vercel.app',
+      'http://localhost:3000',
+    ];
+    expect(parseCorsOrigins(undefined)).toEqual(defaults);
+    expect(parseCorsOrigins(' , ')).toEqual(defaults);
   });
 });

@@ -55,7 +55,7 @@ CORS_ORIGIN=https://metaoslabs.com
 ### Step 4: Deploy
 1. **Create Web Service**
 2. Wait 5-10 minutes for build
-3. ✅ Note your backend URL: `https://metaos-backend.onrender.com`
+3. ✅ Note your backend URL: `https://metaos-labs-site-v605.onrender.com`
 
 ### Step 5: Run Migrations
 In Render dashboard → **Shell** tab:
@@ -87,7 +87,7 @@ vercel
 ### Step 3: Set Environment Variable
 ```bash
 vercel env add NEXT_PUBLIC_API_URL production
-# Enter: https://metaos-backend.onrender.com/v1
+# Enter: https://metaos-labs-site-v605.onrender.com/v1
 ```
 
 ### Step 4: Deploy to Production
@@ -104,7 +104,7 @@ vercel --prod
 ### Test Backend
 ```bash
 # Health check
-curl https://metaos-backend.onrender.com/v1/agents
+curl https://metaos-labs-site-v605.onrender.com/v1/agents
 
 # Should return [] (empty array)
 ```
@@ -119,7 +119,7 @@ curl https://metaos-backend.onrender.com/v1/agents
 ### Test Full Flow
 ```bash
 # Create user
-curl -X POST https://metaos-backend.onrender.com/v1/auth/signup \
+curl -X POST https://metaos-labs-site-v605.onrender.com/v1/auth/signup \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test@metaoslabs.com",
@@ -130,7 +130,7 @@ curl -X POST https://metaos-backend.onrender.com/v1/auth/signup \
 # Save token from response
 
 # Publish test agent
-curl -X POST https://metaos-backend.onrender.com/v1/agents \
+curl -X POST https://metaos-labs-site-v605.onrender.com/v1/agents \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -253,7 +253,7 @@ git push origin main
 ## 🔗 Your Production URLs
 
 **Frontend:** https://metaoslabs.com (or Vercel URL)  
-**Backend API:** https://metaos-backend.onrender.com/v1  
+**Backend API:** https://metaos-labs-site-v605.onrender.com/v1  
 **Database:** (Internal to Render)
 
 ---

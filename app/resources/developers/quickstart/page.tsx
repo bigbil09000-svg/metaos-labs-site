@@ -128,7 +128,7 @@ pnpm start:dev
 
       <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 mb-6">
         <pre className="text-sm text-gray-300"><code>{`{
-  "backendUrl": "https://metaos-backend.onrender.com/v1",
+  "backendUrl": "https://metaos-labs-site-v605.onrender.com/v1",
   "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "agents": []
 }`}</code></pre>

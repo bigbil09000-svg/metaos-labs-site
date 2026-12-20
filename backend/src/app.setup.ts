@@ -2,7 +2,13 @@ import { ValidationPipe } from '@nestjs/common';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { AllExceptionsFilter } from './common/errors';
 
-const DEFAULT_CORS_ORIGINS = ['http://localhost:3000'];
+// Used when CORS_ORIGIN is not set: the site's own addresses plus local development.
+const DEFAULT_CORS_ORIGINS = [
+  'https://metaoslabs.com',
+  'https://www.metaoslabs.com',
+  'https://metaos-labs-site.vercel.app',
+  'http://localhost:3000',
+];
 
 /**
  * Parses CORS_ORIGIN, which may list several origins separated by commas,

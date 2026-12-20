@@ -89,7 +89,7 @@ const response = await callTool({
 
 ```bash
 # .env.production.local
-NEXT_PUBLIC_API_URL=https://metaos-backend.onrender.com/v1
+NEXT_PUBLIC_API_URL=https://metaos-labs-site-v605.onrender.com/v1
 ```
 
 That's it! The frontend will automatically use the production API.

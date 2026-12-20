@@ -56,7 +56,7 @@ Edit `metaos.json` to point to your backend:
 
 ```json
 {
-  "backendUrl": "https://metaos-backend.onrender.com/v1",
+  "backendUrl": "https://metaos-labs-site-v605.onrender.com/v1",
   "authToken": "your-jwt-token-from-login",
   "agents": []
 }

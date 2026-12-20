@@ -108,3 +108,29 @@ body {
     -webkit-overflow-scrolling: touch;
   }
 }
+/* Phone demo: voice waveform and the assistant "orb" */
+@keyframes metaos-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.metaos-wave-bar {
+  animation: metaos-wave 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes metaos-orb {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(180deg); }
+}
+
+.metaos-orb {
+  animation: metaos-orb 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metaos-wave-bar,
+  .metaos-orb {
+    animation: none;
+  }
+}

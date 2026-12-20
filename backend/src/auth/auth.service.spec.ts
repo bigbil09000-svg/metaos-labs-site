@@ -33,7 +33,7 @@ describe('AuthService', () => {
       const password = 'password123';
       const name = 'Test User';
 
-      jest.spyOn(prisma.users, 'findUnique').mockResolvedValue(null);
+      jest.spyOn(prisma.users, 'findFirst').mockResolvedValue(null);
       jest.spyOn(prisma.users, 'create').mockResolvedValue({
         id: 'user-1',
         email,
@@ -54,7 +54,7 @@ describe('AuthService', () => {
       const email = 'existing@example.com';
       const password = 'password123';
 
-      jest.spyOn(prisma.users, 'findUnique').mockResolvedValue({
+      jest.spyOn(prisma.users, 'findFirst').mockResolvedValue({
         id: 'user-1',
         email,
         password_hash: 'hashed',
@@ -64,7 +64,7 @@ describe('AuthService', () => {
       });
 
       await expect(service.signup(email, password)).rejects.toThrow(
-        'User already exists',
+        ConflictError,
       );
     });
   });
@@ -84,7 +84,7 @@ describe('AuthService', () => {
         created_at: new Date(),
       };
 
-      jest.spyOn(prisma.users, 'findUnique').mockResolvedValue(mockUser);
+      jest.spyOn(prisma.users, 'findFirst').mockResolvedValue(mockUser);
 
       const result = await service.login(email, password);
 
@@ -93,7 +93,7 @@ describe('AuthService', () => {
     });
 
     it('should throw UnauthorizedError for invalid email', async () => {
-      jest.spyOn(prisma.users, 'findUnique').mockResolvedValue(null);
+      jest.spyOn(prisma.users, 'findFirst').mockResolvedValue(null);
 
       await expect(service.login('wrong@example.com', 'password123')).rejects.toThrow(
         UnauthorizedError,

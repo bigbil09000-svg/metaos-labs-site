@@ -112,6 +112,32 @@ export class AgentsService {
     }
   }
 
+  async getInstalledAgents(userId: string): Promise<
+    Array<{
+      agentId: string;
+      installedAt: Date;
+      capabilities: Array<{ capability: string; granted: boolean }>;
+    }>
+  > {
+    const [installs, grants] = await Promise.all([
+      prisma.agent_installs.findMany({
+        where: { user_id: userId },
+        orderBy: { installed_at: 'desc' },
+      }),
+      prisma.capability_grants.findMany({
+        where: { user_id: userId },
+      }),
+    ]);
+
+    return installs.map((install) => ({
+      agentId: install.agent_id,
+      installedAt: install.installed_at,
+      capabilities: grants
+        .filter((grant) => grant.agent_id === install.agent_id)
+        .map((grant) => ({ capability: grant.capability, granted: grant.granted })),
+    }));
+  }
+
   async isAgentInstalled(userId: string, agentId: string): Promise<boolean> {
     const install = await prisma.agent_installs.findFirst({
       where: {

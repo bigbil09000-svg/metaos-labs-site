@@ -2,9 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useAuth } from '@/lib/auth-context';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   return (
     <header className="sticky top-0 z-50">
@@ -72,18 +74,29 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/dashboard"
-              className="hidden md:block px-4 py-2 rounded-2xl glass text-sm hover:bg-white/10 transition"
-            >
-              Dashboard
-            </Link>
-            <Link
-              href="/join"
-              className="hidden sm:block px-4 py-2 rounded-2xl glass text-sm hover:bg-white/10 transition"
-            >
-              Join Waitlist
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                href="/dashboard"
+                className="hidden sm:block px-4 py-2 rounded-2xl glass text-sm hover:bg-white/10 transition"
+              >
+                My Account
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="hidden md:block px-4 py-2 rounded-2xl text-sm text-white/80 hover:text-white transition"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/signup"
+                  className="hidden sm:block px-4 py-2 rounded-2xl bg-white text-black font-medium text-sm hover:opacity-90 transition"
+                >
+                  Join the Vision
+                </Link>
+              </>
+            )}
             
             {/* Mobile menu button */}
             <button
@@ -177,13 +190,32 @@ export default function Navbar() {
               >
                 Investors
               </Link>
-              <Link 
-                href="/join" 
-                className="sm:hidden px-4 py-3 rounded-xl bg-white text-black font-medium text-center hover:opacity-90 transition"
-                onClick={() => setIsOpen(false)}
-              >
-                Join Waitlist
-              </Link>
+              {isAuthenticated ? (
+                <Link 
+                  href="/dashboard" 
+                  className="px-4 py-3 rounded-xl bg-white text-black font-medium text-center hover:opacity-90 transition"
+                  onClick={() => setIsOpen(false)}
+                >
+                  My Account
+                </Link>
+              ) : (
+                <>
+                  <Link 
+                    href="/login" 
+                    className="px-4 py-2 rounded-xl hover:bg-white/5 transition text-white/80 hover:text-white"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Sign in
+                  </Link>
+                  <Link 
+                    href="/signup" 
+                    className="px-4 py-3 rounded-xl bg-white text-black font-medium text-center hover:opacity-90 transition"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Join the Vision
+                  </Link>
+                </>
+              )}
             </nav>
           </div>
         )}

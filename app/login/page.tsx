@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useAuth } from '@/lib/auth-context';
+import { useEffect, useState } from 'react';
+import { useAuth, getNextPath } from '@/lib/auth-context';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from "@/components/Navbar";
@@ -12,9 +12,22 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  
-  const { login } = useAuth();
+  const [signupHref, setSignupHref] = useState('/signup');
+
+  const { login, isAuthenticated, loading: authLoading } = useAuth();
   const router = useRouter();
+
+  // Keep ?next= when switching to sign-up, so new members land where they were heading.
+  useEffect(() => {
+    const next = getNextPath('');
+    if (next) setSignupHref(`/signup?next=${encodeURIComponent(next)}`);
+  }, []);
+
+  // Already signed in when the page opened: continue to the destination.
+  useEffect(() => {
+    if (!authLoading && isAuthenticated) router.replace(getNextPath());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,11 +35,10 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await login(email, password);
-      router.push('/dashboard');
+      await login(email.trim(), password);
+      router.push(getNextPath());
     } catch (err: any) {
       setError(err.message || 'Authentication failed');
-    } finally {
       setLoading(false);
     }
   };
@@ -39,12 +51,12 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           <div className="glass rounded-3xl p-8 md:p-10">
             <div className="text-center mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold mb-2">Developer Login</h1>
-              <p className="text-white/70">Sign in to your developer account</p>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2">Welcome Back</h1>
+              <p className="text-white/70">Sign in to your MetaOS account</p>
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6">
+              <div role="alert" className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6">
                 <p className="text-red-400 text-sm">{error}</p>
               </div>
             )}
@@ -57,11 +69,12 @@ export default function LoginPage() {
                 <input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition"
-                  placeholder="you@company.com"
+                  placeholder="you@example.com"
                 />
               </div>
 
@@ -72,6 +85,7 @@ export default function LoginPage() {
                 <input
                   id="password"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -90,9 +104,9 @@ export default function LoginPage() {
             </form>
 
             <div className="mt-6 text-center text-sm text-white/70">
-              Don't have an account?{' '}
-              <Link href="/signup" className="text-purple-400 hover:text-purple-300 font-medium">
-                Sign up
+              New here?{' '}
+              <Link href={signupHref} className="text-purple-400 hover:text-purple-300 font-medium">
+                Create a free account
               </Link>
             </div>
           </div>

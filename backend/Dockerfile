@@ -29,8 +29,9 @@ WORKDIR /app
 # Install OpenSSL for Prisma
 RUN apk add --no-cache openssl
 
-# Install pnpm (no longer need build tools for bcryptjs)
-RUN npm install -g pnpm
+# Install pnpm (no longer need build tools for bcryptjs), plus the Prisma CLI
+# (pinned to v5.22.0 to match @prisma/client in the lockfile) for generate + migrate
+RUN npm install -g pnpm prisma@5.22.0
 
 # Copy package files and prisma schema
 COPY package.json pnpm-lock.yaml* ./
@@ -40,8 +41,8 @@ COPY .npmrc ./
 # Install production dependencies
 RUN pnpm install --prod --frozen-lockfile
 
-# Generate Prisma client in production (pin to v5.22.0 to match lockfile)
-RUN npx prisma@5.22.0 generate
+# Generate Prisma client in production
+RUN prisma generate
 
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist
@@ -49,5 +50,6 @@ COPY --from=builder /app/dist ./dist
 # Expose port
 EXPOSE 3001
 
-# Start application
-CMD ["node", "dist/main.js"]
+# Apply pending database migrations (this creates the users table on a fresh
+# database, which sign-up needs), then start the application
+CMD ["sh", "-c", "prisma migrate deploy && node dist/main.js"]

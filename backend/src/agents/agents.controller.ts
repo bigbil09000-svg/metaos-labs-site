@@ -25,6 +25,13 @@ export class AgentsController {
     return this.agentsService.listAgents();
   }
 
+  // Must stay above @Get(':id'), or "installed" would be treated as an agent id.
+  @Get('installed')
+  @UseGuards(JwtAuthGuard)
+  async getInstalledAgents(@Req() req: any) {
+    return this.agentsService.getInstalledAgents(req.user.id);
+  }
+
   @Get(':id')
   async getAgent(@Param('id') id: string) {
     return this.agentsService.getAgent(id);

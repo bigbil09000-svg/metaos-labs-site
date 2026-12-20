@@ -1,24 +1,16 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { useAuth } from '@/lib/auth-context';
-import { useRouter } from 'next/navigation';
+import { useRequireAuth } from '@/lib/auth-context';
 import { useChat } from '@/lib/use-chat';
 import Link from 'next/link';
 
 export default function ChatPage() {
-  const router = useRouter();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useRequireAuth();
   const { messages, loading, error, sendMessage, clearHistory } = useChat('main-session');
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      router.push('/login');
-    }
-  }, [isAuthenticated, router]);
 
   useEffect(() => {
     // Auto-scroll to bottom when new messages arrive

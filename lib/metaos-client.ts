@@ -5,6 +5,14 @@
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/v1';
 
+/** Error thrown for failed API calls; `status` is 0 when the server could not be reached. */
+export class ApiError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
 class MetaOSClient {
   private baseUrl: string;
   private token: string | null = null;
@@ -38,7 +46,9 @@ class MetaOSClient {
     options: RequestInit = {}
   ): Promise<T> {
     const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
+      // The backend (Fastify) rejects a JSON content type with an empty body,
+      // so only declare JSON when there is a body to send.
+      ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       ...(options.headers as Record<string, string>),
     };
 
@@ -46,16 +56,25 @@ class MetaOSClient {
       headers['Authorization'] = `Bearer ${this.token}`;
     }
 
-    const response = await fetch(`${this.baseUrl}${endpoint}`, {
-      ...options,
-      headers,
-    });
+    let response: Response;
+    try {
+      response = await fetch(`${this.baseUrl}${endpoint}`, {
+        ...options,
+        headers,
+      });
+    } catch {
+      throw new ApiError(
+        "We couldn't reach the MetaOS servers. Please check your connection and try again in a moment.",
+        0,
+      );
+    }
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({
-        message: 'An error occurred',
-      }));
-      throw new Error(error.message || `HTTP ${response.status}`);
+      const error = await response.json().catch(() => ({}));
+      const message = Array.isArray(error.message)
+        ? error.message.join('. ')
+        : error.message;
+      throw new ApiError(message || `Request failed (HTTP ${response.status})`, response.status);
     }
 
     return response.json();
@@ -91,10 +110,12 @@ class MetaOSClient {
 
   async logout() {
     try {
-      await this.request('/auth/logout', { 
+      await this.request('/auth/logout', {
         method: 'POST',
         body: JSON.stringify({})
       });
+    } catch {
+      // Tokens are stateless; signing out locally is enough even if the server is unreachable.
     } finally {
       this.setToken(null);
     }

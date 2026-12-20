@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useAuth } from '@/lib/auth-context';
-import { useRouter } from 'next/navigation';
+import { useRequireAuth } from '@/lib/auth-context';
 import Link from 'next/link';
 import { useAgents, Agent } from '@/lib/use-agents';
 
@@ -16,8 +15,7 @@ interface InstalledAgent {
 }
 
 export default function MarketplacePage() {
-  const router = useRouter();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useRequireAuth();
   const { listAgents, installAgent, getInstalledAgents, grantCapability, revokeCapability } = useAgents();
   
   const [agents, setAgents] = useState<Agent[]>([]);
@@ -28,12 +26,10 @@ export default function MarketplacePage() {
   const [view, setView] = useState<'browse' | 'installed'>('browse');
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.push('/login');
-      return;
+    if (isAuthenticated) {
+      loadData();
     }
-    loadData();
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated]);
 
   const loadData = async () => {
     setLoading(true);

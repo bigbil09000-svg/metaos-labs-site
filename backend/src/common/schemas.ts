@@ -23,19 +23,35 @@ export const ToolCallSchema = z.object({
 
 export type ToolCall = z.infer<typeof ToolCallSchema>;
 
+// Emails are compared case-insensitively, so they are stored trimmed and lowercased.
+const EmailSchema = z
+  .string({ required_error: 'Email is required' })
+  .trim()
+  .toLowerCase()
+  .email('Please enter a valid email address');
+
 // Login Schema
 export const LoginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8),
+  email: EmailSchema,
+  // Length rules are enforced at signup; any wrong password is just "invalid credentials".
+  password: z.string({ required_error: 'Password is required' }).min(1, 'Password is required'),
 });
 
 export type LoginDto = z.infer<typeof LoginSchema>;
 
 // Signup Schema
 export const SignupSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8),
-  name: z.string().optional(),
+  email: EmailSchema,
+  password: z
+    .string({ required_error: 'Password is required' })
+    .min(8, 'Password must be at least 8 characters')
+    .max(128, 'Password must be at most 128 characters'),
+  name: z
+    .string()
+    .trim()
+    .max(100, 'Name must be at most 100 characters')
+    .optional()
+    .transform((name) => name || undefined),
 });
 
 export type SignupDto = z.infer<typeof SignupSchema>;

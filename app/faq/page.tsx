@@ -83,11 +83,11 @@ export default function FAQPage() {
       questions: [
         {
           q: "When will Meta-OS be available?",
-          a: "Meta-OS is currently in active development. Join our waitlist to be notified when we launch beta testing and public releases."
+          a: "Meta-OS is currently in active development. Create a free account (or join our mailing list) to be notified when we launch beta testing and public releases."
         },
         {
           q: "Will there be a beta program?",
-          a: "Yes! We'll be launching a beta program for early adopters and developers. Sign up on our waitlist to get early access."
+          a: "Yes! We'll be launching a beta program for early adopters and developers. Create a free account to get early access."
         },
         {
           q: "How much will Meta-OS cost?",

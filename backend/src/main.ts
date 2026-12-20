@@ -3,34 +3,24 @@ import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
-import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
+import { configureApp, parseCorsOrigins } from './app.setup';
 
 async function bootstrap() {
+  if (!process.env.JWT_SECRET) {
+    throw new Error(
+      'JWT_SECRET is not set. Add it to backend/.env (local) or to the service environment (production).',
+    );
+  }
+
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter({ logger: true }),
   );
 
-  // Global validation pipe
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  );
+  configureApp(app);
 
-  // CORS
-  app.enableCors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
-    credentials: true,
-  });
-
-  // API versioning prefix
   const apiVersion = process.env.API_VERSION || 'v1';
-  app.setGlobalPrefix(apiVersion);
-
   const port = process.env.PORT || 3001;
   await app.listen(port, '0.0.0.0');
 
@@ -41,6 +31,7 @@ async function bootstrap() {
 │  Environment: ${process.env.NODE_ENV || 'development'}                    │
 └─────────────────────────────────────────────┘
   `);
+  console.log(`CORS allowed origins: ${parseCorsOrigins(process.env.CORS_ORIGIN).join(', ')}`);
 }
 
 bootstrap();

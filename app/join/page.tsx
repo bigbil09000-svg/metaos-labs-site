@@ -1,13 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SignupForm from "@/components/SignupForm";
+import { useAuth } from '@/lib/auth-context';
 
 export default function JoinPage() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const { isAuthenticated, user } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +26,7 @@ export default function JoinPage() {
 
       if (response.ok) {
         setStatus('success');
-        setMessage('Successfully joined the waitlist!');
+        setMessage("You're on the list! We'll keep you posted.");
         setEmail('');
       } else {
         setStatus('error');
@@ -44,11 +48,40 @@ export default function JoinPage() {
             Join the Journey
           </h1>
           <p className="mt-5 text-base md:text-lg text-white/75 max-w-2xl leading-relaxed">
-            Get early updates, developer previews, and pilot access as Meta-OS evolves.
+            Anyone who believes in the vision can be part of it. Create a free account to get early updates,
+            developer previews, and pilot access as Meta-OS evolves.
           </p>
 
+          {isAuthenticated ? (
+            <div className="mt-7 max-w-xl glass rounded-2xl p-6">
+              <p className="text-white/85">
+                You&apos;re already part of the vision{user?.name ? `, ${user.name}` : ''}. 🎉
+              </p>
+              <Link
+                href="/dashboard"
+                className="mt-4 inline-block px-5 py-3 rounded-2xl bg-white text-black font-medium text-sm hover:opacity-90 transition"
+              >
+                Go to my account
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-7 max-w-md">
+              <h2 className="text-xl font-semibold tracking-tight mb-4">Create your free account</h2>
+              <SignupForm />
+              <p className="mt-4 text-sm text-white/70">
+                Already a member?{' '}
+                <Link href="/login" className="text-purple-400 hover:text-purple-300 font-medium">Sign in</Link>
+              </p>
+            </div>
+          )}
+
+          <div className="mt-10 pt-8 border-t border-white/10">
+            <h2 className="text-lg font-semibold tracking-tight">Just want email updates?</h2>
+            <p className="mt-1 text-sm text-white/65">Join the mailing list instead. No account needed.</p>
+          </div>
+
           <form
-            className="mt-7 grid sm:grid-cols-[1fr_auto] gap-3 max-w-xl"
+            className="mt-4 grid sm:grid-cols-[1fr_auto] gap-3 max-w-xl"
             onSubmit={handleSubmit}
           >
             <input
@@ -64,7 +97,7 @@ export default function JoinPage() {
               className="px-5 py-3 rounded-2xl bg-white text-black font-medium text-sm hover:opacity-90 transition disabled:opacity-50"
               disabled={status === 'loading'}
             >
-              {status === 'loading' ? 'Joining...' : 'Join Waitlist'}
+              {status === 'loading' ? 'Joining...' : 'Get Updates'}
             </button>
           </form>
 

@@ -18,9 +18,11 @@ export function useChat(sessionId: string = 'default') {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Load chat history on mount
+  // Load chat history on mount (only when signed in; signed-out visitors are redirected to login)
   useEffect(() => {
-    loadHistory();
+    if (metaosClient.getToken()) {
+      loadHistory();
+    }
   }, [sessionId]);
 
   const loadHistory = async () => {

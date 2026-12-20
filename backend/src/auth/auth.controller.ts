@@ -7,30 +7,17 @@ import { LoginSchema, SignupSchema } from '../common/schemas';
 export class AuthController {
   constructor(private authService: AuthService) {}
 
+  // Invalid input throws a ZodError, which the global exception filter turns into a 400.
   @Post('signup')
   async signup(@Body() body: unknown) {
-    try {
-      const data = SignupSchema.parse(body);
-      return this.authService.signup(data.email, data.password, data.name);
-    } catch (error) {
-      console.error('Signup error details:', error);
-      // Return detailed error for debugging
-      if (error instanceof Error) {
-        throw new Error(`Signup failed: ${error.message}`);
-      }
-      throw error;
-    }
+    const data = SignupSchema.parse(body);
+    return this.authService.signup(data.email, data.password, data.name);
   }
 
   @Post('login')
   async login(@Body() body: unknown) {
-    try {
-      const data = LoginSchema.parse(body);
-      return this.authService.login(data.email, data.password);
-    } catch (error) {
-      console.error('Login error:', error);
-      throw error;
-    }
+    const data = LoginSchema.parse(body);
+    return this.authService.login(data.email, data.password);
   }
 
   @Get('me')

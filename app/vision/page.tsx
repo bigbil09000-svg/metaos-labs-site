@@ -336,8 +336,8 @@ export default function VisionPage() {
             <a href="/investors" className="px-8 py-4 bg-purple-600 hover:bg-purple-700 rounded-2xl font-semibold text-center transition">
               Investor Information
             </a>
-            <a href="/join" className="px-8 py-4 glass hover:bg-white/10 rounded-2xl font-semibold text-center transition">
-              Join the Waitlist
+            <a href="/signup" className="px-8 py-4 glass hover:bg-white/10 rounded-2xl font-semibold text-center transition">
+              Join the Vision
             </a>
           </div>
         </div>

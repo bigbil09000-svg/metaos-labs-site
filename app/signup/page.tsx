@@ -29,7 +29,7 @@ export default function SignupPage() {
             <div className="text-center mb-8">
               <h1 className="text-3xl md:text-4xl font-bold mb-2">Join the Vision</h1>
               <p className="text-white/70">
-                Create a free account to follow Meta-OS, get early access, and help shape the future of AI-first computing.
+                Create a free account to follow Meta-OS, get early access, and share your ideas for the first full AI mobile operating system.
               </p>
             </div>
 

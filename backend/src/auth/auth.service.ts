@@ -3,6 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { prisma } from '../common/db';
 import { UnauthorizedError, ConflictError } from '../common/errors';
+import { isAdminEmail } from '../common/admin';
 import type { User } from '../common/types';
 
 @Injectable()
@@ -33,12 +34,7 @@ export class AuthService {
     const token = this.generateToken(user.id, user.email);
 
     return {
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name || undefined,
-        createdAt: user.created_at,
-      },
+      user: this.toUser(user),
       token,
     };
   }
@@ -61,12 +57,7 @@ export class AuthService {
     const token = this.generateToken(user.id, user.email);
 
     return {
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name || undefined,
-        createdAt: user.created_at,
-      },
+      user: this.toUser(user),
       token,
     };
   }
@@ -80,11 +71,16 @@ export class AuthService {
       return null;
     }
 
+    return this.toUser(user);
+  }
+
+  private toUser(user: { id: string; email: string; name: string | null; created_at: Date }): User {
     return {
       id: user.id,
       email: user.email,
       name: user.name || undefined,
       createdAt: user.created_at,
+      isAdmin: isAdminEmail(user.email),
     };
   }
 

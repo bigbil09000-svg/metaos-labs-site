@@ -112,3 +112,17 @@ model chat_messages {
   @@index([timestamp])
   @@map("chat_messages")
 }
+
+// Ideas members share for building the first full AI mobile OS.
+// Private: only the member who shared an idea and the site admin can read it.
+model ideas {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String
+  details    String?
+  created_at DateTime @default(now())
+
+  @@index([user_id])
+  @@index([created_at])
+  @@map("ideas")
+}

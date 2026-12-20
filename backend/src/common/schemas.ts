@@ -55,3 +55,20 @@ export const SignupSchema = z.object({
 });
 
 export type SignupDto = z.infer<typeof SignupSchema>;
+
+// Idea a member shares for building the first full AI mobile OS
+export const IdeaSchema = z.object({
+  title: z
+    .string({ required_error: 'Please give your idea a short title' })
+    .trim()
+    .min(3, 'Please give your idea a short title (at least 3 characters)')
+    .max(120, 'The title can be at most 120 characters'),
+  details: z
+    .string()
+    .trim()
+    .max(2000, 'The details can be at most 2000 characters')
+    .optional()
+    .transform((details) => details || undefined),
+});
+
+export type IdeaDto = z.infer<typeof IdeaSchema>;

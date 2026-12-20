@@ -3,6 +3,8 @@ export interface User {
   email: string;
   name?: string;
   createdAt: Date;
+  /** True when the email is listed in ADMIN_EMAILS. */
+  isAdmin?: boolean;
 }
 
 export interface Agent {

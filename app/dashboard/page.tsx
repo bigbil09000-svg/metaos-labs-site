@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRequireAuth } from '@/lib/auth-context';
 import Link from 'next/link';
+import IdeaBox from '@/components/IdeaBox';
 
 const nextSteps = [
   {
@@ -94,10 +95,27 @@ export default function DashboardPage() {
           </h1>
           <p className="text-white/70">
             {isNewMember
-              ? "Your account is ready. You're now part of the community building the AI-first operating system."
-              : "Thanks for being part of the community building the AI-first operating system."}
+              ? "Your account is ready. You're now part of the community building the first full AI mobile operating system. Start by sharing your idea below."
+              : "Thanks for being part of the community building the first full AI mobile operating system."}
           </p>
         </div>
+
+        {/* Admin: read what members have shared */}
+        {user.isAdmin && (
+          <Link
+            href="/admin/ideas"
+            className="glass rounded-2xl p-5 mb-8 flex items-center justify-between gap-4 hover:bg-white/5 transition group"
+          >
+            <div>
+              <div className="text-xs uppercase tracking-wider text-purple-300 mb-1">Admin</div>
+              <div className="font-semibold">📬 Read every idea members have shared</div>
+            </div>
+            <span className="text-white/40 group-hover:text-white/70 transition">→</span>
+          </Link>
+        )}
+
+        {/* Ideas for the first full AI mobile OS */}
+        <IdeaBox highlight={isNewMember} />
 
         {/* Account */}
         <div className="glass rounded-3xl p-8 mb-8">

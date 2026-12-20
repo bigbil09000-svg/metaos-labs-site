@@ -22,3 +22,5 @@ services:
         sync: false  # Set this manually in Render dashboard for security
       - key: HUGGINGFACE_API_KEY
         sync: false  # Set this manually in Render dashboard for security
+      - key: ADMIN_EMAILS
+        sync: false  # Emails of site admins (comma-separated); they can read all shared ideas at /admin/ideas

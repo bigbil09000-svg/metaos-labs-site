@@ -13,6 +13,19 @@ export class ApiError extends Error {
   }
 }
 
+/** An idea a member shared for building the first full AI mobile OS. */
+export interface Idea {
+  id: string;
+  title: string;
+  details: string | null;
+  created_at: string;
+}
+
+/** An idea as the admin sees it, with who shared it. */
+export interface AdminIdea extends Idea {
+  author: { name: string | null; email: string | null };
+}
+
 class MetaOSClient {
   private baseUrl: string;
   private token: string | null = null;
@@ -258,6 +271,30 @@ class MetaOSClient {
     return this.request(`/chat/history/${sessionId}`, {
       method: 'DELETE',
     });
+  }
+
+  // ==================== IDEAS ====================
+
+  async shareIdea(title: string, details?: string) {
+    return this.request<Idea>('/ideas', {
+      method: 'POST',
+      body: JSON.stringify({ title, details }),
+    });
+  }
+
+  async getMyIdeas() {
+    return this.request<Idea[]>('/ideas/mine');
+  }
+
+  async deleteIdea(id: string) {
+    return this.request<{ message: string }>(`/ideas/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+  }
+
+  /** Every member's ideas with who shared them (admin only; 403 for everyone else). */
+  async getAllIdeas() {
+    return this.request<AdminIdea[]>('/ideas');
   }
 
   // ==================== SYSTEM ====================

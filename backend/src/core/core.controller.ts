@@ -16,7 +16,7 @@ export class CoreController {
     @Req() req: any,
     @Body() body: { input: string; context?: Record<string, any> },
   ) {
-    const userId = req.user.userId;
+    const userId = req.user.id;
 
     const response = await this.osKernelService.executeCommand({
       user_id: userId,

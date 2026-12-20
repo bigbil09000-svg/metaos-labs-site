@@ -187,10 +187,10 @@ export default function FAQPage() {
             Can't find the answer you're looking for? Reach out to our team.
           </p>
           <a 
-            href="mailto:hello@metaos.ai"
+            href="mailto:investors@metaoslabs.com"
             className="inline-block px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl font-medium hover:shadow-lg hover:shadow-purple-500/50 transition-all"
           >
-            Contact Support
+            Email us
           </a>
         </div>
       </div>

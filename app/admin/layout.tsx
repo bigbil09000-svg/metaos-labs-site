@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 // Admin pages are for the METAOS LABS team only: keep them out of search engines.
 export const metadata: Metadata = {
-  title: "Members' Ideas",
+  title: 'Admin',
   robots: { index: false, follow: false },
 };
 

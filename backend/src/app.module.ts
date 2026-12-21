@@ -10,6 +10,7 @@ import { ChatModule } from './chat/chat.module';
 import { SystemModule } from './system/system.module';
 import { CoreModule } from './core/core.module';
 import { IdeasModule } from './ideas/ideas.module';
+import { AdminModule } from './admin/admin.module';
 import { AppController } from './app.controller';
 
 @Module({
@@ -35,6 +36,9 @@ import { AppController } from './app.controller';
 
     // Community
     IdeasModule,
+
+    // Site admin
+    AdminModule,
   ],
   controllers: [AppController],
 })

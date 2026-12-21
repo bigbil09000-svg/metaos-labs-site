@@ -103,12 +103,12 @@ export default function DashboardPage() {
         {/* Admin: read what members have shared */}
         {user.isAdmin && (
           <Link
-            href="/admin/ideas"
+            href="/admin"
             className="glass rounded-2xl p-5 mb-8 flex items-center justify-between gap-4 hover:bg-white/5 transition group"
           >
             <div>
               <div className="text-xs uppercase tracking-wider text-purple-300 mb-1">Admin</div>
-              <div className="font-semibold">📬 Read every idea members have shared</div>
+              <div className="font-semibold">🛠️ Open the admin dashboard: members, sign-ups and ideas</div>
             </div>
             <span className="text-white/40 group-hover:text-white/70 transition">→</span>
           </Link>

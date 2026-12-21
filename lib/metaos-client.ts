@@ -26,6 +26,23 @@ export interface AdminIdea extends Idea {
   author: { name: string | null; email: string | null };
 }
 
+/** Site numbers for the admin dashboard: totals and the last 30 days. */
+export interface AdminStats {
+  totals: { members: number; ideas: number; chatMessages: number };
+  last7Days: { members: number; ideas: number };
+  daily: { date: string; members: number; ideas: number }[];
+}
+
+/** A member as the admin sees them. */
+export interface AdminMember {
+  id: string;
+  name: string | null;
+  email: string;
+  created_at: string;
+  ideas: number;
+  isAdmin: boolean;
+}
+
 class MetaOSClient {
   private baseUrl: string;
   private token: string | null = null;
@@ -295,6 +312,24 @@ class MetaOSClient {
   /** Every member's ideas with who shared them (admin only; 403 for everyone else). */
   async getAllIdeas() {
     return this.request<AdminIdea[]>('/ideas');
+  }
+
+  // ==================== ADMIN (ADMIN_EMAILS only; 403 for everyone else) ====================
+
+  async getAdminStats() {
+    return this.request<AdminStats>('/admin/stats');
+  }
+
+  async getAdminMembers() {
+    return this.request<AdminMember[]>('/admin/members');
+  }
+
+  /** Removes a member's account and all of their data. */
+  async removeMember(id: string) {
+    return this.request<{ message: string; removed: Record<string, number> }>(
+      `/admin/members/${encodeURIComponent(id)}`,
+      { method: 'DELETE' },
+    );
   }
 
   // ==================== SYSTEM ====================

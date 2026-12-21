@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from 'next';
 import { AuthProvider } from '@/lib/auth-context';
+import AnnouncementBanner from '@/components/AnnouncementBanner';
 
 export const metadata: Metadata = {
   title: {
@@ -88,7 +89,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-grid">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <AnnouncementBanner />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   )

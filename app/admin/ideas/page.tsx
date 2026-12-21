@@ -1,168 +1,208 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRequireAuth } from '@/lib/auth-context';
-import { metaosClient, ApiError, type AdminIdea } from '@/lib/metaos-client';
+import { metaosClient, type AdminIdea, type IdeaStatus } from '@/lib/metaos-client';
+import { Button, Empty, IDEA_STATUSES, Loading, Notice, PageHeader, Panel, StatusPill, downloadCsv, formatDate, formatDateTime, inputClass, useAdminData } from '@/components/admin/ui';
 
-const formatDateTime = (iso: string) =>
-  new Date(iso).toLocaleString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+type Filter = 'all' | 'starred' | IdeaStatus;
 
-// Members typed these values, so a leading = + - @ must not become a spreadsheet formula.
-const csvCell = (value: string | null | undefined) => {
-  let text = value ?? '';
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
-  return `"${text.replace(/"/g, '""')}"`;
-};
-
-function downloadCsv(ideas: AdminIdea[]) {
-  const rows = [
-    ['Shared on', 'Name', 'Email', 'Idea', 'Details'],
-    ...ideas.map((idea) => [
-      new Date(idea.created_at).toISOString(),
-      idea.author.name,
-      idea.author.email,
-      idea.title,
-      idea.details,
-    ]),
-  ];
-  const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `metaos-ideas-${new Date().toISOString().slice(0, 10)}.csv`;
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
-/** Every idea members have shared, for the site admin (ADMIN_EMAILS on the backend). */
+/** Review members' ideas: set a status, star favourites, reply, delete spam. */
 export default function AdminIdeasPage() {
-  const { isAuthenticated } = useRequireAuth();
-  const [ideas, setIdeas] = useState<AdminIdea[] | null>(null);
-  const [forbidden, setForbidden] = useState(false);
-  const [error, setError] = useState('');
+  const { data: ideas, setData: setIdeas, error } = useAdminData(() => metaosClient.getAdminIdeas());
+  const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
+  const [actionError, setActionError] = useState('');
 
-  useEffect(() => {
-    if (!isAuthenticated) return;
-    metaosClient
-      .getAllIdeas()
-      .then(setIdeas)
-      .catch((err) => {
-        if (err instanceof ApiError && err.status === 403) setForbidden(true);
-        else setError(err.message || 'We could not load the ideas. Please refresh in a moment.');
-      });
-  }, [isAuthenticated]);
+  const counts = useMemo(() => {
+    const list = ideas ?? [];
+    const c: Record<string, number> = { all: list.length, starred: list.filter((i) => i.starred).length };
+    for (const s of IDEA_STATUSES) c[s.value] = list.filter((i) => i.status === s.value).length;
+    return c;
+  }, [ideas]);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!ideas || !q) return ideas ?? [];
-    return ideas.filter((idea) =>
-      [idea.title, idea.details, idea.author.name, idea.author.email].some((field) =>
-        field?.toLowerCase().includes(q),
-      ),
-    );
-  }, [ideas, query]);
+    return (ideas ?? []).filter((idea) => {
+      if (filter === 'starred' && !idea.starred) return false;
+      if (filter !== 'all' && filter !== 'starred' && idea.status !== filter) return false;
+      if (!q) return true;
+      return [idea.title, idea.details, idea.author.name, idea.author.email].some((t) => (t ?? '').toLowerCase().includes(q));
+    });
+  }, [ideas, filter, query]);
 
-  const loading = !isAuthenticated || (!ideas && !forbidden && !error);
+  if (error) return <Notice tone="error">{error}</Notice>;
+  if (!ideas) return <Loading />;
+
+  const replace = (updated: AdminIdea) => setIdeas((ideas ?? []).map((i) => (i.id === updated.id ? updated : i)));
+  const act = async (fn: () => Promise<unknown>) => {
+    setActionError('');
+    try {
+      await fn();
+    } catch (err: any) {
+      setActionError(err?.message || 'Something went wrong. Please try again.');
+    }
+  };
+
+  const tabs: { value: Filter; label: string }[] = [{ value: 'all', label: 'All' }, ...IDEA_STATUSES, { value: 'starred', label: '★ Starred' }];
+
+  const exportCsv = () =>
+    downloadCsv('ideas', [
+      ['Shared', 'Title', 'Details', 'Status', 'Starred', 'Reply', 'Name', 'Email'],
+      ...shown.map((i) => [new Date(i.created_at).toISOString(), i.title, i.details, i.status, i.starred, i.admin_reply, i.author.name, i.author.email]),
+    ]);
 
   return (
-    <main className="min-h-screen">
-      <header className="glass border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-5 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="font-semibold text-lg">METAOS LABS</Link>
-            <span className="text-white/40">|</span>
-            <span className="text-white/70">Members&apos; Ideas</span>
-          </div>
-          <Link href="/dashboard" className="px-4 py-2 rounded-xl glass text-sm hover:bg-white/10 transition">
-            ← My Account
-          </Link>
+    <>
+      <PageHeader
+        title="Ideas"
+        subtitle="Ideas members shared for building the first full AI mobile OS. Members see the status and your reply on their account page."
+        action={<Button onClick={exportCsv} disabled={shown.length === 0}>Download CSV</Button>}
+      />
+
+      {actionError && <Notice tone="error" onClose={() => setActionError('')}>{actionError}</Notice>}
+
+      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filter ideas">
+          {tabs.map((t) => (
+            <button
+              key={t.value}
+              role="tab"
+              aria-selected={filter === t.value}
+              onClick={() => setFilter(t.value)}
+              className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${filter === t.value ? 'bg-white/[0.1] text-white' : 'text-white/60 hover:text-white'}`}
+            >
+              {t.label} <span className="tabular-nums text-white/45">{counts[t.value]}</span>
+            </button>
+          ))}
         </div>
-      </header>
-
-      <div className="mx-auto max-w-5xl px-5 py-12">
-        {loading ? (
-          <div className="text-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"></div>
-            <p className="text-white/70">Loading ideas...</p>
-          </div>
-        ) : forbidden ? (
-          <div className="glass rounded-3xl p-8 text-center">
-            <h1 className="text-2xl font-bold mb-2">This page is for the METAOS LABS team</h1>
-            <p className="text-white/70 mb-6">Your own ideas are on your account page.</p>
-            <Link href="/dashboard#ideas" className="text-purple-300 hover:text-purple-200 underline">
-              Go to my ideas
-            </Link>
-          </div>
-        ) : error ? (
-          <div role="alert" className="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
-            <p className="text-red-400 text-sm">{error}</p>
-          </div>
-        ) : (
-          <>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-              <div>
-                <h1 className="text-4xl font-bold mb-2">Members&apos; Ideas</h1>
-                <p className="text-white/70">
-                  {ideas!.length === 0
-                    ? 'No ideas yet. They will appear here as members share them.'
-                    : `${ideas!.length} idea${ideas!.length === 1 ? '' : 's'} for the first full AI mobile OS, newest first.`}
-                </p>
-              </div>
-              {ideas!.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => downloadCsv(ideas!)}
-                  className="px-5 py-2.5 rounded-xl glass text-sm font-medium hover:bg-white/10 transition"
-                >
-                  ⬇ Download as spreadsheet (CSV)
-                </button>
-              )}
-            </div>
-
-            {ideas!.length > 0 && (
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search ideas, names or emails"
-                aria-label="Search ideas"
-                className="w-full mb-6 px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition"
-              />
-            )}
-
-            <ul className="space-y-4">
-              {shown.map((idea) => (
-                <li key={idea.id} className="glass rounded-2xl p-6">
-                  <p className="text-lg font-semibold break-words">{idea.title}</p>
-                  {idea.details && (
-                    <p className="text-white/75 mt-2 whitespace-pre-line break-words">{idea.details}</p>
-                  )}
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/50">
-                    <span>{idea.author.name || 'Member'}</span>
-                    {idea.author.email && (
-                      <a href={`mailto:${idea.author.email}`} className="text-purple-300 hover:text-purple-200 break-all">
-                        {idea.author.email}
-                      </a>
-                    )}
-                    <span>{formatDateTime(idea.created_at)}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            {ideas!.length > 0 && shown.length === 0 && (
-              <p className="text-white/50 text-center py-8">No ideas match “{query}”.</p>
-            )}
-          </>
-        )}
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search ideas or members" aria-label="Search ideas" className={`${inputClass} md:w-64`} />
       </div>
-    </main>
+
+      {shown.length === 0 ? (
+        <Panel><Empty>{ideas.length === 0 ? 'No ideas yet. They will appear here as members share them.' : 'No ideas match.'}</Empty></Panel>
+      ) : (
+        <ul className="space-y-4" data-ideas-list>
+          {shown.map((idea) => (
+            <IdeaCard key={idea.id} idea={idea} onChange={replace} onDeleted={() => setIdeas((ideas ?? []).filter((i) => i.id !== idea.id))} act={act} />
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function IdeaCard({ idea, onChange, onDeleted, act }: { idea: AdminIdea; onChange: (i: AdminIdea) => void; onDeleted: () => void; act: (fn: () => Promise<unknown>) => Promise<void> }) {
+  const [replying, setReplying] = useState(false);
+  const [reply, setReply] = useState(idea.admin_reply ?? '');
+  const [busy, setBusy] = useState(false);
+
+  const update = (patch: Parameters<typeof metaosClient.updateIdea>[1]) =>
+    act(async () => {
+      setBusy(true);
+      try {
+        onChange(await metaosClient.updateIdea(idea.id, patch));
+      } finally {
+        setBusy(false);
+      }
+    });
+
+  const saveReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await update({ reply: reply.trim() || null });
+    setReplying(false);
+  };
+
+  const remove = () => {
+    if (!window.confirm(`Delete the idea "${idea.title}"? Use this for spam. It can't be undone.`)) return;
+    act(async () => {
+      await metaosClient.adminDeleteIdea(idea.id);
+      onDeleted();
+    });
+  };
+
+  return (
+    <li className="rounded-xl border border-white/[0.07] bg-[#14161f] p-5" data-idea={idea.title}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <StatusPill status={idea.status} />
+            <span className="text-xs text-white/45">{formatDate(idea.created_at)}</span>
+          </div>
+          <h3 className="mt-2 break-words font-semibold text-white">{idea.title}</h3>
+          {idea.details && <p className="mt-1 whitespace-pre-line break-words text-sm text-white/70">{idea.details}</p>}
+          <p className="mt-2 text-xs text-white/50">
+            From{' '}
+            {idea.author.id && idea.author.email ? (
+              <Link href={`/admin/members/${idea.author.id}`} className="text-violet-300 hover:text-violet-200">
+                {idea.author.name || idea.author.email}
+              </Link>
+            ) : (
+              'a removed member'
+            )}
+            {idea.author.name && idea.author.email && <span> · {idea.author.email}</span>}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => update({ starred: !idea.starred })}
+            disabled={busy}
+            aria-pressed={idea.starred}
+            aria-label={idea.starred ? 'Unstar' : 'Star'}
+            title={idea.starred ? 'Unstar' : 'Star as a favourite'}
+            className={`rounded-lg px-2 py-1 text-lg leading-none transition-colors hover:bg-white/[0.06] ${idea.starred ? 'text-amber-300' : 'text-white/35'}`}
+          >
+            {idea.starred ? '★' : '☆'}
+          </button>
+          <select
+            value={idea.status}
+            onChange={(e) => update({ status: e.target.value as IdeaStatus })}
+            disabled={busy}
+            aria-label="Status"
+            className="rounded-lg border border-white/10 bg-black/30 px-2 py-1.5 text-sm text-white focus:border-violet-400/60 focus:outline-none"
+          >
+            {IDEA_STATUSES.map((s) => (
+              <option key={s.value} value={s.value}>{s.label}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {idea.admin_reply && !replying && (
+        <div className="mt-4 rounded-lg border-l-2 border-violet-400/60 bg-violet-500/[0.07] px-4 py-3">
+          <p className="text-xs text-violet-200/80">Your reply{idea.replied_at ? ` · ${formatDateTime(idea.replied_at)}` : ''}</p>
+          <p className="mt-1 whitespace-pre-line break-words text-sm text-white/85" data-reply>{idea.admin_reply}</p>
+        </div>
+      )}
+
+      {replying ? (
+        <form onSubmit={saveReply} className="mt-4 space-y-2">
+          <textarea
+            value={reply}
+            onChange={(e) => setReply(e.target.value)}
+            maxLength={2000}
+            rows={3}
+            autoFocus
+            aria-label="Reply to the member"
+            placeholder="Thank them, ask a question, or say what happens next. They will see this on their account page."
+            className={inputClass}
+          />
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" variant="primary" disabled={busy}>{busy ? 'Saving…' : 'Save reply'}</Button>
+            <Button type="button" variant="ghost" onClick={() => { setReplying(false); setReply(idea.admin_reply ?? ''); }}>Cancel</Button>
+            {idea.admin_reply && (
+              <Button type="button" variant="ghost" onClick={() => { setReply(''); update({ reply: null }).then(() => setReplying(false)); }}>
+                Remove reply
+              </Button>
+            )}
+          </div>
+        </form>
+      ) : (
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-white/[0.06] pt-3">
+          <Button variant="ghost" onClick={() => setReplying(true)}>{idea.admin_reply ? 'Edit reply' : 'Reply'}</Button>
+          <Button variant="ghost" className="text-rose-300 hover:text-rose-200" onClick={remove}>Delete</Button>
+        </div>
+      )}
+    </li>
   );
 }

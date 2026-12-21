@@ -6,7 +6,15 @@ import type { IdeaDto } from '../common/schemas';
 /** Plenty for a real member, but stops a script from flooding the table. */
 export const MAX_IDEAS_PER_DAY = 10;
 
-const ownIdeaFields = { id: true, title: true, details: true, created_at: true } as const;
+const ownIdeaFields = {
+  id: true,
+  title: true,
+  details: true,
+  status: true,
+  admin_reply: true,
+  replied_at: true,
+  created_at: true,
+} as const;
 
 /**
  * Ideas members share for building the first full AI mobile OS.

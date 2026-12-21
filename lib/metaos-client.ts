@@ -14,21 +14,31 @@ export class ApiError extends Error {
 }
 
 /** An idea a member shared for building the first full AI mobile OS. */
+export type IdeaStatus = 'new' | 'reviewing' | 'planned' | 'done';
+
 export interface Idea {
   id: string;
   title: string;
   details: string | null;
   created_at: string;
+  /** Where the team is with it (older backends leave these out). */
+  status?: IdeaStatus;
+  /** The team's reply to the member. */
+  admin_reply?: string | null;
+  replied_at?: string | null;
 }
 
 /** An idea as the admin sees it, with who shared it. */
 export interface AdminIdea extends Idea {
-  author: { name: string | null; email: string | null };
+  status: IdeaStatus;
+  starred: boolean;
+  author: { id?: string; name: string | null; email: string | null };
 }
 
-/** Site numbers for the admin dashboard: totals and the last 30 days. */
+/** Site numbers for the admin overview: totals and the last 30 days. */
 export interface AdminStats {
-  totals: { members: number; ideas: number; chatMessages: number };
+  totals: { members: number; ideas: number; chatMessages: number; suspended: number; newIdeas: number };
+  today: { members: number; ideas: number };
   last7Days: { members: number; ideas: number };
   daily: { date: string; members: number; ideas: number }[];
 }
@@ -40,7 +50,59 @@ export interface AdminMember {
   email: string;
   created_at: string;
   ideas: number;
+  role: 'member' | 'admin';
+  /** Owners or members given the admin role. */
   isAdmin: boolean;
+  /** Listed in ADMIN_EMAILS on the backend: can't be demoted, suspended or removed here. */
+  isOwner: boolean;
+  suspended: boolean;
+  suspended_at: string | null;
+}
+
+/** One member's profile in the admin panel. */
+export interface AdminMemberProfile extends AdminMember {
+  ideaList: Omit<AdminIdea, 'author'>[];
+  /** Usage counts only: the admin never sees what anyone wrote to the AI. */
+  chat: { messages: number; lastAt: string | null };
+}
+
+export interface AdminMemberUpdate {
+  name?: string | null;
+  email?: string;
+  role?: 'member' | 'admin';
+  suspended?: boolean;
+}
+
+/** AI chat activity: counts only, never message content. */
+export interface AdminChatActivity {
+  totals: { messages: number; last30Days: number; activeMembers7d: number };
+  daily: { date: string; messages: number; members: number }[];
+  topMembers: { id: string; name: string | null; email: string | null; messages: number }[];
+  deepseek: { configured: boolean; available: boolean | null; balances: { currency: string; total: string }[]; error?: string };
+}
+
+export type AnnouncementTone = 'info' | 'success' | 'warning';
+
+export interface SiteSettings {
+  announcement: { text: string; active: boolean; tone: AnnouncementTone };
+  signupsOpen: boolean;
+}
+
+/** What every visitor's browser reads: the banner (if one is on) and whether sign-ups are open. */
+export interface PublicSiteInfo {
+  announcement: SiteSettings['announcement'] | null;
+  signupsOpen: boolean;
+}
+
+export interface AdminHealth {
+  database: 'connected' | 'error';
+  databaseResponseMs: number;
+  uptimeSeconds: number;
+  node: string;
+  environment: string;
+  aiConfigured: boolean;
+  owners: number;
+  checkedAt: string;
 }
 
 class MetaOSClient {
@@ -314,7 +376,13 @@ class MetaOSClient {
     return this.request<AdminIdea[]>('/ideas');
   }
 
-  // ==================== ADMIN (ADMIN_EMAILS only; 403 for everyone else) ====================
+  // ==================== SITE (public) ====================
+
+  async getSiteInfo() {
+    return this.request<PublicSiteInfo>('/site');
+  }
+
+  // ==================== ADMIN (admins only; 403 for everyone else) ====================
 
   async getAdminStats() {
     return this.request<AdminStats>('/admin/stats');
@@ -324,12 +392,62 @@ class MetaOSClient {
     return this.request<AdminMember[]>('/admin/members');
   }
 
+  async getAdminMember(id: string) {
+    return this.request<AdminMemberProfile>(`/admin/members/${encodeURIComponent(id)}`);
+  }
+
+  async updateMember(id: string, patch: AdminMemberUpdate) {
+    return this.request<AdminMember>(`/admin/members/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    });
+  }
+
+  /** Sets a new temporary password and returns it once. */
+  async resetMemberPassword(id: string) {
+    return this.request<{ temporaryPassword: string }>(
+      `/admin/members/${encodeURIComponent(id)}/reset-password`,
+      { method: 'POST' },
+    );
+  }
+
   /** Removes a member's account and all of their data. */
   async removeMember(id: string) {
     return this.request<{ message: string; removed: Record<string, number> }>(
       `/admin/members/${encodeURIComponent(id)}`,
       { method: 'DELETE' },
     );
+  }
+
+  async getAdminIdeas() {
+    return this.request<AdminIdea[]>('/admin/ideas');
+  }
+
+  async updateIdea(id: string, patch: { status?: IdeaStatus; starred?: boolean; reply?: string | null }) {
+    return this.request<AdminIdea>(`/admin/ideas/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    });
+  }
+
+  async adminDeleteIdea(id: string) {
+    return this.request<{ message: string }>(`/admin/ideas/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  }
+
+  async getChatActivity() {
+    return this.request<AdminChatActivity>('/admin/chats');
+  }
+
+  async getAdminSettings() {
+    return this.request<SiteSettings>('/admin/settings');
+  }
+
+  async saveAdminSettings(patch: { announcement?: Partial<SiteSettings['announcement']>; signupsOpen?: boolean }) {
+    return this.request<SiteSettings>('/admin/settings', { method: 'PUT', body: JSON.stringify(patch) });
+  }
+
+  async getAdminHealth() {
+    return this.request<AdminHealth>('/admin/health');
   }
 
   // ==================== SYSTEM ====================

@@ -2,8 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { prisma } from '../common/db';
-import { UnauthorizedError, ConflictError } from '../common/errors';
-import { isAdminEmail } from '../common/admin';
+import { UnauthorizedError, ConflictError, ForbiddenError } from '../common/errors';
+import { isAdminUser, isOwnerEmail } from '../common/admin';
+import { signupsOpen } from '../common/settings';
+
+export const SUSPENDED_MESSAGE =
+  'Your account has been suspended. Please contact investors@metaoslabs.com if you think this is a mistake.';
+export const SIGNUPS_PAUSED_MESSAGE = 'Sign-ups are paused right now. Please check back soon.';
 import type { User } from '../common/types';
 
 @Injectable()
@@ -11,6 +16,10 @@ export class AuthService {
   constructor(private jwtService: JwtService) {}
 
   async signup(email: string, password: string, name?: string): Promise<{ user: User; token: string }> {
+    if (!(await signupsOpen())) {
+      throw new ForbiddenError(SIGNUPS_PAUSED_MESSAGE);
+    }
+
     // Check if user exists
     const existing = await this.findUserByEmail(email);
 
@@ -53,6 +62,10 @@ export class AuthService {
       throw new UnauthorizedError('Invalid email or password');
     }
 
+    if (user.suspended_at) {
+      throw new ForbiddenError(SUSPENDED_MESSAGE);
+    }
+
     // Generate token
     const token = this.generateToken(user.id, user.email);
 
@@ -67,20 +80,23 @@ export class AuthService {
       where: { id: userId },
     });
 
-    if (!user) {
+    // A suspended member's existing sessions stop working too.
+    if (!user || user.suspended_at) {
       return null;
     }
 
     return this.toUser(user);
   }
 
-  private toUser(user: { id: string; email: string; name: string | null; created_at: Date }): User {
+  private toUser(user: { id: string; email: string; name: string | null; created_at: Date; role?: string | null }): User {
     return {
       id: user.id,
       email: user.email,
       name: user.name || undefined,
       createdAt: user.created_at,
-      isAdmin: isAdminEmail(user.email),
+      role: user.role ?? 'member',
+      isAdmin: isAdminUser(user),
+      isOwner: isOwnerEmail(user.email),
     };
   }
 

@@ -9,8 +9,11 @@ interface User {
   email: string;
   name?: string;
   createdAt: string;
-  /** True for the site admin (email listed in the backend's ADMIN_EMAILS). */
+  /** True for admins: owners (ADMIN_EMAILS on the backend) and members given the admin role. */
   isAdmin?: boolean;
+  /** True for owners listed in ADMIN_EMAILS. */
+  isOwner?: boolean;
+  role?: string;
 }
 
 interface AuthContextType {

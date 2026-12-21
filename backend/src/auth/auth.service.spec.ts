@@ -41,6 +41,8 @@ describe('AuthService', () => {
         name,
         created_at: new Date(),
         updated_at: new Date(),
+        role: 'member',
+        suspended_at: null,
       });
 
       const result = await service.signup(email, password, name);
@@ -61,6 +63,8 @@ describe('AuthService', () => {
         name: null,
         created_at: new Date(),
         updated_at: new Date(),
+        role: 'member',
+        suspended_at: null,
       });
 
       await expect(service.signup(email, password)).rejects.toThrow(
@@ -81,6 +85,8 @@ describe('AuthService', () => {
         password_hash: await bcrypt.hash(password, 10),
         name: 'Test User',
         updated_at: new Date(),
+        role: 'member',
+        suspended_at: null,
         created_at: new Date(),
       };
 
@@ -110,6 +116,8 @@ describe('AuthService', () => {
         name: 'Test User',
         created_at: new Date(),
         updated_at: new Date(),
+        role: 'member',
+        suspended_at: null,
       };
 
       jest.spyOn(prisma.users, 'findUnique').mockResolvedValue(mockUser);

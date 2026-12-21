@@ -72,3 +72,48 @@ export const IdeaSchema = z.object({
 });
 
 export type IdeaDto = z.infer<typeof IdeaSchema>;
+
+// ---------- Admin panel ----------
+
+export const IDEA_STATUSES = ['new', 'reviewing', 'planned', 'done'] as const;
+
+export const AdminMemberUpdateSchema = z
+  .object({
+    name: z.string().trim().max(80, 'The name can be at most 80 characters').nullable().optional(),
+    email: EmailSchema.optional(),
+    role: z.enum(['member', 'admin'], { invalid_type_error: 'Role must be member or admin' }).optional(),
+    suspended: z.boolean().optional(),
+  })
+  .strict();
+
+export type AdminMemberUpdate = z.infer<typeof AdminMemberUpdateSchema>;
+
+export const AdminIdeaUpdateSchema = z
+  .object({
+    status: z.enum(IDEA_STATUSES, { errorMap: () => ({ message: 'Status must be new, reviewing, planned or done' }) }).optional(),
+    starred: z.boolean().optional(),
+    reply: z
+      .string()
+      .trim()
+      .max(2000, 'The reply can be at most 2000 characters')
+      .nullable()
+      .optional()
+      .transform((v) => (v === '' ? null : v)),
+  })
+  .strict();
+
+export type AdminIdeaUpdate = z.infer<typeof AdminIdeaUpdateSchema>;
+
+export const SiteSettingsUpdateSchema = z
+  .object({
+    announcement: z
+      .object({
+        text: z.string().trim().max(280, 'The announcement can be at most 280 characters').optional(),
+        active: z.boolean().optional(),
+        tone: z.enum(['info', 'success', 'warning']).optional(),
+      })
+      .strict()
+      .optional(),
+    signupsOpen: z.boolean().optional(),
+  })
+  .strict();

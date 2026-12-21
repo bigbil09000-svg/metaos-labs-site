@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth, getNextPath } from '@/lib/auth-context';
+import { metaosClient } from '@/lib/metaos-client';
 
 const inputClass =
   'w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition';
@@ -18,6 +19,15 @@ export default function SignupForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // The team can pause sign-ups from the admin panel; the backend refuses new accounts then too.
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    metaosClient
+      .getSiteInfo()
+      .then((site) => setPaused(!site.signupsOpen))
+      .catch(() => {});
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,6 +42,21 @@ export default function SignupForm() {
       setLoading(false);
     }
   };
+
+  if (paused) {
+    return (
+      <div role="status" className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-5" data-signups-paused>
+        <p className="font-medium text-amber-100">Sign-ups are paused right now.</p>
+        <p className="mt-1 text-sm text-white/70">
+          Please check back soon. Questions? Email{' '}
+          <a href="mailto:investors@metaoslabs.com" className="text-purple-300 underline hover:text-purple-200">investors@metaoslabs.com</a>.
+        </p>
+        <Link href="/login" className="mt-3 inline-block text-sm text-purple-300 underline hover:text-purple-200">
+          Already a member? Sign in
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div>

@@ -3,6 +3,14 @@
 import { useEffect, useState } from 'react';
 import { metaosClient, type Idea } from '@/lib/metaos-client';
 
+const STATUS_LABEL = { new: 'New', reviewing: 'The team is reviewing it', planned: 'Planned', done: 'Done' } as const;
+const STATUS_STYLE = {
+  new: 'bg-white/10 text-white/70',
+  reviewing: 'bg-amber-500/15 text-amber-200',
+  planned: 'bg-purple-500/20 text-purple-200',
+  done: 'bg-emerald-500/15 text-emerald-200',
+} as const;
+
 const inputClass =
   'w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition';
 
@@ -157,7 +165,20 @@ export default function IdeaBox({ highlight = false }: { highlight?: boolean }) 
                     {idea.details && (
                       <p className="text-sm text-white/70 mt-1 whitespace-pre-line break-words">{idea.details}</p>
                     )}
-                    <p className="text-xs text-white/40 mt-2">{formatDate(idea.created_at)}</p>
+                    <p className="text-xs text-white/40 mt-2">
+                      {formatDate(idea.created_at)}
+                      {idea.status && idea.status !== 'new' && (
+                        <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_STYLE[idea.status]}`} data-idea-status>
+                          {STATUS_LABEL[idea.status]}
+                        </span>
+                      )}
+                    </p>
+                    {idea.admin_reply && (
+                      <div className="mt-3 rounded-xl border-l-2 border-purple-400/60 bg-purple-500/10 px-3 py-2" data-team-reply>
+                        <p className="text-xs text-purple-200/80">Reply from the METAOS LABS team</p>
+                        <p className="text-sm text-white/85 mt-0.5 whitespace-pre-line break-words">{idea.admin_reply}</p>
+                      </div>
+                    )}
                   </div>
                   <button
                     type="button"

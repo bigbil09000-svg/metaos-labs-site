@@ -18,6 +18,8 @@ model users {
   email         String   @unique
   password_hash String
   name          String?
+  role          String   @default("member") // member, admin (ADMIN_EMAILS owners are always admins)
+  suspended_at  DateTime?
   created_at    DateTime @default(now())
   updated_at    DateTime @updatedAt
 
@@ -118,11 +120,26 @@ model chat_messages {
 model ideas {
   id         String   @id @default(uuid())
   user_id    String
-  title      String
-  details    String?
-  created_at DateTime @default(now())
+  title       String
+  details     String?
+  status      String    @default("new") // new, reviewing, planned, done
+  starred     Boolean   @default(false)
+  admin_reply String?
+  replied_at  DateTime?
+  created_at  DateTime  @default(now())
 
   @@index([user_id])
   @@index([created_at])
+  @@index([status])
   @@map("ideas")
+}
+
+// Site-wide settings the admin controls (announcement banner, sign-ups on/off).
+// value holds JSON text.
+model site_settings {
+  key        String   @id
+  value      String
+  updated_at DateTime @default(now()) @updatedAt
+
+  @@map("site_settings")
 }

@@ -108,7 +108,7 @@ export default function DashboardPage() {
           >
             <div>
               <div className="text-xs uppercase tracking-wider text-purple-300 mb-1">Admin</div>
-              <div className="font-semibold">🛠️ Open the admin dashboard: members, sign-ups and ideas</div>
+              <div className="font-semibold">🛠️ Open the admin panel</div>
             </div>
             <span className="text-white/40 group-hover:text-white/70 transition">→</span>
           </Link>

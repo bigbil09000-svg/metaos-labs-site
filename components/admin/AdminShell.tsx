@@ -102,10 +102,18 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen items-center justify-center bg-[#0b0d13] px-6">
         <div className="max-w-md rounded-xl border border-white/[0.07] bg-[#14161f] p-8 text-center">
           <h1 className="text-xl font-semibold text-white">This page is for the METAOS LABS team</h1>
-          <p className="mt-2 text-sm text-white/60">Your account doesn&apos;t have admin access. Your own ideas and chats are on your account page.</p>
-          <Link href="/dashboard" className="mt-6 inline-block rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500">
-            Go to my account
-          </Link>
+          <p className="mt-2 text-sm text-white/60">
+            You&apos;re signed in as <span className="font-medium text-white" data-signed-in-as>{user.email}</span>, which doesn&apos;t have admin access.
+          </p>
+          <p className="mt-2 text-sm text-white/60">If you&apos;re on the team, sign out and sign in with your admin account.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button onClick={() => logout()} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500">
+              Sign out
+            </button>
+            <Link href="/dashboard" className="rounded-lg px-4 py-2 text-sm text-white/70 ring-1 ring-inset ring-white/10 hover:bg-white/[0.06] hover:text-white">
+              Go to my account
+            </Link>
+          </div>
         </div>
       </div>
     );
